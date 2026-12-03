@@ -1,0 +1,15 @@
+{
+  "provider": "llama.cpp b7404 OpenAI-compatible local server",
+  "model": "Qwen3-0.6B Q8_0",
+  "model_license": "Apache-2.0",
+  "actual_inference": true,
+  "scenes": 3,
+  "seconds": 35.99,
+  "scope": "Real host-local server inference; does not establish Android HTTP transport or owner-phone provider availability",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 562,
+    "prompt_tokens": 356,
+    "total_tokens": 918
+  }
+}

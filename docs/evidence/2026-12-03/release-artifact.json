@@ -1,0 +1,15 @@
+{
+  "filename": "EverTale-0.1.0.apk",
+  "version": "0.1.0",
+  "version_code": 1,
+  "package": "com.evertale.library",
+  "size_bytes": 55807960,
+  "sha256": "ce66dedff02d7ce38f2855005585a614585c7e6a3fa463672b3137e6a313ee71",
+  "signing_certificate_sha256": "83f5c970eba51e018c51379d795f2a93fd2ba6d79dd8321a1aae3111899661e7",
+  "source_commit": "8297cf391371e2b4b743edad84148d0c6e5efe39",
+  "kind": "first installable test release",
+  "native_tests_passed": 12,
+  "physical_device_tested": false,
+  "model_and_image_services_configured_on_owner_phone": false,
+  "library_file_id": "libfile_4287cc6fcd5c819183efaed7e13e87a3"
+}

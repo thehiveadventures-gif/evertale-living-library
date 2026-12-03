@@ -1,0 +1,72 @@
+{
+  "welcomeDurationMs": 167820,
+  "backupBytes": 2557994,
+  "checks": [
+    {
+      "passed": true,
+      "name": "Original offline Lilt voice synthesizes audible PCM",
+      "elapsedMs": 3605
+    },
+    {
+      "passed": true,
+      "name": "Reject public/paid addresses and URL credentials",
+      "elapsedMs": 0
+    },
+    {
+      "passed": true,
+      "name": "Story memory preserves existing appearance and prior facts",
+      "elapsedMs": 0
+    },
+    {
+      "passed": true,
+      "name": "Prepare welcome chapter using real Lilt and local scene art",
+      "elapsedMs": 24
+    },
+    {
+      "passed": true,
+      "name": "Persist new story and block incomplete publication",
+      "elapsedMs": 18
+    },
+    {
+      "passed": true,
+      "name": "Resume completed assets without narrating them again",
+      "elapsedMs": 109
+    },
+    {
+      "passed": true,
+      "name": "Alternate branches preserve the original published chapter",
+      "elapsedMs": 41
+    },
+    {
+      "passed": true,
+      "name": "Backup restores stories, images and audio; corrupt ZIP preserves library",
+      "elapsedMs": 255
+    },
+    {
+      "passed": true,
+      "name": "Android background playback, chapter seek and automatic scene selection",
+      "elapsedMs": 2895
+    },
+    {
+      "passed": true,
+      "name": "MediaSession transport controls pause and resume narration",
+      "elapsedMs": 426
+    },
+    {
+      "passed": true,
+      "name": "Reopened Activity uses saved chapter position",
+      "elapsedMs": 3230
+    },
+    {
+      "passed": true,
+      "name": "Export bundled welcome narration for release packaging",
+      "elapsedMs": 16
+    }
+  ],
+  "failures": 0,
+  "environment": "Android API35 x86_64 emulator; network disabled during offline voice/publication checks",
+  "physicalGalaxyS26Tested": false,
+  "forceStopColdReopenVerified": true,
+  "ci_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47209464888",
+  "ci_note": "All 12 runtime checks passed. CI wrapper failed only because the verification-file copy attempted an external-storage path denied to the test collector. Internal manifest after force-stop was successfully captured and validated separately."
+}

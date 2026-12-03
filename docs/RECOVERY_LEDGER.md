@@ -36,3 +36,17 @@ Implement source, compile using SDK API35 toolchain, run Android instrumented en
 - Stable private signing recovery saved: EverTale-Signing-Recovery.zip, Library libfile_b77a97fc448c8191b8f5511bd382dfb8. Never commit private signing files.
 
 **Next:** push runtime bootstrap + tests + bundled audio, inspect GitHub Actions results, repair actual failures, package verified stable-key APK, save durable downloadable artifact and report native/physical/provider limits accurately.
+
+## VERIFIED — native Android checks, 2026-12-03
+Source runtime verified at 64844e0; test-output path correction at 8297cf3. Public GitHub Android API35 x86_64 emulator executed **12 checks with zero failures**, with airplane mode enabled and Wi-Fi/data disabled. Evidence: docs/evidence/2026-12-03/native-android.json. The runner’s first collector incorrectly read external files through run-as; all runtime checks had already passed. Reading the internal library manifest after force-stop and cold reopen independently verified saved position 59052ms and published chapters. Corrected collector writes test evidence to app-private files. Final wrapper rerun: https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47210326172 .
+
+Passed: real Lilt PCM generation; endpoint validation; protected character appearance and prior facts; offline publication/media verification; incomplete publication blocking; completed-asset recovery; branch preservation; export/restore and corrupt ZIP rejection; native background audio/seek/automatic scene selection; MediaSession pause/resume; Activity recreation; welcome audio export. Separate browser UI tests passed at 3 widths. Arm64 native ELF LOAD alignment is 0x4000 (16KB); APK ZIP alignment and release signature pass.
+
+## DELIVERABLE — 0.1.0 first test release
+- Package com.evertale.library, versionCode 1; preserves all other applications.
+- Stable signing certificate SHA256: 83f5c970eba51e018c51379d795f2a93fd2ba6d79dd8321a1aae3111899661e7. Private recovery remains in EverTale-Signing-Recovery.zip (Library libfile_b77a97fc448c8191b8f5511bd382dfb8).
+- Final APK: EverTale-0.1.0.apk, persistent Library libfile_4287cc6fcd5c819183efaed7e13e87a3.
+- Final artifact metadata and checksum: docs/evidence/2026-12-03/release-artifact.json.
+- Illustrated welcome chapter is bundled with actual pre-rendered offline narration; new chapters use the original Lilt engine.
+- **Not a completed unattended production release:** phone author/image services are not configured from here; actual Nightmare image generation and physical Galaxy S26/Android17/Bluetooth acceptance remain. Do not claim Perchance generation/download was tested.
+- Next owner-device action: install the delivered APK and listen to The Lanterns We Leave; connect the existing free author/image services or use assisted imports. Next development action: verify an actual automatically generated/illustrated continuation on the owner’s configured providers, test speech/Bluetooth on the S26, and address owner feedback. No additional expenditure authorized.

@@ -1,0 +1,32 @@
+{
+  "engine": "sherpa-onnx 1.13.8 Kitten Nano int8",
+  "voice": "Original recovered Lilt voices.bin, speaker 3",
+  "actual_synthesis": true,
+  "scope": "Host CPU runtime; native Android verification separately recorded",
+  "clips": [
+    {
+      "scene": 0,
+      "seconds": 53.79891666666666,
+      "renderSeconds": 19.207159757614136,
+      "sampleRate": 24000,
+      "sha256": "45fae00818bcf6cf7248d12105128d7848d0117a2612ddbe0cc7d8eaacd8dfed",
+      "rms": 0.1048699181345882
+    },
+    {
+      "scene": 1,
+      "seconds": 55.70408333333334,
+      "renderSeconds": 18.455188274383545,
+      "sampleRate": 24000,
+      "sha256": "36a97b407d69ae37db3b640c5b479dd7993aa1e2d66107460a97465028b785ea",
+      "rms": 0.11140700731028579
+    },
+    {
+      "scene": 2,
+      "seconds": 58.18866666666667,
+      "renderSeconds": 19.72901487350464,
+      "sampleRate": 24000,
+      "sha256": "36796521dd3ff306f697617aef47df6d643e1b4b44f0c10390b029e705f6b00c",
+      "rms": 0.11145606103936082
+    }
+  ]
+}
