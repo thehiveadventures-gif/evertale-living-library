@@ -138,7 +138,10 @@ public final class LibraryStore {
     if(context.getSharedPreferences("app",0).getBoolean("welcomeAdded",false))return;
     JSONObject demo;try(InputStream in=context.getAssets().open("welcome.json")){demo=new JSONObject(read(in,100000));}
     for(String name:new String[]{"harbor","workshop","shore"}){try(InputStream in=context.getAssets().open("art/"+name+".webp")){String p=image(in);JSONArray a=demo.getJSONArray("chapters").getJSONObject(0).getJSONArray("scenes");for(int i=0;i<a.length();i++)if(a.getJSONObject(i).optString("imageName").equals(name))a.getJSONObject(i).put("image",p).put("imageProvider","Bundled original illustration");if(name.equals("harbor"))demo.put("cover",p);}}
+    boolean audioReady=true;JSONArray welcomeScenes=demo.getJSONArray("chapters").getJSONObject(0).getJSONArray("scenes");
+    for(int i=0;i<welcomeScenes.length();i++){JSONObject scene=welcomeScenes.getJSONObject(i);String name=scene.optString("audioName");if(name.isEmpty()){audioReady=false;continue;}try(InputStream in=context.getAssets().open("audio/"+name)){byte[] bytes;ByteArrayOutputStream output=new ByteArrayOutputStream();byte[] buffer=new byte[16384];int n;while((n=in.read(buffer))!=-1)output.write(buffer,0,n);bytes=output.toByteArray();String p=asset(bytes,"m4a");scene.put("audio",p).put("durationMs",duration(p)).put("narrator","lilt");}catch(IOException e){audioReady=false;}}
     edit(d->{JSONArray a=d.getJSONArray("books");boolean exists=false;for(int i=0;i<a.length();i++)exists|=a.getJSONObject(i).optString("id").equals(demo.getString("id"));if(!exists)a.put(demo);});
+    if(audioReady)publish(demo.getString("id"),demo.getJSONArray("chapters").getJSONObject(0).getString("id"));
     context.getSharedPreferences("app",0).edit().putBoolean("welcomeAdded",true).commit();
   }
 }

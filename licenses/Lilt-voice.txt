@@ -1,0 +1,26 @@
+Lilt Reader — offline document reading
+
+Delivery reference: “A Moment By,” voiced by Alba MacKenna for Kinder World,
+from Kyutai TTS Voices. Its pitch and cadence guided Lilt's delivery.
+https://huggingface.co/kyutai/tts-voices/tree/main/alba-mackenna
+Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+
+Lilt blends the Luna, Bella, and Rosie style vectors from KittenML KittenTTS
+Nano 0.8, with adjusted pitch and pace. Blend weights are 0.62, 0.23, and 0.15.
+https://huggingface.co/KittenML/kitten-tts-nano-0.8-int8
+https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kitten-nano-en-v0_8-int8.tar.bz2
+The model is Apache 2.0. The included voices.bin contains the modified blend.
+
+Runtime: sherpa-onnx 1.13.8, Apache 2.0.
+Release: https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.13.8
+Source: https://github.com/k2-fsa/sherpa-onnx/archive/refs/tags/v1.13.8.tar.gz
+Phoneme engine source and its build configuration:
+https://github.com/k2-fsa/sherpa-onnx/blob/v1.13.8/cmake/espeak-ng-for-piper.cmake
+https://github.com/k2-fsa/sherpa-onnx/blob/v1.13.8/cmake/piper-phonemize.cmake
+ESpeak NG's GPL notice is included with the app.
+The application source for this build is included in Lilt-Reader-App-Source.zip.
+ONNX Runtime, Microsoft, MIT License.
+https://github.com/microsoft/onnxruntime
+Kotlin Standard Library, Apache 2.0.
+https://github.com/JetBrains/kotlin/tree/v2.2.20/libraries/stdlib

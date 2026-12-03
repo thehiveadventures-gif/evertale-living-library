@@ -1,3 +1,4 @@
+(function(){
 'use strict';
 const $=s=>document.querySelector(s),app=$('#app'),dialog=$('#dialog');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,7 +30,7 @@ function go(page,extra={}){route={page,...extra};reader=null;render();window.scr
 async function refresh(rerender=true){db=await rpc('state');if(rerender){const y=scrollY;render();window.scrollTo(0,y);}}
 function modal(title,body){dialog.innerHTML=`<button class="close" data-action="dialog-close" aria-label="Close dialog">×</button><h2>${esc(title)}</h2>${body}`;if(!dialog.open)dialog.showModal();}
 async function copyText(text){await rpc('copy',{text});toast('Copied. Ready to take to your author or artist.');}
-async function listen(b,c,at){const saved=db.position||{};const pos=at??(saved.book===b&&saved.chapter===c?saved.ms:0);await rpc('play',{book:b,chapter:c,position:pos});play={book:b,chapter:c,position:pos,playing:true,scene:0,speed:1};go('reader',{book:b,chapter:c});}
+async function listen(b,c,at){if(dialog.open)dialog.close();const saved=db.position||{};const pos=at??(saved.book===b&&saved.chapter===c?saved.ms:0);await rpc('play',{book:b,chapter:c,position:pos});play={book:b,chapter:c,position:pos,playing:true,scene:0,speed:1};go('reader',{book:b,chapter:c});}
 async function handle(action,el){const b=el.dataset.book||route.book,c=el.dataset.chapter,bookObj=getBook(b);switch(action){
 case 'home':go('library');break;case 'back':window.__back();break;case 'care':go('care');break;case 'desk':go('desk',{genre:el.dataset.genre||route.genre||'Fantasy'});break;case 'genre':go('genre',{genre:el.dataset.genre});break;case 'book':go('book',{book:b});break;case 'dialog-close':dialog.close();break;
 case 'genre-add':modal('A world of your own','<label for="custom-genre">Name your genre</label><input id="custom-genre" maxlength="60" placeholder="Cozy supernatural mystery"><div class="row"><button class="primary" data-action="genre-save">Add to my shelves</button></div>');break;
@@ -81,3 +82,5 @@ async function poll(){if(polling||!db)return;polling=true;try{if(route.page==='r
 }else if(++pollTick%3===0){const next=await rpc('state');const changed=JSON.stringify(next)!==JSON.stringify(db);db=next;if(changed&&route.page==='book'&&!dialog.open){const y=scrollY;render();window.scrollTo(0,y);}}
 }catch(error){/* A closed Activity may end a poll; next tick recovers. */}finally{polling=false;}}
 (async()=>{try{await refresh();setInterval(poll,800);}catch(error){app.innerHTML=`<div class="opening"><div class="sigil">✦</div><h1>EverTale</h1><p>${esc(error.message)}</p></div>`;}})();
+
+})();

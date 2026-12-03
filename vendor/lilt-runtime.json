@@ -1,0 +1,13 @@
+{
+  "source_voices_sha256": "d520519c4a3519d44fcfcd943ed0b1e3c5da5cee0eea501d922fac1a93cd24dc",
+  "lilt_voices_sha256": "e59f953e4ab7339f4df864dc971b2feb18a46014ac75c9617283cba092502915",
+  "patch_sha256": "7d351c2b34dbb0fd83133745087bc4331cdb29286e618faf796166478f4a9445",
+  "source_model_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kitten-nano-en-v0_8-int8.tar.bz2",
+  "model_archive_sha256": "6fa5be852612ce761094ba74ee6123b4fc4acfefa79bf64dc63acae4a83af2fd",
+  "sherpa_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-static-link-onnxruntime-1.13.8.aar",
+  "sherpa_sha256": "b22c3fc1b6a45666d28892bb2f7694beeb77a8362d7ebd77c1a5431ec9435471",
+  "kotlin_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.20/kotlin-stdlib-2.2.20.jar",
+  "kotlin_sha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7",
+  "d8_url": "https://storage.googleapis.com/r8-releases/raw/8.10.21/r8.jar",
+  "d8_sha256": "c81e2c4cd0c4aa91ae7920d523bd33ef93b16e68ba02d4932bb4e9ab688928fe"
+}

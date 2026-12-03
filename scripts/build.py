@@ -10,6 +10,11 @@ PLATFORM=next((SDK/'platforms').glob('*/android.jar')) if (SDK/'platforms').exis
 
 def run(*args):subprocess.run([str(x) for x in args],check=True,cwd=ROOT)
 def identity():
+ if os.environ.get('EVERTALE_CI_TEST_SIGNING')=='1':
+  key=ROOT/'build/ci-test.p12';password=ROOT/'build/ci-test-pass';password.parent.mkdir(parents=True,exist_ok=True);password.write_text('evertale-ci-test-only')
+  if not key.exists():run('keytool','-genkeypair','-keystore',key,'-storetype','PKCS12','-storepass:file',password,'-alias','evertale','-keyalg','RSA','-keysize','2048','-validity','10','-dname','CN=EverTale CI TEST ONLY')
+  print('CI TEST SIGNING ONLY: this APK is not the owner release identity',flush=True)
+  return key,password
  key=ROOT/'private/evertale.p12';password=ROOT/'private/signing-pass';record=ROOT/'signing-identity.json'
  if not key.exists():
   if record.exists():raise RuntimeError('Restore the private EverTale signing kit; refusing to rotate signing identity')

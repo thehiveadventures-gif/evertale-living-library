@@ -66,7 +66,8 @@
           "audio": "",
           "durationMs": 0,
           "text": "The lanterns of Lowmere were lit before the houses. Mira had forgotten that. She remembered the harbor as a place of noise, but tonight even the gulls seemed careful. Rain shone on the cobbles. At the end of the pier, one brass lantern hung dark.\n\nElias stood beside it, older than she had allowed him to become in memory. He did not ask why she had stayed away.\n\n‘Your mother never finished that one,’ he said.\n\nMira tightened her ochre scarf. ‘She finished everything.’\n\n‘Most things.’ He placed a small iron key in her palm. ‘The workshop still opens.’\n\nShe had crossed half the country rehearsing what she would say about her mother. None of it helped her turn the key.",
-          "prompt": "Mira Vale, warm brown skin, curly black hair, dark teal coat and ochre scarf, returns to a wet coastal village pier at twilight carrying a small brass lantern; one harbor lantern is dark. Deep indigo sea, warm amber lights."
+          "prompt": "Mira Vale, warm brown skin, curly black hair, dark teal coat and ochre scarf, returns to a wet coastal village pier at twilight carrying a small brass lantern; one harbor lantern is dark. Deep indigo sea, warm amber lights.",
+          "audioName": "welcome-0.m4a"
         },
         {
           "id": "welcome-scene-two",
@@ -75,7 +76,8 @@
           "audio": "",
           "durationMs": 0,
           "text": "Inside, the workshop smelled of lamp oil and orange peel. Her mother's tools lay where her hands had left them. Mira sat at the desk and opened the unfinished lantern. Between the brass ribs she found a folded note.\n\nI know you needed to leave, it said. I hope, one day, you know that too.\n\nBelow it, in smaller writing: Leave a light for yourself. You have always been better at finding your way than forgiving the distance.\n\nMira read the words until they stopped looking like words. She had wanted an answer to their last argument. Here was something more difficult: permission to stop having it.\n\nOutside, the harbor bell sounded. She fitted a new wick into the lantern, and discovered that her hands still remembered the work.",
-          "prompt": "Mira Vale at her late mother's old wooden lantern maker's desk, opening a small brass lantern and finding a folded note, tears in her eyes, warm candlelight, brass tools, blue twilight window, intimate emotional portrait."
+          "prompt": "Mira Vale at her late mother's old wooden lantern maker's desk, opening a small brass lantern and finding a folded note, tears in her eyes, warm candlelight, brass tools, blue twilight window, intimate emotional portrait.",
+          "audioName": "welcome-1.m4a"
         },
         {
           "id": "welcome-scene-three",
@@ -84,7 +86,8 @@
           "audio": "",
           "durationMs": 0,
           "text": "Elias was waiting at the end of the pier. Mira lifted the lantern between them and struck a match. For a moment the little flame leaned hard against the wind. Then it steadied.\n\nFar out on the water, a light answered. Another followed. Soon the sea held a hundred small golden points, as though the stars had come down to rest.\n\n‘Are they the dead?’ Mira whispered.\n\nElias shook his head. ‘People ask that. Your mother said a light ought to be for whoever still needs it.’\n\nMira watched until her eyes grew wet. She could not repair the years, or speak to the woman who had written the note. But the workshop roof leaked, and someone would need to mend it before winter.\n\n‘I'll stay a little while,’ she said.\n\nThe lantern burned on.",
-          "prompt": "Mira Vale and Elias the white-haired harbor keeper together lift a glowing brass lantern at the end of a wet stone pier. Hundreds of warm golden lights appear across the midnight teal sea; silver stars, hope and quiet grief."
+          "prompt": "Mira Vale and Elias the white-haired harbor keeper together lift a glowing brass lantern at the end of a wet stone pier. Hundreds of warm golden lights appear across the midnight teal sea; silver stars, hope and quiet grief.",
+          "audioName": "welcome-2.m4a"
         }
       ],
       "bibleBefore": {

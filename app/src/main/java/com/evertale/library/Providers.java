@@ -40,7 +40,7 @@ public final class Providers {
   public JSONObject write(JSONObject book,String direction)throws Exception{
     String endpoint=prefs.getString("modelUrl","");if(endpoint.isEmpty())throw new IOException("Connect a free local author in Library care, or import a chapter written in your browser. Your idea is saved.");
     JSONArray messages=new JSONArray().put(new JSONObject().put("role","system").put("content","You are the EverTale author. Write original fiction and valid structured JSON. No tool calls.")).put(new JSONObject().put("role","user").put("content",prompt(book,direction)));
-    JSONObject body=new JSONObject().put("model",prefs.getString("modelName","local")).put("messages",messages).put("max_tokens",5000).put("temperature",.85).put("stream",false);
+    JSONObject body=new JSONObject().put("model",prefs.getString("modelName","local")).put("messages",messages).put("max_tokens",5000).put("temperature",.85).put("stream",false).put("response_format",new JSONObject().put("type","json_object"));
     JSONObject answer=exchange(validate(endpoint),secret("modelSecret"),body,240);String text=answer.getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content").trim();int start=text.indexOf('{'),end=text.lastIndexOf('}');if(start<0||end<start)throw new IOException("The author did not return a structured chapter. Retry or import the chapter manually.");
     JSONObject draft=new JSONObject(text.substring(start,end+1));LibraryStore.validateDraft(draft);draft.put("authorProvider","Private LAN · "+prefs.getString("modelName","local")).put("direction",direction);return draft;
   }

@@ -24,3 +24,15 @@ Native Java Android host with offline bundled WebView art interface. App-private
 
 ## Exact next actions
 Implement source, compile using SDK API35 toolchain, run Android instrumented end-to-end tests including offline Lilt synthesis, export/restore, branch preservation, media seek/resume and publication failure recovery. Test physical Android17 separately. Preserve stable EverTale signing key privately; never publish Lilt signing files.
+
+## COMMITTED / VERIFIED — first implementation
+- Source 866bf9f and original painted art 9ba2f43 pushed to independent repo.
+- APK compiles and passes stable certificate / 16KB ZIP alignment verification.
+- UI integration at widths 320, 390, 768 passed: bookshelf routing, scene audio-position contract, art/text auto switching, immersive mode, bookmarks, speed, sleep timer, saved creation and HTML escaping. Evidence is a browser/native-bridge fixture, not native Android or provider proof.
+- Real local model inference: llama.cpp b7404 + official Qwen3-0.6B Q8_0 generated a valid three-scene chapter in 36 seconds, no paid API. This tiny test model is weak at narrative continuity; successful inference does not establish production story quality. See tests/output/live-author-evidence.json.
+- Real offline Lilt synthesis: original model and exact original voices.bin, sherpa-onnx 1.13.8, 3 scenes totaling 167.69 seconds. Nonzero PCM verified. Welcome audio pre-rendered into app as AAC for immediate offline listening. This host evidence is distinct from native Android testing.
+- Local emulator could not become usable under execution sandbox IPC restrictions. Do not claim native tests passed. Public GitHub Actions Android emulator pipeline prepared as the authorized independent route.
+- Exact original voice reproduced from upstream Kitten archive plus checksummed XOR delta. Pinned upstream runtime bootstrap avoids storing a huge binary dependency in git.
+- Stable private signing recovery saved: EverTale-Signing-Recovery.zip, Library libfile_b77a97fc448c8191b8f5511bd382dfb8. Never commit private signing files.
+
+**Next:** push runtime bootstrap + tests + bundled audio, inspect GitHub Actions results, repair actual failures, package verified stable-key APK, save durable downloadable artifact and report native/physical/provider limits accurately.

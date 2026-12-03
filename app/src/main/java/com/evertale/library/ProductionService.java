@@ -32,7 +32,7 @@ public final class ProductionService extends Service {
     String artError="";
     for(int i=0;i<scenes.length();i++){
       final int index=i;JSONObject s=store.getChapter(b,c).getJSONArray("scenes").getJSONObject(i);
-      if(s.optString("image").isEmpty()||!store.file(s.getString("image")).isFile()){
+      if(!validAsset(store,s.optString("image"))){
         progress.update("Illustrating scene "+(i+1)+" of "+scenes.length());store.editChapter(b,c,v->v.put("phase","Illustrating scene "+(index+1)));
         try{JSONObject bk=store.getBook(b);bk.put("bible",ch.getJSONObject("bibleAfter"));JSONObject result=providers.illustrate(bk,s,i);store.edit(d->{JSONObject book=LibraryStore.book(d,b),scene=LibraryStore.chapter(book,c).getJSONArray("scenes").getJSONObject(index);java.util.Iterator<String> keys=result.keys();while(keys.hasNext()){String k=keys.next();scene.put(k,result.get(k));}if(book.optString("cover").isEmpty())book.put("cover",result.getString("image"));});}
         catch(Exception e){artError=e.getMessage();break;}
@@ -41,7 +41,7 @@ public final class ProductionService extends Service {
     try(LiltNarrator narrator=new LiltNarrator(context)){
       for(int i=0;i<scenes.length();i++){
         final int index=i;JSONObject s=store.getChapter(b,c).getJSONArray("scenes").getJSONObject(i);
-        if(change||s.optString("audio").isEmpty()||!store.file(s.getString("audio")).isFile()){
+        if(!voice.equals(s.optString("narrator","lilt"))||!validAsset(store,s.optString("audio"))){
           progress.update("Lilt is narrating scene "+(i+1)+" of "+scenes.length());store.editChapter(b,c,v->v.put("phase","Narrating scene "+(index+1)));
           File generated=narrator.synthesize(s.getString("text"),voice);String path;try{path=store.asset(Files.readAllBytes(generated.toPath()),"wav");}finally{generated.delete();}long duration=store.duration(path);store.editChapter(b,c,v->v.getJSONArray("scenes").getJSONObject(index).put("audio",path).put("durationMs",duration).put("narrator",voice));
         }
@@ -50,6 +50,7 @@ public final class ProductionService extends Service {
     if(!artError.isEmpty()){final String error=artError;store.editChapter(b,c,v->v.put("phase","Narration saved · add illustrations").put("error",error));return;}
     progress.update("Verifying every offline asset");store.publish(b,c);store.edit(d->LibraryStore.book(d,b).remove("error"));progress.update("Your chapter is ready offline");
   }
+  private static boolean validAsset(LibraryStore store,String path){try{if(path.isEmpty()||!store.file(path).isFile())return false;store.verifyHash(path);return true;}catch(Exception e){return false;}}
   private static String readable(Throwable e){if(e instanceof java.lang.reflect.InvocationTargetException&&e.getCause()!=null)e=e.getCause();String message=e.getMessage();return message==null?"Preparation stopped ("+e.getClass().getSimpleName()+"). Your completed scenes are saved; retry to continue.":message;}
   public void onDestroy(){worker.shutdown();super.onDestroy();}
   public IBinder onBind(Intent in){return null;}
