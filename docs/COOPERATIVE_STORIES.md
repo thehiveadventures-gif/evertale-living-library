@@ -1,13 +1,13 @@
 # Shared Stories
 
-EverTale 0.2 adds cooperative storytelling without an account, subscription or hosted server. Each person uses EverTale and passes an `.evertale` story file through their chosen Android sharing app or file service. This is turn-taking through portable editions; it is not simultaneous editing or automatic cloud synchronization.
+EverTale 0.2 added cooperative storytelling without an account, subscription or hosted server. Each person uses EverTale and passes an `.evertale` story file through their chosen Android sharing app or file service. This is turn-taking through portable editions; it is not simultaneous editing or automatic cloud synchronization.
 
 ## Share and continue
 
 1. Open any book and choose **Share a cooperative copy**. Choose a storyteller name for your chapter credits. EverTale places a separate edition on **Shared Stories**; the solo original remains on its genre shelf.
 2. Choose **Open share sheet**, or **Save story file** and send the resulting `.evertale` file yourself. Opening the share sheet does not mean a message was delivered.
-3. Your collaborator installs EverTale 0.2 or later, opens **Shared Stories → Import a shared story**, and chooses your file. Android may also offer EverTale when they open or share the attachment.
-4. They can choose a writing influence, use the connected author, bring a generated chapter, or choose **Write a chapter** and write it themselves. Text and selected influence survive closing the chapter dialog until the chapter is saved. Add illustrations and prepare Lilt narration for offline listening, or exchange the saved draft for further work.
+3. Your collaborator installs EverTale 0.3 (the file format remains compatible with 0.2), opens **Shared Stories → Import a shared story**, and chooses your file. Android may also offer EverTale when they open or share the attachment.
+4. They can choose a writing influence, use the free default author or their optional local author, bring a generated chapter, or choose **Write a chapter** and write it themselves. Text and selected influence survive closing the chapter dialog until the chapter is saved. Add illustrations and prepare Lilt narration for offline listening, or exchange the saved draft for further work.
 5. They choose **Share this edition** and send it back. Import it into your Shared Stories shelf. Matching history appends new chapters with contributor credits. Concurrent or altered histories are kept as separate shared editions labelled **Another path**. Reimporting the same or an older edition does not duplicate or remove chapters.
 
 Chapter credits are chosen pen names stored with an installation identity. They are attribution, not verified legal identity or cryptographic signatures. A saved library backup preserves shared project/chapter history; a reinstall may create a new contributor identity.

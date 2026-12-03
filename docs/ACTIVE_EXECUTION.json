@@ -9,7 +9,7 @@
   "lilt_source_recovered": true,
   "forge_dependency": false,
   "last_verified": "0.3 compiles; no-setup UI tests passed at 320/390/768; actual host anonymous text and image generation/download verified",
-  "next_action": "Run 28 native regression checks, 0.2-to-0.3 update preservation, and actual Android default author/image/Lilt/offline publication test; fix actual failures then package upgrade",
+  "next_action": "Inspect Actions run 47229891602 / job 144693882991, fetch final native and live-online evidence. Repair actual failures; only after actual Android public author/image/Lilt/publication/offline test passes, finalize owner-signed 0.3 APK and save download.",
   "blockers": [
     "Owner phone author/image provider connections not available to this environment",
     "Physical Galaxy S26 Android17/Bluetooth acceptance pending"
@@ -19,15 +19,19 @@
     "Perchance automation prohibited; assisted human workflow only",
     "Physical Galaxy S26 acceptance pending"
   ],
-  "last_commit": "4fbcdb826b3bf230350b12ee64b38c7711b1e977",
+  "last_commit": "788fe0527c466b2696a19fdce75fa346eeebfc86",
   "native_tests_passed": 21,
   "additional_spend_usd": 0,
-  "verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47224134576",
-  "verification_conclusion": "success",
+  "verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47229891602",
+  "verification_conclusion": "in_progress",
   "delivered_apk_library_file_id": "libfile_4391005aeef081919b5a5d8060c36f56",
   "delivered_apk_sha256": "35ca2ba14d273b349925c97638a8815123e0800c1ca6430d8276e1325d1abef8",
   "signing_certificate_sha256": "83f5c970eba51e018c51379d795f2a93fd2ba6d79dd8321a1aae3111899661e7",
   "writing_profiles": 9,
   "default_writing_profile": "james-bardwell",
-  "cooperation": "Portable single-book story files; safe appends and divergent shared editions; no live cloud sync"
+  "cooperation": "Portable single-book story files; safe appends and divergent shared editions; no live cloud sync",
+  "implementation_commit": "788fe0527c466b2696a19fdce75fa346eeebfc86",
+  "verification_job_id": 144693882991,
+  "native_regression_checks_expected": 28,
+  "delivered_apk_version": "0.2.0"
 }
