@@ -22,5 +22,7 @@
   "last_commit": "8297cf391371e2b4b743edad84148d0c6e5efe39",
   "native_tests_passed": 12,
   "additional_spend_usd": 0,
-  "verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47210326172"
+  "verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47210326172",
+  "verification_conclusion": "success",
+  "delivered_apk_library_file_id": "libfile_4287cc6fcd5c819183efaed7e13e87a3"
 }
