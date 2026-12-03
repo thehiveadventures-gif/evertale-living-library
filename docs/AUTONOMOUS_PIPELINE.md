@@ -11,3 +11,6 @@ Read RECOVERY_LEDGER.md and ACTIVE_EXECUTION.json before any work. Inspect git s
 7. Release with explicit completed/outstanding capabilities. Do not describe an assisted creation pipeline as unattended AI generation. Do not claim physical-device verification from emulator results.
 
 Perchance: human browser workflow only because official terms forbid bots/scripts. App copies prompts and launches normal browser. Human saves image and imports using Android document picker. No scraping or access-control workarounds.
+
+
+Cooperation update: read COOPERATIVE_STORIES.md and WRITING_STYLE_RESEARCH.md. Never merge a changed chapter over published or unfinished local history; keep a shared branch. Exchange only the selected book and referenced assets. Use the Android grant-based read-only provider for share sheets. Research profiles are craft instructions, not model training or a claim of literary fidelity. Build pinned previous release with CI-only signing, install it, seed bookmarks/position, then apply 0.2 with `adb install -r` and compare manifests. The owner's release certificate is verified separately; do not upload signing keys to Actions.

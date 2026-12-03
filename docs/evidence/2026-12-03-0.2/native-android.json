@@ -1,0 +1,116 @@
+{
+  "welcomeDurationMs": 167820,
+  "backupBytes": 2559039,
+  "checks": [
+    {
+      "passed": true,
+      "name": "Original offline Lilt voice synthesizes audible PCM",
+      "elapsedMs": 4703
+    },
+    {
+      "passed": true,
+      "name": "Reject public/paid addresses and URL credentials",
+      "elapsedMs": 1
+    },
+    {
+      "passed": true,
+      "name": "Story memory preserves existing appearance and prior facts",
+      "elapsedMs": 1
+    },
+    {
+      "passed": true,
+      "name": "Prepare welcome chapter using real Lilt and local scene art",
+      "elapsedMs": 34
+    },
+    {
+      "passed": true,
+      "name": "James default, researched author choice and immutable chapter style snapshots",
+      "elapsedMs": 77
+    },
+    {
+      "passed": true,
+      "name": "Shared copy preserves the solo book and exports exactly one book's assets",
+      "elapsedMs": 1027
+    },
+    {
+      "passed": true,
+      "name": "A second library imports a fully offline illustrated and narrated edition",
+      "elapsedMs": 136
+    },
+    {
+      "passed": true,
+      "name": "Returned chapters append with contributor and style; solo original stays intact",
+      "elapsedMs": 470
+    },
+    {
+      "passed": true,
+      "name": "Repeated or older exchanges are idempotent and never regress chapters",
+      "elapsedMs": 318
+    },
+    {
+      "passed": true,
+      "name": "Concurrent contributions and changed history become distinct shared branches",
+      "elapsedMs": 886
+    },
+    {
+      "passed": true,
+      "name": "Sharing saved drafts keeps unfinished local work when another chapter returns",
+      "elapsedMs": 988
+    },
+    {
+      "passed": true,
+      "name": "Damaged ZIP, missing assets, forged hashes and path traversal preserve library",
+      "elapsedMs": 1029
+    },
+    {
+      "passed": true,
+      "name": "Android share sheet grants a read-only content URI for the story file",
+      "elapsedMs": 189
+    },
+    {
+      "passed": true,
+      "name": "Persist new story and block incomplete publication",
+      "elapsedMs": 32
+    },
+    {
+      "passed": true,
+      "name": "Resume completed assets without narrating them again",
+      "elapsedMs": 172
+    },
+    {
+      "passed": true,
+      "name": "Alternate branches preserve the original published chapter",
+      "elapsedMs": 67
+    },
+    {
+      "passed": true,
+      "name": "Backup restores stories, images and audio; corrupt ZIP preserves library",
+      "elapsedMs": 321
+    },
+    {
+      "passed": true,
+      "name": "Android background playback, chapter seek and automatic scene selection",
+      "elapsedMs": 2961
+    },
+    {
+      "passed": true,
+      "name": "MediaSession transport controls pause and resume narration",
+      "elapsedMs": 447
+    },
+    {
+      "passed": true,
+      "name": "Reopened Activity uses saved chapter position",
+      "elapsedMs": 3845
+    },
+    {
+      "passed": true,
+      "name": "Export bundled welcome narration for release packaging",
+      "elapsedMs": 23
+    }
+  ],
+  "failures": 0,
+  "environment": "Android API35 x86_64 emulator; network disabled during offline voice/publication checks",
+  "physicalGalaxyS26Tested": false,
+  "source_commit": "92bd1be41ee329a46e4ec1d1506196088ea0591c",
+  "workflow_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47224134576"
+}

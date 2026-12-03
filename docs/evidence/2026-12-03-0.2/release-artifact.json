@@ -1,0 +1,23 @@
+{
+  "filename": "EverTale-0.2.0.apk",
+  "version": "0.2.0",
+  "version_code": 2,
+  "package": "com.evertale.library",
+  "size_bytes": 55795398,
+  "sha256": "35ca2ba14d273b349925c97638a8815123e0800c1ca6430d8276e1325d1abef8",
+  "signing_certificate_sha256": "83f5c970eba51e018c51379d795f2a93fd2ba6d79dd8321a1aae3111899661e7",
+  "source_commit": "92bd1be41ee329a46e4ec1d1506196088ea0591c",
+  "kind": "cooperative storytelling update",
+  "native_tests_passed": 21,
+  "upgrade_from_0_1_verified": true,
+  "ui_widths_passed": [
+    320,
+    390,
+    768
+  ],
+  "physical_device_tested_for_this_update": false,
+  "real_person_messaging_delivery_tested": false,
+  "library_file_id": "libfile_4391005aeef081919b5a5d8060c36f56",
+  "workflow_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47224134576",
+  "additional_spend_usd": 0
+}

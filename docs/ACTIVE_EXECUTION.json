@@ -1,15 +1,15 @@
 {
   "project": "EverTale: The Living Library",
-  "state": "VERIFYING",
+  "state": "RELEASED_TEST_UPDATE",
   "date": "2026-12-03",
   "budget_additional_usd": 0,
   "repository": "thehiveadventures-gif/evertale-living-library",
   "branch": "main",
-  "milestone": "0.2 cooperative stories and researched writing profiles",
+  "milestone": "0.2 cooperative storytelling and researched writing profiles delivered",
   "lilt_source_recovered": true,
   "forge_dependency": false,
-  "last_verified": "0.2 compiles; extended UI/bridge contract tests passed at 320, 390, 768 including shared shelf, manual chapter writing, source profiles and original preservation",
-  "next_action": "Run 21 native checks and real 0.1-to-0.2 install-over verification; repair failures, package owner-signed APK and record artifact",
+  "last_verified": "21 native Android checks, 0.1-to-0.2 install-over, cold reopen, zero crashes, and UI 320/390/768 all passed",
+  "next_action": "Owner: install 0.2 over EverTale, choose pen name, send cooperative story to another 0.2 installation, write and return a chapter. Confirm writing profile quality on configured author. Developer: use ledger/evidence and owner feedback; physical S26 Android17/provider/Bluetooth acceptance remains device-specific.",
   "blockers": [
     "Owner phone author/image provider connections not available to this environment",
     "Physical Galaxy S26 Android17/Bluetooth acceptance pending"
@@ -19,10 +19,15 @@
     "Perchance automation prohibited; assisted human workflow only",
     "Physical Galaxy S26 acceptance pending"
   ],
-  "last_commit": "6d7cbe2aa3db30b691cc4331b4cd1cc25ca98030",
-  "native_tests_passed": 12,
+  "last_commit": "92bd1be41ee329a46e4ec1d1506196088ea0591c",
+  "native_tests_passed": 21,
   "additional_spend_usd": 0,
-  "verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47210326172",
+  "verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47224134576",
   "verification_conclusion": "success",
-  "delivered_apk_library_file_id": "libfile_4287cc6fcd5c819183efaed7e13e87a3"
+  "delivered_apk_library_file_id": "libfile_4391005aeef081919b5a5d8060c36f56",
+  "delivered_apk_sha256": "35ca2ba14d273b349925c97638a8815123e0800c1ca6430d8276e1325d1abef8",
+  "signing_certificate_sha256": "83f5c970eba51e018c51379d795f2a93fd2ba6d79dd8321a1aae3111899661e7",
+  "writing_profiles": 9,
+  "default_writing_profile": "james-bardwell",
+  "cooperation": "Portable single-book story files; safe appends and divergent shared editions; no live cloud sync"
 }
