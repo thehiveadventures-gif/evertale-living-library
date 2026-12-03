@@ -9,10 +9,10 @@ import org.json.*;
 
 /** Native playback survives Activity/WebView destruction. Scenes follow real audio positions. */
 public final class PlaybackService extends Service {
-  public static PlaybackService live;
+  public static volatile PlaybackService live;
   private LibraryStore store; private MediaPlayer player; private MediaSession session; private AudioFocusRequest focus;
   private final Handler main=new Handler(Looper.getMainLooper());
-  private String bookId="",chapterId="",error="";private int scene;private float speed=1;private boolean playing,ended;private long sleepAt,lastSave;
+  private String bookId="",chapterId="",error="";private volatile int scene;private volatile float speed=1;private volatile boolean playing,ended;private long sleepAt,lastSave;
   private JSONObject chapter;private long duration,totalPosition;private boolean abandonOnPause=true;
   public void onCreate(){super.onCreate();live=this;try{store=LibraryStore.get(this);}catch(Exception e){stopSelf();return;}
     getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("reading","EverTale narration",NotificationManager.IMPORTANCE_LOW));
