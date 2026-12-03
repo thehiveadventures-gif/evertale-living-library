@@ -34,6 +34,6 @@ with zipfile.ZipFile(aar) as z:
    p=runtime/'lib'/item[4:];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(item))
 licenses=runtime/'assets/licenses';licenses.mkdir(parents=True,exist_ok=True)
 for p in (ROOT/'licenses').glob('*.txt'):shutil.copy(p,licenses/p.name)
-sdk=Path(os.environ.get('ANDROID_HOME','/workspace/scratch/ceeb3ffee69f/tools/sdk'));bt=next((sdk/'build-tools').glob('*/d8')).parent;platform=next((sdk/'platforms').glob('*/android.jar'));dex=cache/'runtime-dex';dex.mkdir(exist_ok=True)
+sdk=Path(os.environ.get('ANDROID_HOME','/workspace/scratch/ceeb3ffee69f/tools/sdk'));bt=next((sdk/'build-tools').glob('*/d8')).parent;platform=sdk/'platforms/android-35/android.jar';dex=cache/'runtime-dex';dex.mkdir(exist_ok=True)
 subprocess.run(['java','-Xmx2g','-cp',str(d8),'com.android.tools.r8.D8','--lib',str(platform),'--min-api','31','--output',str(dex),str(cache/'sherpa.jar'),str(kotlin)],check=True)
 shutil.copy(dex/'classes.dex',runtime/'classes.dex');print('Lilt runtime recreated from verified upstream bytes; custom voice matches original SHA256')

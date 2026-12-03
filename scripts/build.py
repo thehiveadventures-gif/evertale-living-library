@@ -5,8 +5,8 @@ import argparse,hashlib,json,os,secrets,shutil,subprocess,urllib.request,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=Path(os.environ.get('EVERTALE_BUILD_TOOLS','/workspace/scratch/ceeb3ffee69f/tools'))
 SDK=Path(os.environ.get('ANDROID_HOME',CACHE/'sdk'))
-BT=next((SDK/'build-tools').glob('*/aapt2')).parent if (SDK/'build-tools').exists() else None
-PLATFORM=next((SDK/'platforms').glob('*/android.jar')) if (SDK/'platforms').exists() else None
+BT=(SDK/'build-tools/35.0.0') if (SDK/'build-tools/35.0.0/aapt2').is_file() else next((SDK/'build-tools').glob('*/aapt2')).parent if (SDK/'build-tools').exists() else None
+PLATFORM=SDK/'platforms/android-35/android.jar' if (SDK/'platforms/android-35/android.jar').is_file() else None
 
 def run(*args):subprocess.run([str(x) for x in args],check=True,cwd=ROOT)
 def identity():
