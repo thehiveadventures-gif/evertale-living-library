@@ -25,6 +25,7 @@ public final class LibraryStore {
     return instance;
   }
   private LibraryStore(Context c) throws Exception {
+    WritingStyles.load(c);
     context=c; root=new File(c.getFilesDir(),"library"); media=new File(root,"media");
     if (!media.isDirectory() && !media.mkdirs()) throw new IOException("Cannot open your library");
     manifest=new AtomicFile(new File(root,"library.json"));
@@ -61,9 +62,14 @@ public final class LibraryStore {
   public JSONObject getChapter(String b,String c) throws Exception {return chapter(getBook(b),c);}
   public void editChapter(String b,String c,Edit e) throws Exception {edit(d->e.apply(chapter(book(d,b),c)));}
   public String createBook(String genre,String instruction) throws Exception {
+    return createBook(genre,instruction,WritingStyles.DEFAULT);
+  }
+  public String createBook(String genre,String instruction,String style) throws Exception {
     if(instruction.trim().isEmpty()||instruction.length()>16000)throw new IOException("Give the author a short idea to begin with");
     final String key=id();edit(d->{
       JSONObject b=new JSONObject().put("id",key).put("title","An unwritten world").put("genre",genre).put("instruction",instruction).put("synopsis",instruction).put("cover","").put("bible",emptyBible()).put("chapters",new JSONArray()).put("createdAt",System.currentTimeMillis());
+      b.put("writingStyle",WritingStyles.find(style));
+      b.getJSONObject("bible").put("voice",WritingStyles.find(style).getJSONObject("craft").getString("Narrative voice"));
       d.getJSONArray("books").put(b); JSONArray g=d.getJSONArray("genres");boolean exists=false;for(int i=0;i<g.length();i++)exists|=g.getString(i).equals(genre);if(!exists)g.put(genre);
     });return key;
   }
@@ -73,11 +79,17 @@ public final class LibraryStore {
   public String addChapter(String b,JSONObject draft) throws Exception {
     validateDraft(draft);final String key=id();edit(d->{
       JSONObject bk=book(d,b);JSONObject c=copy(draft);c.put("id",key).put("status","draft").put("phase","Awaiting illustrations").put("createdAt",System.currentTimeMillis()).put("voice","lilt").put("bibleBefore",copy(bk.getJSONObject("bible")));
+      c.put("writingStyle",draft.optJSONObject("writingStyle")==null?WritingStyles.selected(bk):copy(draft.getJSONObject("writingStyle")));
+      if(bk.optJSONObject("collaboration")!=null){JSONObject contributor=StoryExchange.identity(context);if(contributor.optString("name").isEmpty())throw new IOException("Choose your storyteller name before adding a shared chapter");c.put("contributor",contributor);StoryExchange.addContributor(bk.getJSONObject("collaboration"),contributor);}
       JSONArray scenes=c.getJSONArray("scenes");for(int i=0;i<scenes.length();i++){JSONObject s=scenes.getJSONObject(i);s.put("id",id()).put("image","").put("audio","").put("durationMs",0);}
       bk.getJSONArray("chapters").put(c);
       if(draft.optString("bookTitle").trim().length()>0&&bk.getJSONArray("chapters").length()==1)bk.put("title",draft.getString("bookTitle"));
       if(draft.optString("synopsis").trim().length()>0&&bk.getJSONArray("chapters").length()==1)bk.put("synopsis",draft.getString("synopsis"));
     });return key;
+  }
+  public void setWritingStyle(String b,String style,String notes)throws Exception {
+    JSONObject profile=WritingStyles.find(style);if(notes.length()>2000)throw new IOException("Keep extra style notes under 2,000 characters");
+    edit(d->book(d,b).put("writingStyle",profile).put("styleNotes",notes));
   }
   public static void validateDraft(JSONObject c) throws Exception {
     if(c.optString("title").trim().isEmpty()||c.optString("title").length()>250)throw new IOException("Chapter needs a title");

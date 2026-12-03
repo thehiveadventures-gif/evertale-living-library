@@ -1,7 +1,35 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p tests/output
-adb install -r dist/EverTale-0.1.0.apk
+adb install -r build/previous-release/dist/EverTale-0.1.0.apk
+adb shell am start -W -n com.evertale.library/.MainActivity
+sleep 4
+adb shell am force-stop com.evertale.library
+adb exec-out run-as com.evertale.library cat files/library/library.json > tests/output/upgrade-seeded.json
+python3 - <<'PYUPGRADE'
+import json
+from pathlib import Path
+p=Path('tests/output/upgrade-seeded.json');d=json.loads(p.read_text())
+d['position']={'book':'welcome-lanterns','chapter':'welcome-chapter-one','ms':2357}
+d['bookmarks'].append({'id':'upgrade-bookmark','book':'welcome-lanterns','chapter':'welcome-chapter-one','ms':1400,'label':'Before upgrading'})
+p.write_text(json.dumps(d))
+PYUPGRADE
+adb push tests/output/upgrade-seeded.json /data/local/tmp/evertale-upgrade.json
+adb shell chmod 644 /data/local/tmp/evertale-upgrade.json
+adb shell run-as com.evertale.library cp /data/local/tmp/evertale-upgrade.json files/library/library.json
+adb install -r dist/EverTale-0.2.0.apk
+adb shell am start -W -n com.evertale.library/.MainActivity
+sleep 4
+adb shell am force-stop com.evertale.library
+adb exec-out run-as com.evertale.library cat files/library/library.json > tests/output/upgrade-after.json
+python3 - <<'PYUPGRADE'
+import json
+from pathlib import Path
+before=json.loads(Path('tests/output/upgrade-seeded.json').read_text());after=json.loads(Path('tests/output/upgrade-after.json').read_text())
+assert before==after,'Installing 0.2.0 over 0.1.0 altered the existing library'
+Path('tests/output/upgrade-verification.json').write_text(json.dumps({'passed':True,'from':'0.1.0','to':'0.2.0','books':len(after['books']),'positionMs':after['position']['ms'],'bookmarks':len(after['bookmarks']),'signing':'Same ephemeral CI identity; owner certificate checked separately'},indent=2))
+print('UPGRADE VERIFICATION PASSED; books, chapters, media references, bookmarks and reading position preserved')
+PYUPGRADE
 adb install -r dist/EverTale-Tests.apk
 adb shell pm grant com.evertale.library android.permission.POST_NOTIFICATIONS
 adb shell cmd connectivity airplane-mode enable

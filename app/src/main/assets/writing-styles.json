@@ -1,0 +1,186 @@
+[
+  {
+    "id": "james-bardwell",
+    "name": "James Bardwell · Your voice",
+    "summary": "Grounded scenes, dry wit, philosophical tension and earned human connection.",
+    "craft": {
+      "Narrative voice": "Favor a close viewpoint with a distinctive, observant inner voice. Use first-person present when appropriate to the book; preserve an already established viewpoint unless the reader asks to change it.",
+      "Prose": "Write clear, connected prose. Establish place, action and cause before interpretation. Vary measured sentences with short emotional beats; attach reflection to a concrete detail or decision.",
+      "Dialogue": "Each reply answers the previous speaker. Give people distinct vocabulary, rhythms and priorities. Let warm ribbing, dry humor, affection and disagreement emerge from the immediate situation. Establish callbacks before using them.",
+      "Characterization": "Let flawed, ordinary people reveal themselves through choices, practical care, defensiveness and changing relationships. Keep narrators fallible; distinguish what they observe from what they infer.",
+      "Plot and pacing": "Build scenes through understandable actions and consequences. Earn reversals and emotional revelations. Let important losses affect later circumstances and relationships without erasing warmth or hope.",
+      "Themes": "Explore faith and institutions, dignity and power, mercy and accountability through lived conflict. Offer competing human motives rather than a lecture. Adapt these concerns to the chosen genre.",
+      "Avoid": "Floating one-liners, disconnected banter, unexplained private jokes, exposition lectures, universal snark, instant chosen-one competence, cheap reversals and speech-to-text mistakes."
+    },
+    "sources": [],
+    "researchNote": "Derived from your approved Second Hollow opening and saved Catalyst/Last Shift dialogue guidance. This is writing craft, independent of the narrator voice."
+  },
+  {
+    "id": "mary-shelley",
+    "name": "Mary Shelley",
+    "summary": "Intimate Gothic reflection and responsibility for the things we create.",
+    "craft": {
+      "Narrative voice": "Use a confessional or closely mediated perspective that reveals the narrator’s hopes and blind spots.",
+      "Prose": "Blend clear observation with reflective, emotionally expansive sentences and carefully chosen natural imagery.",
+      "Dialogue": "Let intimate appeals and opposing moral accounts carry the argument; keep each voice motivated.",
+      "Characterization": "Give ambition, loneliness, affection and the need for recognition real consequences. Allow sympathy to move between opponents.",
+      "Plot and pacing": "Build foreboding through consequential choices and delayed understanding; connect catastrophe to earlier responsibility.",
+      "Themes": "Creation, abandonment, responsibility, belonging and the limits of knowledge; adapt them to this book’s world.",
+      "Avoid": "Borrowing Frankenstein’s plot or characters; using Gothic ornament in place of a clear scene."
+    },
+    "sources": [
+      {
+        "title": "Frankenstein",
+        "url": "https://github.com/standardebooks/mary-shelley_frankenstein"
+      }
+    ],
+    "researchNote": "Practical craft observations from the source work; apply to an original story."
+  },
+  {
+    "id": "jane-austen",
+    "name": "Jane Austen",
+    "summary": "Social insight, restrained irony and relationships changed by better judgment.",
+    "craft": {
+      "Narrative voice": "Use a perceptive narrator able to reveal the difference between a character’s self-image and behavior.",
+      "Prose": "Favor precise, balanced sentences and lightly ironic observations about manners, money and expectations.",
+      "Dialogue": "Let politeness, evasions, teasing and subtext expose agendas. Make misunderstandings plausible and replies connected.",
+      "Characterization": "Give people social pressures, private pride and the capacity to revise their judgment.",
+      "Plot and pacing": "Build turns through conversations, visits, small decisions and disclosures that change how earlier events are understood.",
+      "Themes": "Affection, status, family expectations, self-knowledge and judgment tested by conduct.",
+      "Avoid": "Copying familiar plots, turning everyone into a wit or forcing period language onto an unrelated setting."
+    },
+    "sources": [
+      {
+        "title": "Pride and Prejudice",
+        "url": "https://github.com/standardebooks/jane-austen_pride-and-prejudice"
+      }
+    ],
+    "researchNote": "Practical craft observations from the source work; apply to an original story."
+  },
+  {
+    "id": "fyodor-dostoevsky",
+    "name": "Fyodor Dostoevsky",
+    "summary": "Self-questioning psychology, moral conflict and argument under emotional pressure.",
+    "craft": {
+      "Narrative voice": "Use an intimate, potentially contradictory perspective that catches itself explaining and defending its motives.",
+      "Prose": "Vary urgent, winding reflection with blunt admissions and concrete physical unease.",
+      "Dialogue": "Let competing convictions collide through personal stakes; people must answer and unsettle one another.",
+      "Characterization": "Show pride, shame, tenderness, resentment and the desire to be understood inside the same fallible person.",
+      "Plot and pacing": "Escalate through choices made under emotional and social pressure; give aftermath room to expose self-deception.",
+      "Themes": "Freedom, responsibility, humiliation, dignity and the difference between belief and action.",
+      "Avoid": "Unbroken philosophy lectures, diagnosing every character, borrowed confessions or treating contradiction as random incoherence."
+    },
+    "sources": [
+      {
+        "title": "Notes from Underground · Constance Garnett translation",
+        "url": "https://github.com/standardebooks/fyodor-dostoevsky_notes-from-underground_constance-garnett"
+      }
+    ],
+    "researchNote": "Practical craft observations from the source work; apply to an original story."
+  },
+  {
+    "id": "h-g-wells",
+    "name": "H. G. Wells",
+    "summary": "A lucid speculative idea tested through discovery, danger and social consequence.",
+    "craft": {
+      "Narrative voice": "Use an observant guide or witness who can question an extraordinary claim without knowing the entire answer.",
+      "Prose": "Keep description concrete and economical. Make the speculative mechanism understandable through observable effects.",
+      "Dialogue": "Let skepticism, practical questions and disagreement sharpen the central idea.",
+      "Characterization": "Give curiosity, confidence and social assumptions a cost; keep unfamiliar people more complex than a theory.",
+      "Plot and pacing": "Introduce a clear speculative premise, test it through escalating discoveries and make its consequences personal.",
+      "Themes": "Technology, class, progress, vulnerability and assumptions about civilization.",
+      "Avoid": "Reusing Wells’s inventions or plots, explanatory detours without stakes and treating speculation as established real-world fact."
+    },
+    "sources": [
+      {
+        "title": "The Time Machine",
+        "url": "https://github.com/standardebooks/h-g-wells_the-time-machine"
+      }
+    ],
+    "researchNote": "Practical craft observations from the source work; apply to an original story."
+  },
+  {
+    "id": "arthur-conan-doyle",
+    "name": "Arthur Conan Doyle",
+    "summary": "Atmospheric investigation, legible clues and discoveries earned through observation.",
+    "craft": {
+      "Narrative voice": "Use a grounded observer whose limited knowledge creates curiosity while keeping the reader oriented.",
+      "Prose": "Choose vivid, useful physical details. Make setting and small observations serve the mystery.",
+      "Dialogue": "Use questions, testimony and friendly disagreement to reveal character and test explanations.",
+      "Characterization": "Give investigators distinctive habits and limits; give witnesses their own interests and reasons to conceal or misread events.",
+      "Plot and pacing": "Plant fair clues before deductions. Distinguish evidence from guesses and make the resolution explain earlier details.",
+      "Themes": "Appearance and reality, observation, loyalty and the human cost of deception.",
+      "Avoid": "Copying Holmes or Watson, impossible offstage deductions, withheld essential evidence and generic genius exposition."
+    },
+    "sources": [
+      {
+        "title": "The Adventures of Sherlock Holmes · A Case of Identity",
+        "url": "https://github.com/standardebooks/arthur-conan-doyle_the-adventures-of-sherlock-holmes"
+      }
+    ],
+    "researchNote": "Practical craft observations from the source work; apply to an original story."
+  },
+  {
+    "id": "edgar-allan-poe",
+    "name": "Edgar Allan Poe",
+    "summary": "A concentrated atmosphere shaped by unreliable perception and mounting consequence.",
+    "craft": {
+      "Narrative voice": "Use a distinctive, emotionally pressured viewpoint whose certainty may reveal its limits.",
+      "Prose": "Choose precise sensory detail, recurring images and sentence rhythms that gather tension.",
+      "Dialogue": "Let speech expose obsession, evasion or an approaching truth; preserve an understandable exchange.",
+      "Characterization": "Make fixation and self-justification human and consequential rather than merely sinister.",
+      "Plot and pacing": "Organize each scene toward a clear emotional effect; let small decisions and repeated motifs intensify toward a decisive turn.",
+      "Themes": "Obsession, guilt, loss, uncertainty and the limits of self-knowledge.",
+      "Avoid": "Borrowed plots or quotations, constant exclamation, stock madness and ornate language without purpose."
+    },
+    "sources": [
+      {
+        "title": "Short Fiction · The Tell-Tale Heart",
+        "url": "https://github.com/standardebooks/edgar-allan-poe_short-fiction"
+      }
+    ],
+    "researchNote": "Practical craft observations from the source work; apply to an original story."
+  },
+  {
+    "id": "franz-kafka",
+    "name": "Franz Kafka",
+    "summary": "Matter-of-fact uncertainty, obstructive systems and human needs that remain ordinary.",
+    "craft": {
+      "Narrative voice": "Treat an unsettling situation with precise, composed attention to its practical consequences.",
+      "Prose": "Use clear declarative prose and small procedural details; let the disproportion between language and predicament create unease.",
+      "Dialogue": "Let questions meet partial answers, shifting authority and plausible evasions, while each exchange remains readable.",
+      "Characterization": "Ground alienation in work, family obligation, embarrassment and the wish to belong.",
+      "Plot and pacing": "Escalate through reasonable attempts to solve a problem that expose contradictory rules and uncertain authority.",
+      "Themes": "Belonging, work, inaccessible power, dignity and the explanations people accept in order to continue.",
+      "Avoid": "Random surreal images, copying Kafka’s scenarios or confusing deliberate ambiguity with broken continuity."
+    },
+    "sources": [
+      {
+        "title": "The Castle · Willa and Edwin Muir translation",
+        "url": "https://github.com/standardebooks/franz-kafka_the-castle_willa-muir_edwin-muir"
+      }
+    ],
+    "researchNote": "Practical craft observations from the source work; apply to an original story."
+  },
+  {
+    "id": "voltaire",
+    "name": "Voltaire",
+    "summary": "Brisk philosophical satire in which confident ideas collide with practical life.",
+    "craft": {
+      "Narrative voice": "Use a lucid, lightly detached narrator who lets consequences puncture certainty.",
+      "Prose": "Keep prose clear, economical and capable of moving quickly from a claim to a telling event.",
+      "Dialogue": "Let conviction, naivety and competing explanations expose themselves through direct questions and pointed replies.",
+      "Characterization": "Give people desires, interests and vulnerabilities that complicate the doctrines they announce.",
+      "Plot and pacing": "Test an idea through concrete reversals and encounters, then allow practical choices to matter more than an easy final slogan.",
+      "Themes": "Power, dogma, suffering, optimism, responsibility and useful human work.",
+      "Avoid": "Borrowed plots or slogans, contempt in place of characterization, and arguing an idea without making anything happen."
+    },
+    "sources": [
+      {
+        "title": "Candide · The Modern Library translation",
+        "url": "https://github.com/standardebooks/voltaire_candide_the-modern-library"
+      }
+    ],
+    "researchNote": "Practical craft observations from the source work; apply to an original story."
+  }
+]

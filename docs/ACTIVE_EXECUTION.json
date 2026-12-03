@@ -1,15 +1,15 @@
 {
   "project": "EverTale: The Living Library",
-  "state": "TEST_RELEASE_READY",
+  "state": "VERIFYING",
   "date": "2026-12-03",
   "budget_additional_usd": 0,
   "repository": "thehiveadventures-gif/evertale-living-library",
   "branch": "main",
-  "milestone": "First signed APK delivered; owner-device/provider acceptance pending",
+  "milestone": "0.2 cooperative stories and researched writing profiles",
   "lilt_source_recovered": true,
   "forge_dependency": false,
-  "last_verified": "12 native Android checks passed, offline Lilt, background/media controls, backups and cold-reopen position; UI 320/390/768",
-  "next_action": "Install on S26, verify welcome story, connect free author/artist, test actual generated illustrated continuation and Bluetooth",
+  "last_verified": "0.2 compiles; extended UI/bridge contract tests passed at 320, 390, 768 including shared shelf, manual chapter writing, source profiles and original preservation",
+  "next_action": "Run 21 native checks and real 0.1-to-0.2 install-over verification; repair failures, package owner-signed APK and record artifact",
   "blockers": [
     "Owner phone author/image provider connections not available to this environment",
     "Physical Galaxy S26 Android17/Bluetooth acceptance pending"
@@ -19,7 +19,7 @@
     "Perchance automation prohibited; assisted human workflow only",
     "Physical Galaxy S26 acceptance pending"
   ],
-  "last_commit": "8297cf391371e2b4b743edad84148d0c6e5efe39",
+  "last_commit": "6d7cbe2aa3db30b691cc4331b4cd1cc25ca98030",
   "native_tests_passed": 12,
   "additional_spend_usd": 0,
   "verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47210326172",
