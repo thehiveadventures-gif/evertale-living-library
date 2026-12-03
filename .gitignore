@@ -1,0 +1,10 @@
+build/
+dist/
+runtime/
+private/
+*.keystore
+*.p12
+*.jks
+*.log
+__pycache__/
+node_modules/

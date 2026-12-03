@@ -1,0 +1,182 @@
+{
+  "id": "welcome-lanterns",
+  "title": "The Lanterns We Leave",
+  "genre": "Fantasy",
+  "synopsis": "A lantern maker returns to the town she abandoned and discovers that some lights are kept for the living. A quiet story of grief, repair, and the courage to come home.",
+  "instruction": "A coastal lantern maker, estranged from her mother, returns after her death. No chosen ones. Let hope be an act of ordinary care.",
+  "cover": "",
+  "createdAt": 1796331600000,
+  "bible": {
+    "characters": [
+      {
+        "name": "Mira Vale",
+        "appearance": "32, warm brown skin, shoulder-length curly black hair, small pale scar across left eyebrow, faded dark teal wool coat and ochre scarf",
+        "personality": "Guarded, observant, gentle with broken things",
+        "motivation": "Repair her mother's last sea lantern and understand why she left it unfinished"
+      },
+      {
+        "name": "Elias",
+        "appearance": "Lean elderly harbor keeper, white hair, weathered navy coat",
+        "personality": "Patient, plainspoken, respects silence",
+        "motivation": "Keep the harbor lights and welcome Mira home"
+      }
+    ],
+    "relationships": [
+      "Mira's mother has died; their last conversation was an argument. Elias was her mother's friend."
+    ],
+    "locations": [
+      "The coastal village of Lowmere",
+      "Her mother's lantern workshop",
+      "Stone harbor pier"
+    ],
+    "worldRules": [
+      "The sea lights may carry memory, but never return the dead"
+    ],
+    "objects": [
+      "A small unfinished brass lantern",
+      "A folded note left by Mira's mother"
+    ],
+    "events": [],
+    "timeline": [
+      "Mira left Lowmere seven years ago",
+      "Her mother died last winter",
+      "Mira returns at dusk in autumn"
+    ],
+    "threads": [
+      "Why did her mother leave one sea lantern unfinished?"
+    ],
+    "voice": "Intimate third person, lyrical but restrained; hope earned by ordinary choices",
+    "artStyle": "Detailed painted deluxe book illustration, natural faces, coastal twilight, deep indigo and teal with warm amber lanterns; no text",
+    "summaries": []
+  },
+  "chapters": [
+    {
+      "id": "welcome-chapter-one",
+      "title": "A Light at the End of the Pier",
+      "status": "draft",
+      "phase": "Ready for Lilt to narrate",
+      "voice": "lilt",
+      "authorProvider": "Original welcome story written for EverTale",
+      "summary": "Mira returns to Lowmere and finds her mother's unfinished lantern. A note asks her to leave a light for herself. With Elias she lights it at the pier and sees many lights across the water. She chooses to stay and repair the workshop.",
+      "scenes": [
+        {
+          "id": "welcome-scene-one",
+          "imageName": "harbor",
+          "image": "",
+          "audio": "",
+          "durationMs": 0,
+          "text": "The lanterns of Lowmere were lit before the houses. Mira had forgotten that. She remembered the harbor as a place of noise, but tonight even the gulls seemed careful. Rain shone on the cobbles. At the end of the pier, one brass lantern hung dark.\n\nElias stood beside it, older than she had allowed him to become in memory. He did not ask why she had stayed away.\n\n‘Your mother never finished that one,’ he said.\n\nMira tightened her ochre scarf. ‘She finished everything.’\n\n‘Most things.’ He placed a small iron key in her palm. ‘The workshop still opens.’\n\nShe had crossed half the country rehearsing what she would say about her mother. None of it helped her turn the key.",
+          "prompt": "Mira Vale, warm brown skin, curly black hair, dark teal coat and ochre scarf, returns to a wet coastal village pier at twilight carrying a small brass lantern; one harbor lantern is dark. Deep indigo sea, warm amber lights."
+        },
+        {
+          "id": "welcome-scene-two",
+          "imageName": "workshop",
+          "image": "",
+          "audio": "",
+          "durationMs": 0,
+          "text": "Inside, the workshop smelled of lamp oil and orange peel. Her mother's tools lay where her hands had left them. Mira sat at the desk and opened the unfinished lantern. Between the brass ribs she found a folded note.\n\nI know you needed to leave, it said. I hope, one day, you know that too.\n\nBelow it, in smaller writing: Leave a light for yourself. You have always been better at finding your way than forgiving the distance.\n\nMira read the words until they stopped looking like words. She had wanted an answer to their last argument. Here was something more difficult: permission to stop having it.\n\nOutside, the harbor bell sounded. She fitted a new wick into the lantern, and discovered that her hands still remembered the work.",
+          "prompt": "Mira Vale at her late mother's old wooden lantern maker's desk, opening a small brass lantern and finding a folded note, tears in her eyes, warm candlelight, brass tools, blue twilight window, intimate emotional portrait."
+        },
+        {
+          "id": "welcome-scene-three",
+          "imageName": "shore",
+          "image": "",
+          "audio": "",
+          "durationMs": 0,
+          "text": "Elias was waiting at the end of the pier. Mira lifted the lantern between them and struck a match. For a moment the little flame leaned hard against the wind. Then it steadied.\n\nFar out on the water, a light answered. Another followed. Soon the sea held a hundred small golden points, as though the stars had come down to rest.\n\n‘Are they the dead?’ Mira whispered.\n\nElias shook his head. ‘People ask that. Your mother said a light ought to be for whoever still needs it.’\n\nMira watched until her eyes grew wet. She could not repair the years, or speak to the woman who had written the note. But the workshop roof leaked, and someone would need to mend it before winter.\n\n‘I'll stay a little while,’ she said.\n\nThe lantern burned on.",
+          "prompt": "Mira Vale and Elias the white-haired harbor keeper together lift a glowing brass lantern at the end of a wet stone pier. Hundreds of warm golden lights appear across the midnight teal sea; silver stars, hope and quiet grief."
+        }
+      ],
+      "bibleBefore": {
+        "characters": [
+          {
+            "name": "Mira Vale",
+            "appearance": "32, warm brown skin, shoulder-length curly black hair, small pale scar across left eyebrow, faded dark teal wool coat and ochre scarf",
+            "personality": "Guarded, observant, gentle with broken things",
+            "motivation": "Repair her mother's last sea lantern and understand why she left it unfinished"
+          },
+          {
+            "name": "Elias",
+            "appearance": "Lean elderly harbor keeper, white hair, weathered navy coat",
+            "personality": "Patient, plainspoken, respects silence",
+            "motivation": "Keep the harbor lights and welcome Mira home"
+          }
+        ],
+        "relationships": [
+          "Mira's mother has died; their last conversation was an argument. Elias was her mother's friend."
+        ],
+        "locations": [
+          "The coastal village of Lowmere",
+          "Her mother's lantern workshop",
+          "Stone harbor pier"
+        ],
+        "worldRules": [
+          "The sea lights may carry memory, but never return the dead"
+        ],
+        "objects": [
+          "A small unfinished brass lantern",
+          "A folded note left by Mira's mother"
+        ],
+        "events": [],
+        "timeline": [
+          "Mira left Lowmere seven years ago",
+          "Her mother died last winter",
+          "Mira returns at dusk in autumn"
+        ],
+        "threads": [
+          "Why did her mother leave one sea lantern unfinished?"
+        ],
+        "voice": "Intimate third person, lyrical but restrained; hope earned by ordinary choices",
+        "artStyle": "Detailed painted deluxe book illustration, natural faces, coastal twilight, deep indigo and teal with warm amber lanterns; no text",
+        "summaries": []
+      },
+      "bibleAfter": {
+        "characters": [
+          {
+            "name": "Mira Vale",
+            "appearance": "32, warm brown skin, shoulder-length curly black hair, small pale scar across left eyebrow, faded dark teal wool coat and ochre scarf",
+            "personality": "Guarded, observant, gentle with broken things",
+            "motivation": "Repair her mother's last sea lantern and understand why she left it unfinished",
+            "development": "Begins to forgive herself for leaving and chooses to repair the workshop"
+          },
+          {
+            "name": "Elias",
+            "appearance": "Lean elderly harbor keeper, white hair, weathered navy coat",
+            "personality": "Patient, plainspoken, respects silence",
+            "motivation": "Keep the harbor lights and welcome Mira home"
+          }
+        ],
+        "relationships": [
+          "Mira's mother has died; their last conversation was an argument. Elias was her mother's friend."
+        ],
+        "locations": [
+          "The coastal village of Lowmere",
+          "Her mother's lantern workshop",
+          "Stone harbor pier"
+        ],
+        "worldRules": [
+          "The sea lights may carry memory, but never return the dead"
+        ],
+        "objects": [
+          "A small unfinished brass lantern",
+          "A folded note left by Mira's mother"
+        ],
+        "events": [
+          "Mira returns to Lowmere and finds her mother's unfinished lantern. A note asks her to leave a light for herself. With Elias she lights it at the pier and sees many lights across the water. She chooses to stay and repair the workshop."
+        ],
+        "timeline": [
+          "Mira left Lowmere seven years ago",
+          "Her mother died last winter",
+          "Mira returns at dusk in autumn",
+          "Mira lights the lantern and decides to stay"
+        ],
+        "threads": [
+          "Where do the answering sea lights come from?"
+        ],
+        "voice": "Intimate third person, lyrical but restrained; hope earned by ordinary choices",
+        "artStyle": "Detailed painted deluxe book illustration, natural faces, coastal twilight, deep indigo and teal with warm amber lanterns; no text",
+        "summaries": []
+      }
+    }
+  ]
+}
