@@ -29,7 +29,7 @@ public final class PlaybackService extends Service {
     startForeground(7,notification());if(in==null)return START_NOT_STICKY;
     String action=in.getStringExtra("action");if(action==null)action="play";
     try{switch(action){
-      case "play":String b=in.getStringExtra("book"),c=in.getStringExtra("chapter");if(b!=null&&c!=null&&(!b.equals(bookId)||!c.equals(chapterId)||player==null)){load(b,c,in.getLongExtra("position",0));}resume();break;
+      case "play":String b=in.getStringExtra("book"),c=in.getStringExtra("chapter");if(b!=null&&c!=null&&(!b.equals(bookId)||!c.equals(chapterId)||player==null)){load(b,c,in.getLongExtra("position",0));}else if(in.hasExtra("position")){seekChapter(in.getLongExtra("position",position()));}resume();break;
       case "toggle":if(playing)pause();else resume();break;case "pause":pause();break;
       case "seek":seekChapter(in.getLongExtra("position",0));break;
       case "forward":seekChapter(position()+15000);break;case "rewind":seekChapter(position()-15000);break;
