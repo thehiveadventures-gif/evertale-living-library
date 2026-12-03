@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "width": 320,
+      "noSetupWriting": true,
+      "passed": true,
+      "sharedShelf": true,
+      "chapterWriting": true,
+      "authorSelection": true,
+      "originalPreserved": true
+    },
+    {
+      "width": 390,
+      "noSetupWriting": true,
+      "passed": true,
+      "sharedShelf": true,
+      "chapterWriting": true,
+      "authorSelection": true,
+      "originalPreserved": true
+    },
+    {
+      "width": 768,
+      "noSetupWriting": true,
+      "passed": true,
+      "sharedShelf": true,
+      "chapterWriting": true,
+      "authorSelection": true,
+      "originalPreserved": true
+    }
+  ],
+  "errors": [],
+  "evidence": "Browser UI contract fixtures; does not establish Android or AI provider operation"
+}

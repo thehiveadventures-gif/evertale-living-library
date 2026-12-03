@@ -1,0 +1,33 @@
+{
+  "kind": "Actual public anonymous API calls from development host; distinct from Android tests",
+  "date": "2026-12-03",
+  "account_or_private_key_required": false,
+  "additional_spend_usd": 0,
+  "text": {
+    "provider": "AI Horde native chat API",
+    "model": "koboldcpp/G4-MeroMero-26B-A4B-it-uncensored-heretic",
+    "request": "522b0d14-ea62-4bf9-ae81-9c8de1668be6",
+    "book_title": "The Gear-Tooth Gap",
+    "scenes": 2,
+    "valid_json": true,
+    "finish_reason": "stop",
+    "elapsed_seconds": 50.87
+  },
+  "image": {
+    "provider": "AI Horde native image API",
+    "model": "Deliberate",
+    "request": "a421be56-cd55-4175-b31d-cee45e219196",
+    "generation": "19c0c004-7918-4baf-a28c-11acbb6c9687",
+    "seed": "789251",
+    "shared_publicly": false,
+    "downloaded_bytes": 38894,
+    "sha256": "68be4f8ffb3478437efaa0cd780d53d49b1a283f1f433342efdd56800fdb5e4d",
+    "width": 512,
+    "height": 768,
+    "format": "WEBP",
+    "verified_locally": true,
+    "visually_inspected": true,
+    "elapsed_seconds": 157.96
+  },
+  "limits": "Community queues and availability vary. Initial narrow-model image request was cancelled before generation; broader online painterly model selection completed."
+}

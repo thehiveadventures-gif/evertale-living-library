@@ -77,15 +77,17 @@ public final class LibraryStore {
     return new JSONObject().put("characters",new JSONArray()).put("relationships",new JSONArray()).put("locations",new JSONArray()).put("worldRules",new JSONArray()).put("objects",new JSONArray()).put("events",new JSONArray()).put("timeline",new JSONArray()).put("threads",new JSONArray()).put("voice","Lyrical, intimate third person; nuanced dialogue; hope earned through choices").put("artStyle","Detailed painterly deluxe book illustration; indigo, teal and warm amber; natural faces; no text").put("summaries",new JSONArray());
   }
   public String addChapter(String b,JSONObject draft) throws Exception {
-    validateDraft(draft);final String key=id();edit(d->{
-      JSONObject bk=book(d,b);JSONObject c=copy(draft);c.put("id",key).put("status","draft").put("phase","Awaiting illustrations").put("createdAt",System.currentTimeMillis()).put("voice","lilt").put("bibleBefore",copy(bk.getJSONObject("bible")));
+    validateDraft(draft);final String[] key={id()};edit(d->{
+      JSONObject bk=book(d,b);String generation=draft.optString("generationKey");JSONArray prior=bk.getJSONArray("chapters");if(!generation.isEmpty())for(int i=0;i<prior.length();i++)if(prior.getJSONObject(i).optString("generationKey").equals(generation)){key[0]=prior.getJSONObject(i).getString("id");return;}
+      JSONObject c=copy(draft);c.put("id",key[0]).put("status","draft").put("phase","Awaiting illustrations").put("createdAt",System.currentTimeMillis()).put("voice","lilt").put("bibleBefore",copy(bk.getJSONObject("bible")));
       c.put("writingStyle",draft.optJSONObject("writingStyle")==null?WritingStyles.selected(bk):copy(draft.getJSONObject("writingStyle")));
       if(bk.optJSONObject("collaboration")!=null){JSONObject contributor=StoryExchange.identity(context);if(contributor.optString("name").isEmpty())throw new IOException("Choose your storyteller name before adding a shared chapter");c.put("contributor",contributor);StoryExchange.addContributor(bk.getJSONObject("collaboration"),contributor);}
       JSONArray scenes=c.getJSONArray("scenes");for(int i=0;i<scenes.length();i++){JSONObject s=scenes.getJSONObject(i);s.put("id",id()).put("image","").put("audio","").put("durationMs",0);}
       bk.getJSONArray("chapters").put(c);
+      if(!generation.isEmpty()&&bk.optJSONObject("authorTask")!=null&&bk.getJSONObject("authorTask").optString("operation").equals(generation))bk.remove("authorTask");
       if(draft.optString("bookTitle").trim().length()>0&&bk.getJSONArray("chapters").length()==1)bk.put("title",draft.getString("bookTitle"));
       if(draft.optString("synopsis").trim().length()>0&&bk.getJSONArray("chapters").length()==1)bk.put("synopsis",draft.getString("synopsis"));
-    });return key;
+    });return key[0];
   }
   public void setWritingStyle(String b,String style,String notes)throws Exception {
     JSONObject profile=WritingStyles.find(style);if(notes.length()>2000)throw new IOException("Keep extra style notes under 2,000 characters");
@@ -142,6 +144,7 @@ public final class LibraryStore {
   public String fork(String b,int through,String name) throws Exception {
     final String key=id();edit(d->{JSONObject original=book(d,b),fresh=copy(original);JSONArray a=original.getJSONArray("chapters"),chapters=new JSONArray();for(int i=0;i<=through&&i<a.length();i++){JSONObject c=a.getJSONObject(i);if(!c.optString("status").equals("published"))break;chapters.put(copy(c));}
       fresh.put("id",key).put("title",original.getString("title")+" · "+name).put("chapters",chapters).put("forkedFrom",b).put("bible",chapters.length()>0?copy(chapters.getJSONObject(chapters.length()-1).getJSONObject("bibleAfter")):emptyBible());d.getJSONArray("books").put(fresh);
+      for(String field:new String[]{"authorTask","authorRecovery","job","error","pendingDirection"})fresh.remove(field);
     });return key;
   }
   public static void validateLibrary(JSONObject value) throws Exception {if(value.optInt("schema")!=1||value.optJSONArray("books")==null||value.optJSONArray("genres")==null)throw new IOException("Unsupported library backup");}

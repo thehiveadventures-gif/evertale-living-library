@@ -33,8 +33,8 @@ public final class StoryExchange {
     JSONObject who=contributor();String id=LibraryStore.id();
     store.edit(d->{JSONObject source=LibraryStore.book(d,bookId),shared=LibraryStore.copy(source);
       shared.put("id",id).put("collaboration",new JSONObject().put("projectId",LibraryStore.id()).put("originBookId",bookId).put("label","Our shared story").put("contributors",new JSONArray().put(who)).put("createdAt",System.currentTimeMillis()));
-      shared.remove("job");shared.remove("error");shared.remove("pendingDirection");
-      JSONArray chapters=shared.getJSONArray("chapters");for(int i=0;i<chapters.length();i++)if(chapters.getJSONObject(i).optJSONObject("contributor")==null)chapters.getJSONObject(i).put("contributor",new JSONObject(who.toString()).put("role","Original edition shared by"));
+      for(String field:new String[]{"job","error","pendingDirection","authorTask","authorRecovery"})shared.remove(field);
+      JSONArray chapters=shared.getJSONArray("chapters");for(int i=0;i<chapters.length();i++){JSONObject c=chapters.getJSONObject(i);if(c.optJSONObject("contributor")==null)c.put("contributor",new JSONObject(who.toString()).put("role","Original edition shared by"));JSONArray scenes=c.getJSONArray("scenes");for(int j=0;j<scenes.length();j++)scenes.getJSONObject(j).remove("artTask");}
       d.getJSONArray("books").put(shared);
     });return id;
   }
@@ -47,8 +47,8 @@ public final class StoryExchange {
     return all;
   }
   private static void cleanBook(JSONObject book)throws Exception {
-    for(String field:new String[]{"job","error","pendingDirection","bookmarks","position","config","profile","apiKey","token"})book.remove(field);
-    JSONArray chapters=book.getJSONArray("chapters");for(int i=0;i<chapters.length();i++){JSONObject c=chapters.getJSONObject(i);c.remove("error");if(!c.optString("status").equals("published"))c.put("status","draft").put("phase","Shared draft · ready to continue");}
+    for(String field:new String[]{"job","error","pendingDirection","authorTask","authorRecovery","bookmarks","position","config","profile","apiKey","token"})book.remove(field);
+    JSONArray chapters=book.getJSONArray("chapters");for(int i=0;i<chapters.length();i++){JSONObject c=chapters.getJSONObject(i);c.remove("error");JSONArray scenes=c.getJSONArray("scenes");for(int j=0;j<scenes.length();j++)scenes.getJSONObject(j).remove("artTask");if(!c.optString("status").equals("published"))c.put("status","draft").put("phase","Shared draft · ready to continue");}
   }
   public void export(String bookId,OutputStream destination)throws Exception {
     JSONObject b=store.getBook(bookId);if(b.optJSONObject("collaboration")==null)throw new IOException("Make a shared copy first");
@@ -101,7 +101,7 @@ public final class StoryExchange {
     });return result;
   }
   private static JSONObject publishedBible(JSONObject c)throws Exception {
-    JSONObject bible=LibraryStore.copy(c.getJSONObject("bibleAfter"));JSONArray summaries=bible.optJSONArray("summaries");if(summaries==null)summaries=new JSONArray();String summary=c.optString("summary");boolean exists=false;for(int i=0;i<summaries.length();i++)exists|=summaries.getString(i).equals(summary);if(!exists)summaries.put(summary);bible.put("summaries",summaries);return bible;
+    JSONObject bible=LibraryStore.copy(c.getJSONObject("bibleAfter"));JSONArray summaries=bible.optJSONArray("summaries");if(summaries==null)summaries=new JSONArray();String summary=c.optString("summary");boolean exists=false;for(int i=0;i<summaries.length();i++)exists|=String.valueOf(summaries.get(i)).equals(summary);if(!exists)summaries.put(summary);bible.put("summaries",summaries);return bible;
   }
   private static void combineContributors(JSONObject into,JSONObject from)throws Exception {JSONArray list=from.optJSONArray("contributors");if(list!=null)for(int i=0;i<list.length();i++)addContributor(into,list.getJSONObject(i));}
   static void addContributor(JSONObject co,JSONObject who)throws Exception {

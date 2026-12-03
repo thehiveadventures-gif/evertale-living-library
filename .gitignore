@@ -12,3 +12,6 @@ node_modules/
 # Generated test evidence is curated into docs/evidence before committing.
 tests/output/
 deliverables/
+
+# Provider investigation and live request checkpoints stay outside source.
+research/

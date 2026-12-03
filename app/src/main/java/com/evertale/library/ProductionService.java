@@ -10,20 +10,20 @@ import org.json.*;
 
 /** A resumable chapter pipeline; each successful asset is committed before the next starts. */
 public final class ProductionService extends Service {
-  public static volatile boolean running;public static volatile String progress="";private final ExecutorService worker=Executors.newSingleThreadExecutor();
+  public static volatile boolean running;public static volatile String progress="",bookId="";private final ExecutorService worker=Executors.newSingleThreadExecutor();
   public void onCreate(){super.onCreate();getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel("production","Story preparation",NotificationManager.IMPORTANCE_LOW));}
   private void notice(String message){progress=message;Notification n=new Notification.Builder(this,"production").setSmallIcon(R.drawable.icon).setContentTitle("EverTale · preparing your book").setContentText(message).setOnlyAlertOnce(true).setOngoing(true).build();startForeground(8,n);}
   public int onStartCommand(Intent in,int flags,int startId){if(in==null){stopSelf();return START_NOT_STICKY;}if(running)return START_NOT_STICKY;running=true;notice("Opening the Author’s Desk");String book=in.getStringExtra("book"),chapter=in.getStringExtra("chapter"),direction=in.getStringExtra("direction"),voice=in.getStringExtra("voice");
-    worker.execute(()->{String current=chapter;try{LibraryStore store=LibraryStore.get(this);Providers providers=new Providers(this);
+    bookId=book;worker.execute(()->{String current=chapter;try{LibraryStore store=LibraryStore.get(this);Providers providers=new Providers(this);
       if(current==null||current.isEmpty()){
         final String creativeDirection=direction==null||direction.trim().isEmpty()?store.getBook(book).optString("pendingDirection",""):direction;
         store.edit(d->LibraryStore.book(d,book).put("pendingDirection",creativeDirection).put("job","Author is writing").remove("error"));
-        notice("Writing the next installment");JSONObject draft=providers.write(store.getBook(book),creativeDirection);current=store.addChapter(book,draft);
+        notice("Writing the next installment");JSONObject draft=providers.write(store.getBook(book),creativeDirection,this::notice);current=store.addChapter(book,draft);
         store.edit(d->LibraryStore.book(d,book).put("job","").put("pendingDirection",""));
       }
       prepare(this,store,providers,book,current,voice==null?"lilt":voice,this::notice);
     }catch(Throwable e){String message=readable(e);progress=message;try{LibraryStore s=LibraryStore.get(this);final String c=current;s.edit(d->{JSONObject b=LibraryStore.book(d,book);b.put("job","").put("error",message);if(c!=null&&!c.isEmpty()){JSONObject ch=LibraryStore.chapter(b,c);ch.put("phase","Preparation paused").put("error",message);}});}catch(Exception ignored){}
-    }finally{running=false;stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();}});return START_NOT_STICKY;
+    }finally{running=false;bookId="";stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();}});return START_NOT_STICKY;
   }
   public interface Progress {void update(String s);}
   public static void prepare(Context context,LibraryStore store,Providers providers,String b,String c,String voice,Progress progress)throws Exception{
@@ -35,7 +35,7 @@ public final class ProductionService extends Service {
       final int index=i;JSONObject s=store.getChapter(b,c).getJSONArray("scenes").getJSONObject(i);
       if(!validAsset(store,s.optString("image"))){
         progress.update("Illustrating scene "+(i+1)+" of "+scenes.length());store.editChapter(b,c,v->v.put("phase","Illustrating scene "+(index+1)));
-        try{JSONObject bk=store.getBook(b);bk.put("bible",ch.getJSONObject("bibleAfter"));JSONObject result=providers.illustrate(bk,s,i);store.edit(d->{JSONObject book=LibraryStore.book(d,b),scene=LibraryStore.chapter(book,c).getJSONArray("scenes").getJSONObject(index);java.util.Iterator<String> keys=result.keys();while(keys.hasNext()){String k=keys.next();scene.put(k,result.get(k));}if(book.optString("cover").isEmpty())book.put("cover",result.getString("image"));});}
+        try{JSONObject bk=store.getBook(b);bk.put("bible",ch.getJSONObject("bibleAfter"));JSONObject result=providers.illustrate(bk,s,i,progress);store.edit(d->{JSONObject book=LibraryStore.book(d,b),scene=LibraryStore.chapter(book,c).getJSONArray("scenes").getJSONObject(index);java.util.Iterator<String> keys=result.keys();while(keys.hasNext()){String k=keys.next();scene.put(k,result.get(k));}scene.remove("artTask");if(result.has("communityModel"))book.put("illustrationModel",result.getString("communityModel"));if(book.optString("cover").isEmpty())book.put("cover",result.getString("image"));});}
         catch(Exception e){artError=e.getMessage();break;}
       }
     }

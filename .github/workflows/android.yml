@@ -9,7 +9,7 @@ permissions:
 jobs:
   native-verification:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       EVERTALE_BUILD_TOOLS: ${{ github.workspace }}/build-tools
       EVERTALE_CI_TEST_SIGNING: '1'
@@ -68,4 +68,5 @@ jobs:
             tests/output/verified-lilt.wav
             tests/output/process-restart-library.json
             tests/output/upgrade-verification.json
+            tests/output/online-*
           retention-days: 7
