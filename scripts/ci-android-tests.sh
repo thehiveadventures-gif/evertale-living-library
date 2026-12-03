@@ -8,9 +8,9 @@ adb shell cmd connectivity airplane-mode enable
 adb shell svc wifi disable
 adb shell svc data disable
 adb shell am instrument -w -r com.evertale.tests/com.evertale.library.EverTaleTests | tee tests/output/instrumentation.txt
-adb exec-out run-as com.evertale.library cat /sdcard/Android/data/com.evertale.library/files/verification.json > tests/output/verification.json
-adb exec-out run-as com.evertale.library cat /sdcard/Android/data/com.evertale.library/files/verified-lilt.wav > tests/output/verified-lilt.wav
-adb exec-out run-as com.evertale.library cat /sdcard/Android/data/com.evertale.library/files/native-library.png > tests/output/native-library.png
+adb exec-out run-as com.evertale.library cat files/verification/verification.json > tests/output/verification.json
+adb exec-out run-as com.evertale.library cat files/verification/verified-lilt.wav > tests/output/verified-lilt.wav
+adb exec-out run-as com.evertale.library cat files/verification/native-library.png > tests/output/native-library.png
 adb shell am force-stop com.evertale.library
 adb shell am start -W -n com.evertale.library/.MainActivity
 sleep 3

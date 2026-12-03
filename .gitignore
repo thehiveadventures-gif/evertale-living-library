@@ -8,3 +8,7 @@ private/
 *.log
 __pycache__/
 node_modules/
+
+# Generated test evidence is curated into docs/evidence before committing.
+tests/output/
+deliverables/
