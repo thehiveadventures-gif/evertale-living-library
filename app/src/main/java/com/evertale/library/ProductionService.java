@@ -16,8 +16,9 @@ public final class ProductionService extends Service {
   public int onStartCommand(Intent in,int flags,int startId){if(in==null){stopSelf();return START_NOT_STICKY;}if(running)return START_NOT_STICKY;running=true;notice("Opening the Author’s Desk");String book=in.getStringExtra("book"),chapter=in.getStringExtra("chapter"),direction=in.getStringExtra("direction"),voice=in.getStringExtra("voice");
     worker.execute(()->{String current=chapter;try{LibraryStore store=LibraryStore.get(this);Providers providers=new Providers(this);
       if(current==null||current.isEmpty()){
-        store.edit(d->LibraryStore.book(d,book).put("pendingDirection",direction==null?"":direction).put("job","Author is writing").remove("error"));
-        notice("Writing the next installment");JSONObject draft=providers.write(store.getBook(book),direction==null?"":direction);current=store.addChapter(book,draft);
+        final String creativeDirection=direction==null||direction.trim().isEmpty()?store.getBook(book).optString("pendingDirection",""):direction;
+        store.edit(d->LibraryStore.book(d,book).put("pendingDirection",creativeDirection).put("job","Author is writing").remove("error"));
+        notice("Writing the next installment");JSONObject draft=providers.write(store.getBook(book),creativeDirection);current=store.addChapter(book,draft);
         store.edit(d->LibraryStore.book(d,book).put("job","").put("pendingDirection",""));
       }
       prepare(this,store,providers,book,current,voice==null?"lilt":voice,this::notice);
