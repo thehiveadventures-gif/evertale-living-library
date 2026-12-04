@@ -1,0 +1,164 @@
+{
+  "activeCheck": "Offline draft playback seeks across missing illustrations and survives Activity close",
+  "activeCheckStartedAt": 1796411674650,
+  "welcomeDurationMs": 167820,
+  "checks": [
+    {
+      "passed": true,
+      "name": "Original offline Lilt voice synthesizes audible PCM",
+      "elapsedMs": 2854
+    },
+    {
+      "passed": true,
+      "name": "Reject public\/paid addresses and URL credentials",
+      "elapsedMs": 1
+    },
+    {
+      "passed": true,
+      "name": "Story memory preserves existing appearance and prior facts",
+      "elapsedMs": 1
+    },
+    {
+      "passed": true,
+      "name": "Prepare welcome chapter using real Lilt and local scene art",
+      "elapsedMs": 38
+    },
+    {
+      "passed": true,
+      "name": "James default, researched author choice and immutable chapter style snapshots",
+      "elapsedMs": 55
+    },
+    {
+      "passed": true,
+      "name": "Shared copy preserves the solo book and exports exactly one book's assets",
+      "elapsedMs": 827
+    },
+    {
+      "passed": true,
+      "name": "A second library imports a fully offline illustrated and narrated edition",
+      "elapsedMs": 164
+    },
+    {
+      "passed": true,
+      "name": "Returned chapters append with contributor and style; solo original stays intact",
+      "elapsedMs": 465
+    },
+    {
+      "passed": true,
+      "name": "Repeated or older exchanges are idempotent and never regress chapters",
+      "elapsedMs": 329
+    },
+    {
+      "passed": true,
+      "name": "Concurrent contributions and changed history become distinct shared branches",
+      "elapsedMs": 864
+    },
+    {
+      "passed": true,
+      "name": "Sharing saved drafts keeps unfinished local work when another chapter returns",
+      "elapsedMs": 950
+    },
+    {
+      "passed": true,
+      "name": "Damaged ZIP, missing assets, forged hashes and path traversal preserve library",
+      "elapsedMs": 930
+    },
+    {
+      "passed": true,
+      "name": "Android share sheet grants a read-only content URI for the story file",
+      "elapsedMs": 165
+    },
+    {
+      "passed": true,
+      "name": "Free online defaults require no endpoint or secret; local overrides remain optional",
+      "elapsedMs": 6
+    },
+    {
+      "passed": true,
+      "name": "Author submission timeout retains exact operation key and chapter commits once",
+      "elapsedMs": 66
+    },
+    {
+      "passed": true,
+      "name": "An interrupted author poll resumes its saved receipt without another submission",
+      "elapsedMs": 33
+    },
+    {
+      "passed": true,
+      "name": "Malformed author output is preserved, then an explicit retry can recover",
+      "elapsedMs": 58
+    },
+    {
+      "passed": true,
+      "name": "Faulted completion is rejected before done and can be retried safely",
+      "elapsedMs": 51
+    },
+    {
+      "passed": true,
+      "name": "Image receipt resumes, image bytes validate locally, and public sharing is disabled",
+      "elapsedMs": 236
+    },
+    {
+      "passed": true,
+      "name": "Uncertain image submission requires explicit retry; branches do not inherit jobs",
+      "elapsedMs": 250
+    },
+    {
+      "passed": true,
+      "name": "Declined image receipt is retained and not automatically resubmitted",
+      "elapsedMs": 253
+    },
+    {
+      "passed": true,
+      "name": "Worker failure is retryable and is not mislabeled as an illustration decline",
+      "elapsedMs": 241
+    },
+    {
+      "passed": true,
+      "name": "New novels begin with an uninformed reader instead of continuing a future primer",
+      "elapsedMs": 10
+    },
+    {
+      "passed": true,
+      "name": "Continuation knowledge includes published revelations and excludes unfinished chapters",
+      "elapsedMs": 607
+    },
+    {
+      "passed": true,
+      "name": "Generated chapter planning metadata is validated and frozen with reader-before context",
+      "elapsedMs": 612
+    },
+    {
+      "passed": true,
+      "name": "Guided revisions preserve originals, rewrite selected text and exclude later history",
+      "elapsedMs": 1001
+    },
+    {
+      "passed": true,
+      "name": "Deleting one story removes its bookmarks and position while preserving other editions and media",
+      "elapsedMs": 702
+    },
+    {
+      "passed": true,
+      "name": "Male narration defaults and female preference changes preserve existing chapter recordings",
+      "elapsedMs": 661
+    },
+    {
+      "passed": true,
+      "name": "Male narration editions synthesize real offline audio and preserve original text, art and recordings",
+      "elapsedMs": 45282
+    },
+    {
+      "passed": true,
+      "name": "Existing narrated draft is listenable without images or a manifest migration",
+      "elapsedMs": 159
+    },
+    {
+      "passed": true,
+      "name": "Draft listening rejects absent, damaged, mismatched-voice and incorrect-timing audio",
+      "elapsedMs": 35
+    }
+  ],
+  "failures": 0,
+  "completed": false
+}

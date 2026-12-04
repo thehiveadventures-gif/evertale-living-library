@@ -1,6 +1,6 @@
 {
   "project": "EverTale: The Living Library",
-  "state": "RERUNNING_NATIVE_REGRESSIONS",
+  "state": "FINAL_NATIVE_HARNESS_FIX",
   "date": "2026-12-04",
   "budget_additional_usd": 0,
   "repository": "thehiveadventures-gif/evertale-living-library",
@@ -9,7 +9,7 @@
   "lilt_source_recovered": true,
   "forge_dependency": false,
   "last_verified": "36 native Android checks passed; strict 0.3-to-0.4 install-over preserves library/shared book/profile/bookmarks/position. Actual default online author/three new images/Lilt runtime/publication/offline playback/scene seek passed. Signature and 16KB alignment verified.",
-  "next_action": "Run corrected narration fixtures and Activity launch checks with ten-minute instrumentation timeout and durable per-check JSON/logcat; sign the unchanged application source and deliver 0.4.1 when native checks pass. Live community generation is separate and not claimed for this hotfix run.",
+  "next_action": "Run final 46 checks with explicit close/reopen of the existing Activity, then save owner-signed APK and deliver it. App implementation unchanged at d140; current artifact hash 20d814190ef2f8741208a87cb717cb13251ed0d3ec28db85ead34618d9e60010.",
   "blockers": [],
   "limitations": [
     "Physical Galaxy S26/Android17 and Bluetooth verification remain device-specific",
@@ -49,6 +49,6 @@
     768
   ],
   "candidate_host_checks_passed": 7,
-  "candidate_verification_conclusion": "in_progress",
+  "candidate_verification_conclusion": "31 completed checks passed with zero failures; recording playback and scene advance observed. Harness stalled when singleTop reused the requested screen (ActivityTaskManager result code 3). Close the original screen directly and reopen only after it is destroyed.",
   "verification_source_commit": "745d924ab83ea92168577d236d038395746301da"
 }
