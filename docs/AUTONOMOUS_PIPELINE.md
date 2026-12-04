@@ -27,3 +27,11 @@ Missing scene art uses the book cover or bundled library artwork in the reader, 
 Image errors are recorded per scene and do not prevent attempts on later scenes. Explicit service declines retain their receipt and description until the owner edits that scene description, imports art or explicitly retries. An old 0.4 ambiguous decline is kept for review rather than silently resubmitted. Worker failures remain retryable. Editing art preserves prose, narration and other illustrations.
 
 Publication still requires all distinct scene illustrations, validated recordings, a cover and earlier published chapters. Audio-ready drafts never commit reader knowledge or unlock the next generated chapter through the end-of-listening card.
+
+## Researched writing contract (0.4.2)
+
+Read WRITING_RESEARCH.md and MASTER_WRITING_PREPROMPT.md. The shared Providers.prompt path includes WritingContract for all new requests. Keep actual reader history, future primer intentions and revision boundaries separate. The newest published prose (bounded at14,000 characters) and older prose/recaps plus optional continuityAfter are placed near the current direction. Excerpts must be labeled; model-generated notes never override the prose. Do not include unfinished drafts as established events or silently rewrite a frozen queued request.
+
+Run `python3 scripts/test_author_workflow.py` after compiling. It checks production classes on a host JVM and does not prove Android execution or literary quality. `python3 scripts/test_writing_live.py` is an opt-in, resumable anonymous text-only opening/continuation trial using invented characters; receipts/results stay under tests/output. Its host context fixture sets a publication flag solely to exercise continuation context; there are no assets or real device publication. Inspect the actual prose separately and record shortcomings. Never duplicate an ambiguous submitted request.
+
+Native48 includes actual handoff storage/backup/branch and malformed-author recovery. CI builds pinned0.4.1 with its separate ephemeral test identity, installs0.4.2 over existing data and compares the complete manifest. Keep the original owner's signing identity local; verify the release certificate separately. No paid services or new authentication are required.

@@ -10,7 +10,7 @@ import org.json.*;
 /** Documented, anonymous AI Horde APIs. No account, paid key, proxy or scraped endpoint. */
 public final class CommunityProvider {
   static final int AUTHOR_OUTPUT_TOKENS=3000;
-  static final String AGENT="EverTale:0.4.1:https://github.com/thehiveadventures-gif/evertale-living-library";
+  static final String AGENT="EverTale:0.4.2:https://github.com/thehiveadventures-gif/evertale-living-library";
   interface Transport {JSONObject call(String method,String path,JSONObject body)throws Exception;}
   interface Sleeper {void waitFor(long milliseconds)throws Exception;}
   private final LibraryStore store;private final ProductionService.Progress progress;private final Transport transport;private final Sleeper sleeper;
@@ -22,7 +22,7 @@ public final class CommunityProvider {
   static JSONObject http(String method,String path,JSONObject body)throws Exception {
     boolean models=path.equals("chat-models");if(!models&&!path.matches("(status/models\\?type=image|generate/(chat/async|chat/status/[a-f0-9-]{36}|async|check/[a-f0-9-]{36}|status/[a-f0-9-]{36}))"))throw new IOException("Invalid community service request");
     URL url=new URL(models?"https://oai.aihorde.net/v1/models":"https://aihorde.net/api/v2/"+path);HttpURLConnection connection=(HttpURLConnection)url.openConnection();
-    try{connection.setInstanceFollowRedirects(false);connection.setConnectTimeout(15000);connection.setReadTimeout(45000);connection.setRequestMethod(method);connection.setRequestProperty("User-Agent","EverTale/0.4.1");connection.setRequestProperty("Client-Agent",AGENT);connection.setRequestProperty("apikey","0000000000");connection.setRequestProperty("Accept","application/json");
+    try{connection.setInstanceFollowRedirects(false);connection.setConnectTimeout(15000);connection.setReadTimeout(45000);connection.setRequestMethod(method);connection.setRequestProperty("User-Agent","EverTale/0.4.2");connection.setRequestProperty("Client-Agent",AGENT);connection.setRequestProperty("apikey","0000000000");connection.setRequestProperty("Accept","application/json");
       if(body!=null){connection.setDoOutput(true);connection.setRequestProperty("Content-Type","application/json");byte[] bytes=body.toString().getBytes(StandardCharsets.UTF_8);connection.setFixedLengthStreamingMode(bytes.length);try(OutputStream out=connection.getOutputStream()){out.write(bytes);}}
       int status=connection.getResponseCode();if(status!=200&&status!=202){String code="";try(InputStream in=connection.getErrorStream()){if(in!=null)code=new JSONObject(LibraryStore.read(in,16000)).optString("rc");}catch(Exception ignored){}throw new ServiceError(status,code);}
       try(InputStream in=connection.getInputStream()){String value=LibraryStore.read(in,32*1024*1024);return models||!path.startsWith("status/")?new JSONObject(value):new JSONObject().put("models",new JSONArray(value));}
@@ -42,8 +42,8 @@ public final class CommunityProvider {
     JSONArray models=new JSONArray();if(!previous.isEmpty()&&online.contains(previous))return models.put(previous);for(String name:preferred)if(online.contains(name))models.put(name);if(models.length()==0)throw new IOException("The free artist is resting while its computers reconnect. Completed scenes are saved; try Prepare again shortly.");return models;
   }
   static JSONObject authorRequest(JSONObject book,String direction,JSONArray cards,String operation)throws Exception {
-    String instruction=Providers.prompt(book,direction)+"\nFor this compact installment, use exactly 3 connected scenes with about 120 to 160 words each. This is a small opening or continuation, not the whole novel. Prioritize grounding and a meaningful human beat over compressing the plot. Keep image prompts specific, about 35 words. bibleAfter should contain only new or updated facts, including each new character's physical appearance; the library merges established facts. Use compact JSON without Markdown. Do not repeat old summaries or print the prompt. Finish the JSON object.";
-    String system="You write original fiction for EverTale. Follow the chosen craft profile, preserve canon, and return complete valid JSON. Never use tools.";
+    String instruction=Providers.prompt(book,direction)+"\nFor this installment, write about 550 to 750 words of connected story across exactly 3 illustration/narration segments. These are successive meaningful beats of one installment, not 3 unrelated mini-stories. Let important moments develop through action, dialogue and reaction; do not pad or compress the whole plot. A segment boundary does not require a location change, a new mystery or a cliffhanger. Keep image prompts specific, about 35 words. bibleAfter should contain only new or updated facts, including each new character's physical appearance; the library merges established facts. Use compact JSON without Markdown. Do not repeat old summaries or print the prompt. Finish the JSON object.";
+    String system="You write original fiction for EverTale. Follow the EverTale writing contract, chosen craft profile and current continuity handoff; preserve canon and return complete valid JSON. Never use tools.";
     int required=Math.max(8192,(instruction.length()+system.length()+2)/3+AUTHOR_OUTPUT_TOKENS+512);
     JSONArray models=chatModels(cards,required);
     JSONObject horde=new JSONObject().put("context_fit","grow").put("operation_key",operation);
@@ -62,7 +62,7 @@ public final class CommunityProvider {
       JSONObject complete=result;store.edit(d->{JSONObject pending=LibraryStore.book(d,b).optJSONObject("authorTask");if(pending!=null&&pending.optString("id").equals(current))pending.put("result",complete);});
     }
     String text=result.optString("text");if(result.optJSONObject("message")!=null)text=result.getJSONObject("message").optString("content",text);JSONObject draft;
-    try{draft=decodeDraft(text);LibraryStore.validateDraft(draft);AuthorWorkflow.accept(book,draft,work.optInt("workflowVersion")>=1);}catch(Exception e){store.edit(d->{JSONObject pending=LibraryStore.book(d,b).optJSONObject("authorTask");if(pending!=null)pending.put("invalidResult",true);});throw new IOException("The author returned an unfinished chapter. Its text is saved. Tap Retry writing to request a new attempt, or keep the saved text from Other writing options.");}
+    try{draft=decodeDraft(text);LibraryStore.validateDraft(draft);AuthorWorkflow.accept(book,draft,work.optInt("workflowVersion")>=1,work.optInt("workflowVersion"));}catch(Exception e){store.edit(d->{JSONObject pending=LibraryStore.book(d,b).optJSONObject("authorTask");if(pending!=null)pending.put("invalidResult",true);});throw new IOException("The author returned an unfinished chapter. Its text is saved. Tap Retry writing to request a new attempt, or keep the saved text from Other writing options.");}
     draft.put("bibleAfter",Providers.mergeBible(book.getJSONObject("bible"),draft.getJSONObject("bibleAfter"))).put("writingStyle",work.getJSONObject("profile")).put("generationKey",work.getString("operation")).put("authorProvider","AI Horde · "+result.optString("model","community author")).put("direction",work.optString("direction"));return draft;
   }
   static JSONObject decodeDraft(String text)throws Exception {text=text.replaceAll("(?s)<think>.*?</think>","").trim();int from=text.indexOf('{'),through=text.lastIndexOf('}');if(from<0||through<from)throw new IOException("Missing chapter JSON");return (JSONObject)cleanGenerated(new JSONObject(text.substring(from,through+1)));}

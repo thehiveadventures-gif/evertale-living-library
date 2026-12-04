@@ -31,6 +31,7 @@ public final class EverTaleTests extends Instrumentation {
     StoryExchangeChecks.run(ctx,(name,body)->check(name,()->body.run()));
     CommunityChecks.run(ctx,(name,body)->check(name,()->body.run()));
     AuthoringChecks.run(ctx,(name,body)->check(name,()->body.run()));
+    WritingContractChecks.run(ctx,(name,body)->check(name,()->body.run()));
     AudioReadyChecks.run(this,(MainActivity)activity,(name,body)->check(name,()->body.run()));
     final String[] created={""},draft={""};
     check("Persist new story and block incomplete publication",()->{created[0]=store.createBook("Mystery","A clock repairer finds a missing hour in a locked lighthouse.");JSONObject base=store.getChapter("welcome-lanterns","welcome-chapter-one");draft[0]=store.addChapter(created[0],base);boolean blocked=false;try{store.publish(created[0],draft[0]);}catch(Exception e){blocked=true;}require(blocked,"Incomplete chapter was published");require(store.getChapter(created[0],draft[0]).getString("status").equals("draft"),"Failed publication changed state");});
