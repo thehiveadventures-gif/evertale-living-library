@@ -1,6 +1,6 @@
 {
   "project": "EverTale: The Living Library",
-  "state": "VERIFYING_AUDIO_READY_PLAYBACK",
+  "state": "RERUNNING_NATIVE_REGRESSIONS",
   "date": "2026-12-04",
   "budget_additional_usd": 0,
   "repository": "thehiveadventures-gif/evertale-living-library",
@@ -9,7 +9,7 @@
   "lilt_source_recovered": true,
   "forge_dependency": false,
   "last_verified": "36 native Android checks passed; strict 0.3-to-0.4 install-over preserves library/shared book/profile/bookmarks/position. Actual default online author/three new images/Lilt runtime/publication/offline playback/scene seek passed. Signature and 16KB alignment verified.",
-  "next_action": "Run 46 native Android regressions offline, strict install-over from 0.4.0 including a narrated draft with missing art, and actual free online pipeline. Finish browser UI checks at 320/390/768. Only then deliver signed 0.4.1.",
+  "next_action": "Run corrected narration fixtures and Activity launch checks with ten-minute instrumentation timeout and durable per-check JSON/logcat; sign the unchanged application source and deliver 0.4.1 when native checks pass. Live community generation is separate and not claimed for this hotfix run.",
   "blockers": [],
   "limitations": [
     "Physical Galaxy S26/Android17 and Bluetooth verification remain device-specific",
@@ -48,5 +48,6 @@
     390,
     768
   ],
-  "candidate_host_checks_passed": 7
+  "candidate_host_checks_passed": 7,
+  "candidate_verification_conclusion": "Initial run cancelled at 40 minute job limit after a singleTop instrumentation screen-reuse stall; partial checks and successful install-over retained."
 }

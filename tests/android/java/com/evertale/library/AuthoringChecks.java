@@ -24,7 +24,7 @@ public final class AuthoringChecks {
       .put("openQuestions",new JSONArray().put("Why did the lamp light itself?"));
   }
   private static String duplicateChapter(LibraryStore store,String b,String summary)throws Exception {
-    JSONObject source=store.getBook(b).getJSONArray("chapters").getJSONObject(0),draft=LibraryStore.copy(source);draft.put("title",summary).put("summary",summary);String c=store.addChapter(b,draft);
+    JSONObject source=store.getBook(b).getJSONArray("chapters").getJSONObject(0),draft=LibraryStore.copy(source);draft.put("title",summary).put("summary",summary);String c=store.addChapter(b,draft);store.editChapter(b,c,ch->ch.put("voice",source.optString("voice","lilt")));
     JSONArray scenes=source.getJSONArray("scenes");for(int i=0;i<scenes.length();i++){final int at=i;JSONObject s=scenes.getJSONObject(i);store.assignImage(b,c,i,s.getString("image"),"Verified fixture illustration");store.editChapter(b,c,ch->ch.getJSONArray("scenes").getJSONObject(at).put("audio",s.getString("audio")).put("durationMs",s.getLong("durationMs")).put("narrator",s.optString("narrator","lilt")));}store.publish(b,c);return c;
   }
   public static void run(Context ctx,StoryExchangeChecks.Runner runner)throws Exception {

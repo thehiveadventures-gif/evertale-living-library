@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p tests/output
+# Always retain diagnostics, including when an instrumentation process stalls.
+trap 'adb logcat -d -v threadtime > tests/output/native-logcat.txt 2>/dev/null || true; adb exec-out run-as com.evertale.library cat files/verification/verification.json > tests/output/verification.json 2>/dev/null || true' EXIT
 adb install -r build/previous-release/dist/EverTale-0.4.0.apk
 adb shell am start -W -n com.evertale.library/.MainActivity
 # The previous release commits this flag only after its welcome library is fully seeded.
@@ -56,7 +58,14 @@ adb shell pm grant com.evertale.library android.permission.POST_NOTIFICATIONS
 adb shell cmd connectivity airplane-mode enable
 adb shell svc wifi disable
 adb shell svc data disable
-adb shell am instrument -w -r com.evertale.tests/com.evertale.library.EverTaleTests | tee tests/output/instrumentation.txt
+set +e
+timeout 600 adb shell am instrument -w -r com.evertale.tests/com.evertale.library.EverTaleTests | tee tests/output/instrumentation.txt
+native_status=${PIPESTATUS[0]}
+set -e
+if [[ "$native_status" != 0 ]]; then
+ echo "Native instrumentation stopped with status $native_status; preserving logs and partial checkpoints"
+ exit "$native_status"
+fi
 adb exec-out run-as com.evertale.library cat files/verification/verification.json > tests/output/verification.json
 adb exec-out run-as com.evertale.library cat files/verification/verified-lilt.wav > tests/output/verified-lilt.wav
 adb exec-out run-as com.evertale.library cat files/verification/verified-male.wav > tests/output/verified-male.wav
@@ -70,11 +79,17 @@ python3 - <<'PY'
 import json
 from pathlib import Path
 r=json.loads(Path('tests/output/verification.json').read_text());d=json.loads(Path('tests/output/process-restart-library.json').read_text())
-assert r['failures']==0,r
+assert r['completed'] and r['failures']==0,r
 assert d['position']['ms']>0,'Process restart lost reading position'
 assert any(c['status']=='published' for b in d['books'] for c in b['chapters'])
 print('NATIVE VERIFICATION PASSED; saved chapter and position survive force-stop/reopen')
 PY
+
+# The release hotfix is gated on native regressions. Live community capacity is a separate opt-in check.
+if [[ "${EVERTALE_RUN_LIVE:-0}" != 1 ]]; then
+ echo 'OFFLINE REGRESSIONS COMPLETE. Optional live community generation was not requested for this run.'
+ exit 0
+fi
 
 # Real anonymous default pipeline, after the connectivity-disabled regression suite.
 adb shell cmd connectivity airplane-mode disable

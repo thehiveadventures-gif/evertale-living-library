@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths: ['app/**', 'scripts/**', 'tests/**', 'vendor/**', '.github/workflows/**']
   workflow_dispatch:
+    inputs:
+      live_generation:
+        description: Also run actual free online story/image generation (queue dependent)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -13,6 +18,7 @@ jobs:
     env:
       EVERTALE_BUILD_TOOLS: ${{ github.workspace }}/build-tools
       EVERTALE_CI_TEST_SIGNING: '1'
+      EVERTALE_RUN_LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.live_generation && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,6 +72,7 @@ jobs:
             tests/output/verification.json
             tests/output/instrumentation.txt
             tests/output/android-crashes.txt
+            tests/output/native-logcat.txt
             tests/output/native-library.png
             tests/output/verified-lilt.wav
             tests/output/verified-male.wav
