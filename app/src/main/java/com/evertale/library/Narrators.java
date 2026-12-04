@@ -14,7 +14,7 @@ public final class Narrators {
     if(FEMALE.equals(id))return 3;
     throw new IOException("Choose the bundled male or female narrator");
   }
-  public static String label(String id){return MALE.equals(id)?"Male · Bruno":"Female · Lilt";}
+  public static String label(String id){return MALE.equals(id)?"Male · Bruno":FEMALE.equals(id)?"Female · Lilt":"Installed voice";}
   public static JSONArray catalog()throws Exception {
     return new JSONArray().put(new JSONObject().put("id",MALE).put("name","Male · Bruno · bundled offline"))
       .put(new JSONObject().put("id",FEMALE).put("name","Female · Lilt · bundled offline"));

@@ -14,7 +14,7 @@ public final class AuthorWorkflowHostChecks {
       .put("instruction","Mira Vale is a young lamp repairer in a coastal town. She is worried about paying for her workshop and cares for her younger brother. Much later she will discover that the harbor guild is concealing a missing hour. Treat these later plans as future revelations. Begin before she knows anything about the conspiracy.")
       .put("writingStyle",profiles.getJSONObject(0)).put("chapters",new JSONArray()).put("bible",LibraryStore.emptyBible());
     JSONArray checks=new JSONArray();String prompt=Providers.prompt(book,"");
-    need(prompt.contains("THIS IS CHAPTER ONE")&&prompt.contains("reader knows nothing")&&AuthorWorkflow.readerBefore(book).getJSONArray("introducedCharacters").length()==0,"Primer is treated as already-read history");
+    need(prompt.contains("THIS IS CHAPTER ONE")&&prompt.contains("reader knows nothing")&&prompt.contains("relationship written only in your plan")&&AuthorWorkflow.readerBefore(book).getJSONArray("introducedCharacters").length()==0,"Primer is treated as already-read history");
     checks.put("Fresh opening starts with no reader knowledge and concrete grounding guidance");
     JSONObject chapter=new JSONObject().put("status","published").put("summary","Mira repairs her neighbor's lantern.")
       .put("readerAfter",new JSONObject().put("introducedCharacters",new JSONArray().put("Mira Vale")).put("knownFacts",new JSONArray().put("Mira repairs lamps")).put("openQuestions",new JSONArray().put("Why does the lantern hum?")));

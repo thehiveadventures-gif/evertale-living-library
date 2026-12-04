@@ -40,7 +40,6 @@ public final class PlaybackService extends Service {
     updateSession();return START_NOT_STICKY;
   }
   private void load(String b,String c,long seek)throws Exception{
-    if(session!=null)session.setActive(true);
     JSONObject next=store.getChapter(b,c);if(!next.optString("status").equals("published"))throw new IllegalStateException("Prepare this chapter for offline listening first");
     store.verifyMedia(next);pause();bookId=b;chapterId=c;chapter=next;duration=0;JSONArray scenes=chapter.getJSONArray("scenes");for(int i=0;i<scenes.length();i++)duration+=scenes.getJSONObject(i).getLong("durationMs");scene=0;totalPosition=0;ended=false;error="";seekChapter(seek);
   }
@@ -66,15 +65,15 @@ public final class PlaybackService extends Service {
   private PendingIntent action(String name){return PendingIntent.getService(this,name.hashCode(),new Intent(this,PlaybackService.class).putExtra("action",name),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);}
   private Notification notification(){
     PendingIntent open=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
-    Notification.Builder n=new Notification.Builder(this,"reading").setSmallIcon(R.drawable.icon).setContentTitle(chapter==null?"EverTale":chapter.optString("title")).setContentText(playing?"Lilt is reading":"Your place is saved").setContentIntent(open).setOnlyAlertOnce(true).setOngoing(playing).setVisibility(Notification.VISIBILITY_PUBLIC)
+    Notification.Builder n=new Notification.Builder(this,"reading").setSmallIcon(R.drawable.icon).setContentTitle(chapter==null?"EverTale":chapter.optString("title")).setContentText(playing?"Reading your story":"Your place is saved").setContentIntent(open).setOnlyAlertOnce(true).setOngoing(playing).setVisibility(Notification.VISIBILITY_PUBLIC)
       .addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this,android.R.drawable.ic_media_rew),"Back 15s",action("rewind")).build())
       .addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this,playing?android.R.drawable.ic_media_pause:android.R.drawable.ic_media_play),playing?"Pause":"Play",action("toggle")).build())
       .addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this,android.R.drawable.ic_media_ff),"Forward 15s",action("forward")).build());
     if(session!=null)n.setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0,1,2));return n.build();
   }
-  private void updateSession(){if(session==null)return;if(bookId.isEmpty()){session.setActive(false);session.setMetadata(null);getSystemService(NotificationManager.class).cancel(7);return;}long actions=PlaybackState.ACTION_PLAY|PlaybackState.ACTION_PAUSE|PlaybackState.ACTION_PLAY_PAUSE|PlaybackState.ACTION_SEEK_TO|PlaybackState.ACTION_FAST_FORWARD|PlaybackState.ACTION_REWIND|PlaybackState.ACTION_SKIP_TO_NEXT|PlaybackState.ACTION_SKIP_TO_PREVIOUS|PlaybackState.ACTION_SET_PLAYBACK_SPEED;
+  private void updateSession(){if(session==null)return;if(bookId.isEmpty()){session.setActive(false);session.setMetadata(null);getSystemService(NotificationManager.class).cancel(7);return;}session.setActive(true);long actions=PlaybackState.ACTION_PLAY|PlaybackState.ACTION_PAUSE|PlaybackState.ACTION_PLAY_PAUSE|PlaybackState.ACTION_SEEK_TO|PlaybackState.ACTION_FAST_FORWARD|PlaybackState.ACTION_REWIND|PlaybackState.ACTION_SKIP_TO_NEXT|PlaybackState.ACTION_SKIP_TO_PREVIOUS|PlaybackState.ACTION_SET_PLAYBACK_SPEED;
     session.setPlaybackState(new PlaybackState.Builder().setActions(actions).setState(playing?PlaybackState.STATE_PLAYING:PlaybackState.STATE_PAUSED,position(),speed).build());
-    session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE,chapter==null?"EverTale":chapter.optString("title")).putString(MediaMetadata.METADATA_KEY_ARTIST,"Lilt · EverTale").putLong(MediaMetadata.METADATA_KEY_DURATION,duration).build());getSystemService(NotificationManager.class).notify(7,notification());
+    session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE,chapter==null?"EverTale":chapter.optString("title")).putString(MediaMetadata.METADATA_KEY_ARTIST,Narrators.label(chapter==null?"lilt":chapter.optString("voice","lilt"))+" · EverTale").putLong(MediaMetadata.METADATA_KEY_DURATION,duration).build());getSystemService(NotificationManager.class).notify(7,notification());
   }
   public void onDestroy(){pause();main.removeCallbacks(tick);if(player!=null)player.release();if(session!=null)session.release();live=null;super.onDestroy();}
   public IBinder onBind(Intent in){return null;}
