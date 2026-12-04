@@ -28,7 +28,7 @@
   "writing_profiles": 9,
   "default_writing_profile": "james-bardwell",
   "cooperation": "Portable single-book story files; safe appends and divergent shared editions; no live cloud sync",
-  "implementation_commit": "170f2d3115cd694a2d805f87f957e372e59e315c",
+  "implementation_commit": "d1403322ab0f7db4ca6115660aad483ec2cbe58d",
   "verification_job_id": 144816065542,
   "native_regression_checks_expected": 46,
   "delivered_apk_version": "0.4.0",
@@ -39,6 +39,14 @@
   "long_brief_expansion": "Paused by owner; excluded from 0.4 scope",
   "last_verified_native_checks": 36,
   "candidate_apk_version": "0.4.1",
-  "candidate_apk_sha256": "8fa7923cb7e28dbe066b52ae80c6988cf9274956cef08ba98507bb0f504a2968",
-  "current_diagnosis": "Owner screenshots show saved narration for all scenes, an online artist refusal and missing images. Published-only UI and playback gates prevent listening to valid saved audio. Image preparation stops at first error."
+  "candidate_apk_sha256": "22533ee4ca1b8f4b9dac4e83f95d32a478d03a8d1386211b2112609135c391d3",
+  "current_diagnosis": "Owner screenshots show saved narration for all scenes, an online artist refusal and missing images. Published-only UI and playback gates prevent listening to valid saved audio. Image preparation stops at first error.",
+  "candidate_verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47393542421",
+  "candidate_verification_job": 145252938745,
+  "candidate_ui_widths_passed": [
+    320,
+    390,
+    768
+  ],
+  "candidate_host_checks_passed": 7
 }

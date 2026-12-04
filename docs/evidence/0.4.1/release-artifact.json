@@ -1,0 +1,24 @@
+{
+  "filename": "EverTale-0.4.1.apk",
+  "version": "0.4.1",
+  "version_code": 6,
+  "package": "com.evertale.library",
+  "source_commit": "d1403322ab0f7db4ca6115660aad483ec2cbe58d",
+  "size_bytes": 55815878,
+  "sha256": "22533ee4ca1b8f4b9dac4e83f95d32a478d03a8d1386211b2112609135c391d3",
+  "signing_certificate_sha256": "83f5c970eba51e018c51379d795f2a93fd2ba6d79dd8321a1aae3111899661e7",
+  "zip_alignment_16kb_verified": true,
+  "state": "Candidate; native verification pending",
+  "native_checks_expected": 46,
+  "ui_widths_passed": [
+    320,
+    390,
+    768
+  ],
+  "host_author_checks_passed": 7,
+  "workflow_run": 47393542421,
+  "workflow_job": 145252938745,
+  "workflow_url": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47393542421",
+  "physical_device_tested": false,
+  "additional_spend_usd": 0
+}
