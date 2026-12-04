@@ -7,7 +7,7 @@ adb shell am start -W -n com.evertale.library/.MainActivity
 # A fixed sleep can stop it halfway through first-run publication and invalidate the fixture.
 previous_ready=0
 for attempt in $(seq 1 60); do
- if adb exec-out run-as com.evertale.library cat shared_prefs/app.xml 2>/dev/null | rg -q 'name="welcomeAdded" value="true"'; then previous_ready=1; break; fi
+ if adb exec-out run-as com.evertale.library cat shared_prefs/app.xml 2>/dev/null | grep -q 'name="welcomeAdded" value="true"'; then previous_ready=1; break; fi
  sleep 2
 done
 if [[ "$previous_ready" != 1 ]]; then echo 'Previous release did not finish initializing its library'; exit 1; fi

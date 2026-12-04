@@ -22,4 +22,4 @@ with tarfile.open(fileobj=io.BytesIO(archive)) as source:
 (previous/'build').mkdir(exist_ok=True)
 for name in ('ci-test.p12','ci-test-pass'): shutil.copy2(ROOT/'build'/name,previous/'build'/name)
 subprocess.run(['python3','scripts/build.py'],cwd=previous,check=True)
-print('PREVIOUS RELEASE APK='+str(previous/'dist/EverTale-0.2.0.apk'))
+print('PREVIOUS RELEASE APK='+str(previous/'dist/EverTale-0.3.0.apk'))
