@@ -1,29 +1,27 @@
-# EverTale 0.4.0 — accurate release status
+# EverTale 0.4.1 — accurate release status
 
-This is the no-setup online production update of the independent Living Library app. It preserves all existing apps and uses no paid endpoint. See INSTALL.md for installation and provider setup.
+This update makes saved narration playable while scene illustrations are pending. Install it over the existing EverTale, open the book and choose **Listen now** or **Resume listening**. Existing recordings are recognized without rewriting the library or generating the chapter again.
 
-## Included
-- Automatic default writing and illustration using documented anonymous AI Horde APIs, followed by original Lilt narration and full local publication. No account, endpoint, token or local software required for the default. Internet and available free community capacity are required. Advanced local choices retain their saved configuration.
-- Durable author operation/receipt/result checkpoints, safe resumption, generation-key chapter deduplication, saved incomplete writing, image receipts and explicit recovery for uncertain image submissions. Queue progress is visible.
-- Separate Shared Stories shelf; cooperative copies preserve solo originals. Android sharing/save/import of one-book files with local assets, contributor credits, safe chapter appends, deduplication and conflict branches. Saved drafts can be exchanged. This is file-based turn-taking; no hosted account or live sync.
-- James Bardwell’s default craft profile from approved writing and dialogue guidance, plus eight historical author influences with source links. Choice at the desk, in chapter direction/import, and per book; profile snapshots preserve each chapter’s setting. These guide automatic/copyable prompts. Existing text is retained as written.
-- Original richly painted library and writing desk; 11 genre shelves and custom genres.
-- Individual books, covers, synopsis, story memory, character identities, chapter history and alternate branches.
-- Author brief generation; text/structured chapter import; speech instruction via Android voice input.
-- Private LAN OpenAI-compatible author and Nightmare/A1111 artist adapters, encrypted tokens, stable scene seeds and prompts.
-- Perchance assisted human browser + image import. No prohibited automation or undocumented service calls.
-- Original bundled Lilt neural voice. Newly created chapters render real narration to local files before publication. The three-scene welcome chapter is fully pre-rendered for immediate offline listening.
-- Native background audio, MediaSession, play/pause, seek, 15-second skips, chapter navigation, speed, sleep timer, saved positions, manual bookmarks, synchronized scene art and optional text, immersive mode.
-- Atomic manifests and publication checks; drafts retain completed assets; interrupted voice changes and damaged audio resume per scene.
-- Portable ZIP export/restore including stories, media and bookmarks; restores preserve existing books.
+## Changes
 
-## Evidence and limits
-Current release: all 36 native Android checks and strict 0.3-to-0.4 update preservation passed in run 47265825974. The actual default online pipeline generated text, three illustrations and narration, published complete local assets, and played offline with correct scene seeking. No AndroidRuntime crashes were reported. Final owner-signed APK and exact artifact metadata are recorded in docs/evidence/2026-12-04-0.4/release-artifact.json. Physical Galaxy S26/Android17 verification remains separate.
+- Prominent listening controls near the book title and on recorded draft chapters; genre shelves show chapters ready to listen to.
+- Native recording validation independent of illustrations. Missing artwork uses the book cover or bundled library art, without counting that fallback as a generated scene illustration.
+- Narration is prepared before online artwork. Image errors are recorded per scene and later scenes are still attempted. Declined requests stay available for explicit review; worker failures remain retryable.
+- Editable missing-scene art descriptions preserve prose, completed artwork and recordings. Text advances with the audio even when consecutive scenes share a cover; arriving artwork preserves reader toggles.
+- Full illustrated publication remains strict. Listening to an incomplete illustrated edition does not mark it fully published or commit unfinished continuity.
 
-Extended browser UI/native-bridge contract tests passed at 320, 390 and 768 pixels, including art/text synchronization, controls, bookmarks, persistent creation, shared shelf isolation, manual chapter entry and recovery, author selection and original preservation. Real host Lilt synthesis produced 167.69 seconds of audible speech. Actual local llama.cpp/Qwen3-0.6B inference produced valid structured fiction at zero cost, but this small test model is weak at continuity; inference success is not a guarantee of literary quality. Story memory merging protects established physical descriptions and prior facts. Actual host public anonymous generation returned complete fiction JSON and a verified, visually inspected 512x768 painted illustration. See docs/evidence/2026-12-03-0.3/live-host-generation.json.
+## Verified
 
-All 21 native Android integration checks passed in Actions run 47224134576 with offline operation verified. The actual 0.1-to-0.2 install-over test preserved the full library manifest, bookmarks and reading position; cold reopen also passed, with zero AndroidRuntime crashes. Detailed results are recorded in RECOVERY_LEDGER.md and docs/evidence/2026-12-03-0.2. Do not substitute a browser fixture or host synthesis result for native verification.
+All **46 native Android API35 emulator checks passed**, with zero failures and zero AndroidRuntime crashes. These include actual offline draft playback/seek/background audio, MediaSession controls, bookmarks, chapter navigation, voice/audio integrity, real narration before artist failure recovery, publication, sharing, revisions, deletion, backups and saved position. Strict 0.4.0-to-0.4.1 install-over preserved the complete library manifest, including a recorded draft with missing images. Cold reopen passed.
 
-Physical Galaxy S26/Android17 installation, Bluetooth hardware behavior, device speech recognition and the phone's actual Nightmare/model connections need owner-device acceptance. The automatic default does not require phone credentials or installed author/image models. Optional phone-specific local integrations were not configured here. Native HTTP image-provider integration is implemented, but actual Nightmare image generation has not been verified here. Perchance generation/download remains a human device check because its terms bar bots/scripts.
+[Verification run](https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47408258591). Exact reports and owner-signed APK metadata: [evidence/0.4.1](evidence/0.4.1/). UI contracts passed at 320/390/768 pixels; seven host author checks passed. App implementation d1403322ab0f7db4ca6115660aad483ec2cbe58d; successful test source 04c984dcb9583caccb812680baa321fe59d9edfa.
 
-Automatic default production uses a free community queue with variable waits and availability. It does not guarantee response times or unlimited capacity. Perchance remains a human browser option because external AI APIs/embeds are unsupported. Physical Galaxy S26/Android17 acceptance is distinct from emulator evidence; consult the recovery ledger for the observed 0.3 native end-to-end result.
+Fresh online community generation was not run in this targeted hotfix gate. Actual default online writing, three new illustrations, narration, full publication and subsequent offline playback remain verified in the separate 0.4.0 baseline run 47265825974. This distinction is intentional; fixture recovery checks are not evidence of new online generation. Optional live generation can be selected through workflow_dispatch live_generation=true.
+
+## Available and remaining limits
+
+The illustrated library and desk, genres, persistent story bibles, James Bardwell default writing influence, historical craft profiles, cooperative Shared Stories files, revision/alternate editions, male Bruno and female Lilt voices, native playback controls, backups and optional local providers are included. No paid API or ChatGPT subscription-credit assumption is required; additional expenditure is $0.
+
+The automatic author/artist use free AI Horde community capacity, which can wait, fail or decline an illustration. Saved narration now remains available in those cases. Perchance is an assisted human browser/import option. Optional phone-specific local Nightmare/model connections have not been configured here.
+
+Physical Galaxy S26/Android17, Bluetooth hardware and device speech-input acceptance remain separate from emulator evidence. Full illustrated publication requires all scene images and recordings; an audio-ready draft is labeled accordingly. The story primer limit remains 16,000 characters; long-brief expansion remains paused.

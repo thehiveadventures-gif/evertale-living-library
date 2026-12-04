@@ -7,7 +7,7 @@
 
 ## Write a new book
 
-Open **The Author's Desk**, type or speak your idea, and press **Write my story**. The free online author writes the chapter, the artist creates its scene illustrations, and the selected bundled voice records the narration. New stories default to male Bruno; choose **Male** or **Female** at the desk. Female uses the original Lilt voice. Narration is prepared first. **Listen now** appears as soon as every scene recording is saved; pictures can finish afterward. Until then, the reader uses your book cover or library artwork. Full illustrated publication still waits for all scene assets.
+Open **The Author's Desk**, type or speak your idea, and press **Write my story**. The free online author writes the chapter, the selected bundled voice records narration, and the artist prepares scene illustrations. New stories default to male Bruno; choose **Male** or **Female** at the desk. Female uses the original Lilt voice. Narration is prepared first. **Listen now** appears as soon as every scene recording is saved; pictures can finish afterward. Until then, the reader uses your book cover or library artwork. Full illustrated publication still waits for all scene assets.
 
 No local model, address, account, API token or separate software is required by default. Creation needs internet. Free community generation uses AI Horde; your instructions and story context go to its generation workers. Queues can take several minutes and available capacity varies. Current progress appears in the book. You can leave the app while its background preparation runs.
 
