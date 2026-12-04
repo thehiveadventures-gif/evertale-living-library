@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build pinned 0.2.0 with the same ephemeral CI key for an actual install-over test."""
+"""Build pinned 0.3.0 with the same ephemeral CI key for an actual install-over test."""
 import io,os,shutil,subprocess,tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-BASE='4fbcdb826b3bf230350b12ee64b38c7711b1e977'
+BASE='e4e7a5235bb31ba2588f26a6258bd6a3d8fe6441'
 if os.environ.get('EVERTALE_CI_TEST_SIGNING')!='1':
     raise RuntimeError('Previous-release rebuild is for CI test signing only')
 previous=ROOT/'build/previous-release'

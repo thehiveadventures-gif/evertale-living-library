@@ -33,7 +33,7 @@ public final class StoryExchange {
     JSONObject who=contributor();String id=LibraryStore.id();
     store.edit(d->{JSONObject source=LibraryStore.book(d,bookId),shared=LibraryStore.copy(source);
       shared.put("id",id).put("collaboration",new JSONObject().put("projectId",LibraryStore.id()).put("originBookId",bookId).put("label","Our shared story").put("contributors",new JSONArray().put(who)).put("createdAt",System.currentTimeMillis()));
-      for(String field:new String[]{"job","error","pendingDirection","authorTask","authorRecovery"})shared.remove(field);
+      for(String field:new String[]{"job","error","pendingDirection","authorTask","authorRecovery","revisionRequest"})shared.remove(field);
       JSONArray chapters=shared.getJSONArray("chapters");for(int i=0;i<chapters.length();i++){JSONObject c=chapters.getJSONObject(i);if(c.optJSONObject("contributor")==null)c.put("contributor",new JSONObject(who.toString()).put("role","Original edition shared by"));JSONArray scenes=c.getJSONArray("scenes");for(int j=0;j<scenes.length();j++)scenes.getJSONObject(j).remove("artTask");}
       d.getJSONArray("books").put(shared);
     });return id;
@@ -47,7 +47,7 @@ public final class StoryExchange {
     return all;
   }
   private static void cleanBook(JSONObject book)throws Exception {
-    for(String field:new String[]{"job","error","pendingDirection","authorTask","authorRecovery","bookmarks","position","config","profile","apiKey","token"})book.remove(field);
+    for(String field:new String[]{"job","error","pendingDirection","authorTask","authorRecovery","revisionRequest","bookmarks","position","config","profile","apiKey","token"})book.remove(field);
     JSONArray chapters=book.getJSONArray("chapters");for(int i=0;i<chapters.length();i++){JSONObject c=chapters.getJSONObject(i);c.remove("error");JSONArray scenes=c.getJSONArray("scenes");for(int j=0;j<scenes.length();j++)scenes.getJSONObject(j).remove("artTask");if(!c.optString("status").equals("published"))c.put("status","draft").put("phase","Shared draft · ready to continue");}
   }
   public void export(String bookId,OutputStream destination)throws Exception {

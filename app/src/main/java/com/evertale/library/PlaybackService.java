@@ -40,6 +40,7 @@ public final class PlaybackService extends Service {
     updateSession();return START_NOT_STICKY;
   }
   private void load(String b,String c,long seek)throws Exception{
+    if(session!=null)session.setActive(true);
     JSONObject next=store.getChapter(b,c);if(!next.optString("status").equals("published"))throw new IllegalStateException("Prepare this chapter for offline listening first");
     store.verifyMedia(next);pause();bookId=b;chapterId=c;chapter=next;duration=0;JSONArray scenes=chapter.getJSONArray("scenes");for(int i=0;i<scenes.length();i++)duration+=scenes.getJSONObject(i).getLong("durationMs");scene=0;totalPosition=0;ended=false;error="";seekChapter(seek);
   }
@@ -54,6 +55,9 @@ public final class PlaybackService extends Service {
   public void seekChapter(long ms){if(chapter==null)return;boolean was=playing;try{long target=Math.max(0,Math.min(ms,Math.max(0,duration-1)));JSONArray a=chapter.getJSONArray("scenes");long offset=0;int index=0;for(;index<a.length()-1;index++){long length=a.getJSONObject(index).getLong("durationMs");if(target<offset+length)break;offset+=length;}ended=false;openScene(index,(int)(target-offset));totalPosition=target;if(was)resume();else playing=false;persist();updateSession();}catch(Exception e){error=e.getMessage();pause();}}
   public void resume(){if(player==null)return;if(ended){seekChapter(0);ended=false;}if(getSystemService(AudioManager.class).requestAudioFocus(focus)!=AudioManager.AUDIOFOCUS_REQUEST_GRANTED){error="Another app is using audio. Tap play again when it finishes.";return;}try{player.start();playing=true;error="";startForeground(7,notification());updateSession();}catch(Exception e){error="Could not start narration";pause();}}
   public void pause(){try{if(player!=null&&player.isPlaying())player.pause();}catch(Exception ignored){}playing=false;persist();if(focus!=null&&abandonOnPause)getSystemService(AudioManager.class).abandonAudioFocusRequest(focus);updateSession();}
+  public void detach(String book){
+    if(!bookId.equals(book))return;pause();if(player!=null){player.release();player=null;}bookId="";chapterId="";chapter=null;duration=0;totalPosition=0;ended=false;error="";updateSession();stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();
+  }
   public void setSpeed(float v){speed=Math.max(.5f,Math.min(2f,v));if(player!=null)try{player.setPlaybackParams(new PlaybackParams().setSpeed(speed));if(!playing)player.pause();}catch(Exception e){error="This audio route cannot change speed";}updateSession();}
   private void nextChapter(int step){try{JSONArray a=store.getBook(bookId).getJSONArray("chapters");for(int i=0;i<a.length();i++)if(a.getJSONObject(i).getString("id").equals(chapterId)){int j=i+step;if(j>=0&&j<a.length()&&a.getJSONObject(j).optString("status").equals("published")){load(bookId,a.getJSONObject(j).getString("id"),0);resume();}return;}}catch(Exception e){error=e.getMessage();}}
   private void persist(){if(store==null||bookId.isEmpty())return;try{long pos=position();store.edit(d->d.put("position",new JSONObject().put("book",bookId).put("chapter",chapterId).put("ms",pos).put("speed",speed).put("updatedAt",System.currentTimeMillis())));lastSave=SystemClock.elapsedRealtime();}catch(Exception e){error="Reading position could not be saved";}}
@@ -68,7 +72,7 @@ public final class PlaybackService extends Service {
       .addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this,android.R.drawable.ic_media_ff),"Forward 15s",action("forward")).build());
     if(session!=null)n.setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0,1,2));return n.build();
   }
-  private void updateSession(){if(session==null)return;long actions=PlaybackState.ACTION_PLAY|PlaybackState.ACTION_PAUSE|PlaybackState.ACTION_PLAY_PAUSE|PlaybackState.ACTION_SEEK_TO|PlaybackState.ACTION_FAST_FORWARD|PlaybackState.ACTION_REWIND|PlaybackState.ACTION_SKIP_TO_NEXT|PlaybackState.ACTION_SKIP_TO_PREVIOUS|PlaybackState.ACTION_SET_PLAYBACK_SPEED;
+  private void updateSession(){if(session==null)return;if(bookId.isEmpty()){session.setActive(false);session.setMetadata(null);getSystemService(NotificationManager.class).cancel(7);return;}long actions=PlaybackState.ACTION_PLAY|PlaybackState.ACTION_PAUSE|PlaybackState.ACTION_PLAY_PAUSE|PlaybackState.ACTION_SEEK_TO|PlaybackState.ACTION_FAST_FORWARD|PlaybackState.ACTION_REWIND|PlaybackState.ACTION_SKIP_TO_NEXT|PlaybackState.ACTION_SKIP_TO_PREVIOUS|PlaybackState.ACTION_SET_PLAYBACK_SPEED;
     session.setPlaybackState(new PlaybackState.Builder().setActions(actions).setState(playing?PlaybackState.STATE_PLAYING:PlaybackState.STATE_PAUSED,position(),speed).build());
     session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE,chapter==null?"EverTale":chapter.optString("title")).putString(MediaMetadata.METADATA_KEY_ARTIST,"Lilt · EverTale").putLong(MediaMetadata.METADATA_KEY_DURATION,duration).build());getSystemService(NotificationManager.class).notify(7,notification());
   }

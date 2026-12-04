@@ -40,13 +40,13 @@ public final class LiltNarrator implements AutoCloseable {
     for(String n:names)copyAssets(path+"/"+n,new File(destination,n));
   }
   public File synthesize(String text,String voice) throws Exception {
-    if(!voice.equals("lilt"))return androidVoice(text,voice);
+    if(!Narrators.bundled(voice))return androidVoice(text,voice);
     initialize();File out=File.createTempFile("narration-",".wav",context.getCacheDir());
     try(RandomAccessFile wav=new RandomAccessFile(out,"rw")){
       wav.setLength(0);wav.write(new byte[44]);int sampleRate=24000;long samples=0;
       for(String part:segments(text)){
         if(Thread.currentThread().isInterrupted())throw new InterruptedIOException("Narration paused");
-        Object audio=engine.getClass().getMethod("generate",String.class,int.class,float.class).invoke(engine,part,3,1.0f);
+        Object audio=engine.getClass().getMethod("generate",String.class,int.class,float.class).invoke(engine,part,Narrators.speaker(voice),1.0f);
         float[] data=(float[])audio.getClass().getMethod("getSamples").invoke(audio);int rate=(Integer)audio.getClass().getMethod("getSampleRate").invoke(audio);
         if(data.length==0)throw new IOException("Lilt returned no speech");if(samples>0&&rate!=sampleRate)throw new IOException("Voice sample rate changed");sampleRate=rate;
         byte[] pcm=new byte[data.length*2];for(int i=0;i<data.length;i++){int value=Math.max(-32768,Math.min(32767,Math.round(data[i]*32767)));pcm[i*2]=(byte)value;pcm[i*2+1]=(byte)(value>>8);}wav.write(pcm);samples+=data.length;

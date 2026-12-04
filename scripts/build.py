@@ -48,7 +48,7 @@ def build(name,src,manifest,assets,res,classpath=None):
     for p in (ROOT/'runtime'/folder).rglob('*'):
      if p.is_file():z.write(p,p.relative_to(ROOT/'runtime'))
  run(BT/'zipalign','-f','-P','16','4',out/'base.apk',out/'aligned.apk')
- key,password=identity();destination=ROOT/'dist'/('EverTale-0.3.0.apk' if name=='app' else 'EverTale-Tests.apk');destination.parent.mkdir(exist_ok=True)
+ key,password=identity();destination=ROOT/'dist'/('EverTale-0.4.0.apk' if name=='app' else 'EverTale-Tests.apk');destination.parent.mkdir(exist_ok=True)
  run(BT/'apksigner','sign','--ks',key,'--ks-key-alias','evertale','--ks-pass','file:'+str(password),'--out',destination,out/'aligned.apk')
  run(BT/'apksigner','verify','--verbose',destination);run(BT/'zipalign','-c','-P','16','4',destination)
  (destination.parent/(destination.name+'.sha256')).write_text(hashlib.sha256(destination.read_bytes()).hexdigest()+'  '+destination.name+'\n')

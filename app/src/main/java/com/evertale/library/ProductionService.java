@@ -15,13 +15,20 @@ public final class ProductionService extends Service {
   private void notice(String message){progress=message;Notification n=new Notification.Builder(this,"production").setSmallIcon(R.drawable.icon).setContentTitle("EverTale · preparing your book").setContentText(message).setOnlyAlertOnce(true).setOngoing(true).build();startForeground(8,n);}
   public int onStartCommand(Intent in,int flags,int startId){if(in==null){stopSelf();return START_NOT_STICKY;}if(running)return START_NOT_STICKY;running=true;notice("Opening the Author’s Desk");String book=in.getStringExtra("book"),chapter=in.getStringExtra("chapter"),direction=in.getStringExtra("direction"),voice=in.getStringExtra("voice");
     bookId=book;worker.execute(()->{String current=chapter;try{LibraryStore store=LibraryStore.get(this);Providers providers=new Providers(this);
+      if(in.getBooleanExtra("allNarration",false)){
+        JSONArray chapters=store.getBook(book).getJSONArray("chapters");for(int i=0;i<chapters.length();i++){
+          current=chapters.getJSONObject(i).getString("id");prepare(this,store,providers,book,current,voice==null?Narrators.defaultVoice(this):voice,this::notice);
+          if(!store.getChapter(book,current).optString("status").equals("published"))break;
+        }
+      }else{
       if(current==null||current.isEmpty()){
         final String creativeDirection=direction==null||direction.trim().isEmpty()?store.getBook(book).optString("pendingDirection",""):direction;
         store.edit(d->LibraryStore.book(d,book).put("pendingDirection",creativeDirection).put("job","Author is writing").remove("error"));
         notice("Writing the next installment");JSONObject draft=providers.write(store.getBook(book),creativeDirection,this::notice);current=store.addChapter(book,draft);
         store.edit(d->LibraryStore.book(d,book).put("job","").put("pendingDirection",""));
       }
-      prepare(this,store,providers,book,current,voice==null?"lilt":voice,this::notice);
+      prepare(this,store,providers,book,current,voice==null?store.getBook(book).optString("narrator",Narrators.defaultVoice(this)):voice,this::notice);
+      }
     }catch(Throwable e){String message=readable(e);progress=message;try{LibraryStore s=LibraryStore.get(this);final String c=current;s.edit(d->{JSONObject b=LibraryStore.book(d,book);b.put("job","").put("error",message);if(c!=null&&!c.isEmpty()){JSONObject ch=LibraryStore.chapter(b,c);ch.put("phase","Preparation paused").put("error",message);}});}catch(Exception ignored){}
     }finally{running=false;bookId="";stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();}});return START_NOT_STICKY;
   }
@@ -43,7 +50,7 @@ public final class ProductionService extends Service {
       for(int i=0;i<scenes.length();i++){
         final int index=i;JSONObject s=store.getChapter(b,c).getJSONArray("scenes").getJSONObject(i);
         if(!voice.equals(s.optString("narrator","lilt"))||!validAsset(store,s.optString("audio"))){
-          progress.update("Lilt is narrating scene "+(i+1)+" of "+scenes.length());store.editChapter(b,c,v->v.put("phase","Narrating scene "+(index+1)));
+          progress.update((voice.equals(Narrators.MALE)?"Bruno":"Lilt")+" is narrating scene "+(i+1)+" of "+scenes.length());store.editChapter(b,c,v->v.put("phase","Narrating scene "+(index+1)));
           File generated=narrator.synthesize(s.getString("text"),voice);String path;try{path=store.asset(Files.readAllBytes(generated.toPath()),"wav");}finally{generated.delete();}long duration=store.duration(path);store.editChapter(b,c,v->v.getJSONArray("scenes").getJSONObject(index).put("audio",path).put("durationMs",duration).put("narrator",voice));
         }
       }

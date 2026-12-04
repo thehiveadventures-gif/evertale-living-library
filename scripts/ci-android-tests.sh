@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p tests/output
-adb install -r build/previous-release/dist/EverTale-0.2.0.apk
+adb install -r build/previous-release/dist/EverTale-0.3.0.apk
 adb shell am start -W -n com.evertale.library/.MainActivity
 sleep 4
 adb shell am force-stop com.evertale.library
@@ -19,7 +19,7 @@ PYUPGRADE
 adb push tests/output/upgrade-seeded.json /data/local/tmp/evertale-upgrade.json
 adb shell chmod 644 /data/local/tmp/evertale-upgrade.json
 adb shell run-as com.evertale.library cp /data/local/tmp/evertale-upgrade.json files/library/library.json
-adb install -r dist/EverTale-0.3.0.apk
+adb install -r dist/EverTale-0.4.0.apk
 adb shell am start -W -n com.evertale.library/.MainActivity
 sleep 4
 adb shell am force-stop com.evertale.library
@@ -28,8 +28,8 @@ python3 - <<'PYUPGRADE'
 import json
 from pathlib import Path
 before=json.loads(Path('tests/output/upgrade-seeded.json').read_text());after=json.loads(Path('tests/output/upgrade-after.json').read_text())
-assert before==after,'Installing 0.3.0 over 0.2.0 altered the existing library'
-Path('tests/output/upgrade-verification.json').write_text(json.dumps({'passed':True,'from':'0.2.0','to':'0.3.0','books':len(after['books']),'positionMs':after['position']['ms'],'bookmarks':len(after['bookmarks']),'signing':'Same ephemeral CI identity; owner certificate checked separately'},indent=2))
+assert before==after,'Installing 0.4.0 over 0.3.0 altered the existing library'
+Path('tests/output/upgrade-verification.json').write_text(json.dumps({'passed':True,'from':'0.3.0','to':'0.4.0','books':len(after['books']),'positionMs':after['position']['ms'],'bookmarks':len(after['bookmarks']),'signing':'Same ephemeral CI identity; owner certificate checked separately'},indent=2))
 print('UPGRADE VERIFICATION PASSED; books, chapters, media references, bookmarks and reading position preserved')
 PYUPGRADE
 adb install -r dist/EverTale-Tests.apk
@@ -40,6 +40,7 @@ adb shell svc data disable
 adb shell am instrument -w -r com.evertale.tests/com.evertale.library.EverTaleTests | tee tests/output/instrumentation.txt
 adb exec-out run-as com.evertale.library cat files/verification/verification.json > tests/output/verification.json
 adb exec-out run-as com.evertale.library cat files/verification/verified-lilt.wav > tests/output/verified-lilt.wav
+adb exec-out run-as com.evertale.library cat files/verification/verified-male.wav > tests/output/verified-male.wav
 adb exec-out run-as com.evertale.library cat files/verification/native-library.png > tests/output/native-library.png
 adb shell am force-stop com.evertale.library
 adb shell am start -W -n com.evertale.library/.MainActivity

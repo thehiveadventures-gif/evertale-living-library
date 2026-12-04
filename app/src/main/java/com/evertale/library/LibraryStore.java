@@ -65,10 +65,16 @@ public final class LibraryStore {
     return createBook(genre,instruction,WritingStyles.DEFAULT);
   }
   public String createBook(String genre,String instruction,String style) throws Exception {
-    if(instruction.trim().isEmpty()||instruction.length()>16000)throw new IOException("Give the author a short idea to begin with");
+    return createBook(genre,instruction,style,Narrators.defaultVoice(context));
+  }
+  public String createBook(String genre,String instruction,String style,String narrator) throws Exception {
+    if(instruction.trim().isEmpty())throw new IOException("Give the author an idea, summary or direction to begin with");
+    if(instruction.length()>16000)throw new IOException("Your story idea exceeds 16,000 characters. Your pasted text is kept at the desk");
+    Narrators.speaker(narrator);
     final String key=id();edit(d->{
       JSONObject b=new JSONObject().put("id",key).put("title","An unwritten world").put("genre",genre).put("instruction",instruction).put("synopsis",instruction).put("cover","").put("bible",emptyBible()).put("chapters",new JSONArray()).put("createdAt",System.currentTimeMillis());
       b.put("writingStyle",WritingStyles.find(style));
+      b.put("narrator",narrator);
       b.getJSONObject("bible").put("voice",WritingStyles.find(style).getJSONObject("craft").getString("Narrative voice"));
       d.getJSONArray("books").put(b); JSONArray g=d.getJSONArray("genres");boolean exists=false;for(int i=0;i<g.length();i++)exists|=g.getString(i).equals(genre);if(!exists)g.put(genre);
     });return key;
@@ -76,22 +82,66 @@ public final class LibraryStore {
   public static JSONObject emptyBible() throws Exception {
     return new JSONObject().put("characters",new JSONArray()).put("relationships",new JSONArray()).put("locations",new JSONArray()).put("worldRules",new JSONArray()).put("objects",new JSONArray()).put("events",new JSONArray()).put("timeline",new JSONArray()).put("threads",new JSONArray()).put("voice","Lyrical, intimate third person; nuanced dialogue; hope earned through choices").put("artStyle","Detailed painterly deluxe book illustration; indigo, teal and warm amber; natural faces; no text").put("summaries",new JSONArray());
   }
+  private static JSONObject emptyBibleFor(JSONObject book)throws Exception {
+    JSONObject bible=emptyBible();bible.put("voice",WritingStyles.selected(book).getJSONObject("craft").getString("Narrative voice"));
+    if(book.optJSONObject("bible")!=null&&!book.getJSONObject("bible").optString("artStyle").isEmpty())bible.put("artStyle",book.getJSONObject("bible").getString("artStyle"));return bible;
+  }
   public String addChapter(String b,JSONObject draft) throws Exception {
     validateDraft(draft);final String[] key={id()};edit(d->{
       JSONObject bk=book(d,b);String generation=draft.optString("generationKey");JSONArray prior=bk.getJSONArray("chapters");if(!generation.isEmpty())for(int i=0;i<prior.length();i++)if(prior.getJSONObject(i).optString("generationKey").equals(generation)){key[0]=prior.getJSONObject(i).getString("id");return;}
-      JSONObject c=copy(draft);c.put("id",key[0]).put("status","draft").put("phase","Awaiting illustrations").put("createdAt",System.currentTimeMillis()).put("voice","lilt").put("bibleBefore",copy(bk.getJSONObject("bible")));
+      JSONObject c=copy(draft);c.put("id",key[0]).put("status","draft").put("phase","Awaiting illustrations").put("createdAt",System.currentTimeMillis()).put("voice",bk.optString("narrator",Narrators.defaultVoice(context))).put("bibleBefore",copy(bk.getJSONObject("bible")));
+      if(bk.optJSONObject("revisionRequest")!=null){c.put("revisionOf",copy(bk.getJSONObject("revisionRequest")));bk.remove("revisionRequest");}
       c.put("writingStyle",draft.optJSONObject("writingStyle")==null?WritingStyles.selected(bk):copy(draft.getJSONObject("writingStyle")));
       if(bk.optJSONObject("collaboration")!=null){JSONObject contributor=StoryExchange.identity(context);if(contributor.optString("name").isEmpty())throw new IOException("Choose your storyteller name before adding a shared chapter");c.put("contributor",contributor);StoryExchange.addContributor(bk.getJSONObject("collaboration"),contributor);}
       JSONArray scenes=c.getJSONArray("scenes");for(int i=0;i<scenes.length();i++){JSONObject s=scenes.getJSONObject(i);s.put("id",id()).put("image","").put("audio","").put("durationMs",0);}
       bk.getJSONArray("chapters").put(c);
       if(!generation.isEmpty()&&bk.optJSONObject("authorTask")!=null&&bk.getJSONObject("authorTask").optString("operation").equals(generation))bk.remove("authorTask");
-      if(draft.optString("bookTitle").trim().length()>0&&bk.getJSONArray("chapters").length()==1)bk.put("title",draft.getString("bookTitle"));
+      if(draft.optString("bookTitle").trim().length()>0&&bk.getJSONArray("chapters").length()==1&&!bk.has("revisionOrigin"))bk.put("title",draft.getString("bookTitle"));
       if(draft.optString("synopsis").trim().length()>0&&bk.getJSONArray("chapters").length()==1)bk.put("synopsis",draft.getString("synopsis"));
     });return key[0];
   }
   public void setWritingStyle(String b,String style,String notes)throws Exception {
     JSONObject profile=WritingStyles.find(style);if(notes.length()>2000)throw new IOException("Keep extra style notes under 2,000 characters");
     edit(d->book(d,b).put("writingStyle",profile).put("styleNotes",notes));
+  }
+  public void setNarrator(String b,String voice)throws Exception {
+    Narrators.speaker(voice);edit(d->{JSONObject book=book(d,b);book.put("narrator",voice);JSONArray chapters=book.getJSONArray("chapters");for(int i=0;i<chapters.length();i++)if(!chapters.getJSONObject(i).optString("status").equals("published"))chapters.getJSONObject(i).put("voice",voice);});
+  }
+  public void deleteBook(String id)throws Exception {
+    edit(d->{
+      book(d,id);JSONArray books=d.getJSONArray("books"),kept=new JSONArray();
+      for(int i=0;i<books.length();i++)if(!books.getJSONObject(i).getString("id").equals(id))kept.put(books.get(i));d.put("books",kept);
+      JSONArray marks=d.getJSONArray("bookmarks"),remaining=new JSONArray();for(int i=0;i<marks.length();i++)if(!marks.getJSONObject(i).optString("book").equals(id))remaining.put(marks.get(i));d.put("bookmarks",remaining);
+      if(d.getJSONObject("position").optString("book").equals(id))d.put("position",new JSONObject());
+    });
+    // Content-addressed files may be shared by other editions; do not unlink them here.
+  }
+  public String revise(String b,String c,String changes)throws Exception {
+    if(changes.trim().length()<5||changes.length()>6000)throw new IOException("Describe the changes in 5 to 6,000 characters");
+    String key=id();edit(d->{
+      JSONObject original=book(d,b),source=chapter(original,c);JSONArray all=original.getJSONArray("chapters"),prior=new JSONArray();int index=-1;
+      for(int i=0;i<all.length();i++){JSONObject item=all.getJSONObject(i);if(item.getString("id").equals(c)){index=i;break;}if(!item.optString("status").equals("published"))throw new IOException("Revise the unfinished earlier chapter first");prior.put(copy(item));}
+      if(index<0)throw new IOException("The chapter to revise was not found");StringBuilder text=new StringBuilder();JSONArray scenes=source.getJSONArray("scenes");for(int i=0;i<scenes.length();i++)text.append(scenes.getJSONObject(i).getString("text")).append("\n\n");
+      JSONObject fresh=copy(original);for(String field:new String[]{"authorTask","authorRecovery","error","job","pendingDirection","revisionRequest","narrationEdition"})fresh.remove(field);
+      JSONObject origin=new JSONObject().put("book",b).put("chapter",c).put("index",index);
+      fresh.put("id",key).put("title",original.getString("title")+" · Revised").put("chapters",prior).put("forkedFrom",b).put("revisionOrigin",origin)
+        .put("bible",prior.length()>0?copy(prior.getJSONObject(prior.length()-1).getJSONObject("bibleAfter")):emptyBibleFor(original))
+        .put("revisionRequest",new JSONObject().put("book",b).put("chapter",c).put("index",index).put("title",source.getString("title")).put("text",text.toString()).put("changes",changes.trim()));
+      if(index==0)fresh.put("cover","");d.getJSONArray("books").put(fresh);
+    });return key;
+  }
+  public String narrationEdition(String b,String voice)throws Exception {
+    Narrators.speaker(voice);String key=id();edit(d->{
+      JSONObject original=book(d,b);if(original.getJSONArray("chapters").length()==0)throw new IOException("Write a chapter before creating a narration edition");
+      JSONObject fresh=copy(original);for(String field:new String[]{"authorTask","authorRecovery","error","job","pendingDirection","revisionRequest"})fresh.remove(field);
+      fresh.put("id",key).put("title",original.getString("title")+" · "+Narrators.label(voice)).put("forkedFrom",b).put("narrator",voice).put("narrationEdition",true);
+      JSONArray chapters=fresh.getJSONArray("chapters");for(int i=0;i<chapters.length();i++){
+        JSONObject chapter=chapters.getJSONObject(i);if(!chapter.optString("status").equals("published"))throw new IOException("Finish the story's draft chapters before changing its recorded narration");
+        chapter.put("status","draft").put("phase","New narration to prepare").put("voice",voice).remove("publishedAt");JSONArray scenes=chapter.getJSONArray("scenes");
+        for(int j=0;j<scenes.length();j++)scenes.getJSONObject(j).put("audio","").put("durationMs",0).put("narrator",voice);
+      }
+      fresh.put("bible",emptyBibleFor(original));d.getJSONArray("books").put(fresh);
+    });return key;
   }
   public static void validateDraft(JSONObject c) throws Exception {
     if(c.optString("title").trim().isEmpty()||c.optString("title").length()>250)throw new IOException("Chapter needs a title");
@@ -143,8 +193,8 @@ public final class LibraryStore {
   public void verifyHash(String path) throws Exception {if(!sha(Files.readAllBytes(file(path).toPath())).equals(new File(path).getName().split("\\.")[0]))throw new IOException("A saved asset is damaged; restore a backup or regenerate this scene");}
   public String fork(String b,int through,String name) throws Exception {
     final String key=id();edit(d->{JSONObject original=book(d,b),fresh=copy(original);JSONArray a=original.getJSONArray("chapters"),chapters=new JSONArray();for(int i=0;i<=through&&i<a.length();i++){JSONObject c=a.getJSONObject(i);if(!c.optString("status").equals("published"))break;chapters.put(copy(c));}
-      fresh.put("id",key).put("title",original.getString("title")+" · "+name).put("chapters",chapters).put("forkedFrom",b).put("bible",chapters.length()>0?copy(chapters.getJSONObject(chapters.length()-1).getJSONObject("bibleAfter")):emptyBible());d.getJSONArray("books").put(fresh);
-      for(String field:new String[]{"authorTask","authorRecovery","job","error","pendingDirection"})fresh.remove(field);
+      fresh.put("id",key).put("title",original.getString("title")+" · "+name).put("chapters",chapters).put("forkedFrom",b).put("bible",chapters.length()>0?copy(chapters.getJSONObject(chapters.length()-1).getJSONObject("bibleAfter")):emptyBibleFor(original));d.getJSONArray("books").put(fresh);
+      for(String field:new String[]{"authorTask","authorRecovery","job","error","pendingDirection","revisionRequest","narrationEdition"})fresh.remove(field);
     });return key;
   }
   public static void validateLibrary(JSONObject value) throws Exception {if(value.optInt("schema")!=1||value.optJSONArray("books")==null||value.optJSONArray("genres")==null)throw new IOException("Unsupported library backup");}
