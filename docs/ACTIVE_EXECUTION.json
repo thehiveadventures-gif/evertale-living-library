@@ -1,15 +1,15 @@
 {
   "project": "EverTale: The Living Library",
-  "state": "RELEASED_TEST_UPDATE",
+  "state": "FIXING_AUDIO_READY_DRAFT_PLAYBACK",
   "date": "2026-12-04",
   "budget_additional_usd": 0,
   "repository": "thehiveadventures-gif/evertale-living-library",
   "branch": "main",
-  "milestone": "0.4 reader-first author workflow, male/female narration, deletion and guided revision",
+  "milestone": "Saved narration plays while scene illustrations are pending",
   "lilt_source_recovered": true,
   "forge_dependency": false,
   "last_verified": "36 native Android checks passed; strict 0.3-to-0.4 install-over preserves library/shared book/profile/bookmarks/position. Actual default online author/three new images/Lilt runtime/publication/offline playback/scene seek passed. Signature and 16KB alignment verified.",
-  "next_action": "Owner: install EverTale-0.4.0.apk over the current app to retain books; test reader-first opening, male/female narration, guided revisions and confirmed deletion. Developer: address observed owner feedback; physical Galaxy S26/Android17 and Bluetooth acceptance remain separate.",
+  "next_action": "Complete audio-first preparation, draft playback and UI; test a declined-image recovery on Android and install-over from 0.4.0; sign and deliver versionCode6.",
   "blockers": [],
   "limitations": [
     "Physical Galaxy S26/Android17 and Bluetooth verification remain device-specific",
@@ -38,6 +38,7 @@
   "story_primer_limit_characters": 16000,
   "long_brief_expansion": "Paused by owner; excluded from 0.4 scope",
   "last_verified_native_checks": 36,
-  "candidate_apk_version": "0.4.0",
-  "candidate_apk_sha256": "8fa7923cb7e28dbe066b52ae80c6988cf9274956cef08ba98507bb0f504a2968"
+  "candidate_apk_version": "0.4.1",
+  "candidate_apk_sha256": "8fa7923cb7e28dbe066b52ae80c6988cf9274956cef08ba98507bb0f504a2968",
+  "current_diagnosis": "Owner screenshots show saved narration for all scenes, an online artist refusal and missing images. Published-only UI and playback gates prevent listening to valid saved audio. Image preparation stops at first error."
 }

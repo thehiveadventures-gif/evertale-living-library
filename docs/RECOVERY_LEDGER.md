@@ -127,3 +127,7 @@ Rebuilt the approved, tested source with the original private EverTale signing i
 Durable APK: Library **libfile_e14bd6ec7b8c8191b9a2db274b0516d1**. Receipt/metadata: **docs/evidence/2026-12-04-0.4/release-artifact.json**. Original private signing recovery kit remains unchanged. Additional expenditure **$0**.
 
 Exact next action: install this APK over the existing EverTale to retain its library; evaluate the reader-first opening on the owner's primer, narrator choices and preserved editions during revision/deletion. Resume development from ACTIVE_EXECUTION.json and this checkpoint if feedback requires changes. The long-brief expansion remains paused and the primer limit remains 16,000 characters.
+
+## 2026-12-04 · 0.4.1 recovery started
+
+Owner reports narration saved but no playable chapter when artwork is refused. Confirmed published-only gates in reader UI and PlaybackService, plus image loop stopping at first error. Authorized fix: derived audio readiness for existing drafts, independent native audio validation, audio-first production, cover fallback while listening and per-scene image recovery. Fully illustrated publication remains strict. Preserve saved recordings, book contents and stable signing identity. Next: implement, run native/network-disabled regressions and 0.4.0 install-over, build signed versionCode6, deliver APK. No additional spend.
