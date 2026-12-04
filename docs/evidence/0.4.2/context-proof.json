@@ -1,0 +1,8 @@
+{
+  "textOnly": true,
+  "openingProseExactlyRetained": true,
+  "continuityHandoffExactlyRetained": true,
+  "continuationRequestSha256": "900b6a2cc368c75453469f0d954b03930afe80133457dfe4d8c3debbd8445380",
+  "continuationPromptCharacters": 29095,
+  "noAndroidPublicationClaim": true
+}

@@ -1,27 +1,26 @@
-# EverTale 0.4.1 — accurate release status
+# EverTale 0.4.2 — accurate release status
 
-This update makes saved narration playable while scene illustrations are pending. Install it over the existing EverTale, open the book and choose **Listen now** or **Resume listening**. Existing recordings are recognized without rewriting the library or generating the chapter again.
+This update adds a researched writing guide to every newly submitted opening, continuation and guided revision. It applies automatically through the free Horde author, optional local author and copied browser brief. Existing published prose, style selections, images and recordings are preserved.
 
-## Changes
+## Writing changes
 
-- Prominent listening controls near the book title and on recorded draft chapters; genre shelves show chapters ready to listen to.
-- Native recording validation independent of illustrations. Missing artwork uses the book cover or bundled library art, without counting that fallback as a generated scene illustration.
-- Narration is prepared before online artwork. Image errors are recorded per scene and later scenes are still attempted. Declined requests stay available for explicit review; worker failures remain retryable.
-- Editable missing-scene art descriptions preserve prose, completed artwork and recordings. Text advances with the audio even when consecutive scenes share a cover; arriving artwork preserves reader toggles.
-- Full illustrated publication remains strict. Listening to an incomplete illustrated edition does not mark it fully published or commit unfinished continuity.
+- A shared [master pre-prompt](MASTER_WRITING_PREPROMPT.md) covers reader orientation, causal action, physical/time continuity, character knowledge, functional setting, dialogue/subtext, proportional characterization, viewpoint and varied pacing. [Research and 16 primary sources](WRITING_RESEARCH.md).
+- The continuation receives actual recent published prose: the latest chapter up to 14,000 characters and preceding chapter up to 3,500, bounded recaps and the current handoff. Larger chapters have explicitly labeled excerpts. Stable bible facts and the owner's current direction remain included.
+- Optional continuityAfter records location/time, present characters, immediate goal, final action, consequences and who knows what. Actual prose outranks generated notes. Older books work without migration. Already-queued requests stay frozen and retain their correct workflow version.
+- Default requests aim for 550–750 words across three connected narration/art segments. They allow dialogue, reaction and quiet endings without demanding three mini-plots or a new cliffhanger. A single complete JSON schema includes planning and reader notes.
 
 ## Verified
 
-All **46 native Android API35 emulator checks passed**, with zero failures and zero AndroidRuntime crashes. These include actual offline draft playback/seek/background audio, MediaSession controls, bookmarks, chapter navigation, voice/audio integrity, real narration before artist failure recovery, publication, sharing, revisions, deletion, backups and saved position. Strict 0.4.0-to-0.4.1 install-over preserved the complete library manifest, including a recorded draft with missing images. Cold reopen passed.
+All **48 native Android API35 emulator checks passed** with zero failures and an empty crash log. These include real offline male/female narration, narrated-draft listening, media controls, seek, background playback, backup/restore, branching, new handoff persistence and malformed-author-result recovery. Strict **0.4.1-to-0.4.2 install-over** preserved the complete existing library manifest, including a shared edition, narrated draft, bookmark and saved position. Cold reopen passed. All 12 compiled-production host author checks and UI contracts at 320/390/768 pixels passed.
 
-[Verification run](https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47408258591). Exact reports and owner-signed APK metadata: [evidence/0.4.1](evidence/0.4.1/). UI contracts passed at 320/390/768 pixels; seven host author checks passed. App implementation d1403322ab0f7db4ca6115660aad483ec2cbe58d; successful test source 04c984dcb9583caccb812680baa321fe59d9edfa.
+[Native verification](https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47448002272) · [Reports, actual writing trial and APK metadata](evidence/0.4.2/). Tested source:babbbe429996d5af2636eeeeb6c54f6587802a45. Release APK uses the unchanged original owner certificate and passes signature/16KB alignment verification.
 
-Fresh online community generation was not run in this targeted hotfix gate. Actual default online writing, three new illustrations, narration, full publication and subsequent offline playback remain verified in the separate 0.4.0 baseline run 47265825974. This distinction is intentional; fixture recovery checks are not evidence of new online generation. Optional live generation can be selected through workflow_dispatch live_generation=true.
+## Actual writing result and remaining limits
 
-## Available and remaining limits
+A text-only anonymous Horde trial generated an opening of 752 words and a 700-word continuation using the actual production builders and validators. Both saved valid plan/reader/handoff data. The continuation was verified to receive the complete opening text and exact handoff, and began from its final phone-call action.
 
-The illustrated library and desk, genres, persistent story bibles, James Bardwell default writing influence, historical craft profiles, cooperative Shared Stories files, revision/alternate editions, male Bruno and female Lilt voices, native playback controls, backups and optional local providers are included. No paid API or ChatGPT subscription-credit assumption is required; additional expenditure is $0.
+Manual review remains **mixed**. Roles and the practical task are intelligible, but timing/movement are loose and model notes prematurely treat a successful scan as a completed certified copy. Some prose is overstated and specialist details need judgment. The prompt supplies stronger direction and relevant context; it cannot guarantee nuanced fiction or error-free continuity. These two invented installments are not a long-novel benchmark, a controlled improvement comparison or acceptance of the owner's manuscript. AI Horde remains the writer. ChatGPT sign-in is paused and is not included.
 
-The automatic author/artist use free AI Horde community capacity, which can wait, fail or decline an illustration. Saved narration now remains available in those cases. Perchance is an assisted human browser/import option. Optional phone-specific local Nightmare/model connections have not been configured here.
+Fresh full online illustration/narration/publication was not repeated for 0.4.2. The actual full default online/offline baseline remains 0.4.0 run47265825974; native 48 verifies preserved media mechanics independently. Community availability and serving-model quality vary. Perchance remains an assisted human browser/import choice. Optional local services are available. No paid fallback or subscription-credit assumption is added; additional expenditure is $0.
 
-Physical Galaxy S26/Android17, Bluetooth hardware and device speech-input acceptance remain separate from emulator evidence. Full illustrated publication requires all scene images and recordings; an audio-ready draft is labeled accordingly. The story primer limit remains 16,000 characters; long-brief expansion remains paused.
+The illustrated library/desk, custom genres, Shared Stories exchange, James Bardwell default craft profile, historical influences, revisions, male Bruno/female Lilt, playback controls and backups remain included. Physical Galaxy S26/Android17, Bluetooth hardware and speech-input acceptance remain device-specific. Full illustrated publication still requires all scene assets; saved narration remains listenable while art is pending. The story-primer limit stays 16,000 characters and long-brief expansion remains paused.

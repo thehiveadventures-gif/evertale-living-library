@@ -1,0 +1,179 @@
+{
+  "summary": "Nora Bell and Mara Ellis secure the marriage date from the water-damaged register. Nora contacts the printing room, where she negotiates with a skeptical clerk to ensure the fragile page is handled correctly. Despite the pressure of her brother Eli's imminent arrival and the tight deadline for Mara's pension claim, Nora chooses a careful, high-fidelity reproduction method, prioritizing the integrity of the record over speed. Mara witnesses Nora's dedication, strengthening their bond.",
+  "writingWorkflow": {
+    "readerBefore": {
+      "introducedCharacters": [
+        "Nora Bell",
+        "Mara Ellis"
+      ],
+      "resolvedQuestions": [],
+      "knownFacts": [
+        "Nora works in a county records office.",
+        "Mara needs a marriage certificate for a pension claim due Friday.",
+        "The register is water-damaged but the key entry is recoverable.",
+        "Nora\u2019s brother Eli collects her after work."
+      ],
+      "openQuestions": [
+        "Will Nora get the certified copy printed in time?",
+        "How will Eli react to the delay?"
+      ]
+    },
+    "stage": "continuation",
+    "chapterNumber": 2,
+    "version": 2
+  },
+  "continuityAfter": {
+    "viewpoint": "Nora Bell",
+    "lastConcreteAction": "The high-fidelity scan completed successfully, showing a clear image of the marriage entry.",
+    "immediateGoal": "Hand over the certified copy to Mara and explain the delay to Eli",
+    "presentCharacters": [
+      "Nora Bell",
+      "Mara Ellis",
+      "Sam"
+    ],
+    "characterKnowledge": [
+      {
+        "name": "Nora Bell",
+        "knows": "The scan is complete and clear; Eli is waiting outside."
+      },
+      {
+        "name": "Mara Ellis",
+        "knows": "The certified copy is ready and the proof exists."
+      },
+      {
+        "name": "Sam",
+        "knows": "The page did not tear; Nora prioritized quality over speed."
+      }
+    ],
+    "location": "County Records Office, printing room",
+    "time": "Thursday afternoon, 3:45 PM",
+    "tense": "Past",
+    "pendingConsequences": [
+      "Eli's reaction to the wait",
+      "Submitting the claim by Friday"
+    ]
+  },
+  "chapterPlan": {
+    "viewpoint": "Nora Bell",
+    "sceneBeats": [
+      "Nora explains the fragile state of the book to the printing clerk, negotiating a safe transport method.",
+      "The clerk agrees to handle the page with care but warns that a long exposure will fade the ink further; Nora must decide between a quick, low-quality scan or a slower, high-fidelity reproduction.",
+      "Nora chooses the slower option, accepting the risk that Eli will wait, demonstrating her priority on preservation over convenience."
+    ],
+    "immediateGoal": "Obtain a certified copy of the marriage entry before the office closes",
+    "introduceNow": [],
+    "setting": "County Records Office, worktable and adjacent printing room",
+    "holdBack": [
+      "Eli's reaction to the delay",
+      "The sealed box in the archive"
+    ]
+  },
+  "bibleAfter": {
+    "worldRules": ["Realistic contemporary setting without supernatural elements"],
+    "voice": "Lyrical, intimate third person; nuanced dialogue; hope earned through choices",
+    "characters": [
+      {
+        "development": "Acknowledges her limits and chooses care over haste",
+        "appearance": "35 years old; shoulder-length dark hair often tied back; wears practical, muted clothing, currently a grey cardigan over a white blouse; glasses on a chain",
+        "personality": "Competent, quietly funny, reluctant to admit when she needs help, precise",
+        "motivation": "To do her job well and help those she can",
+        "name": "Nora Bell"
+      },
+      {
+        "development": "Finds hope through Nora\u2019s assistance",
+        "appearance": "Elderly; silver hair pinned up neatly; wears a floral blouse and a wool skirt; hands slightly trembling",
+        "personality": "Anxious, polite, clinging to routine, weary",
+        "motivation": "To secure Peter\u2019s pension",
+        "name": "Mara Ellis"
+      },
+      {
+        "development": "Supporting character",
+        "appearance": "Mid-20s; wears a faded band t-shirt and safety goggles pushed up on forehead; has coffee stains on his uniform",
+        "personality": "Impatient, practical, dismissive of fragile items",
+        "motivation": "To finish work quickly",
+        "name": "Sam"
+      }
+    ],
+    "relationships": [{
+      "dynamic": "Professional yet deeply empathetic; a shared focus on preservation",
+      "type": "Clerk and client",
+      "participants": [
+        "Nora Bell",
+        "Mara Ellis"
+      ]
+    }],
+    "objects": [
+      {
+        "significance": "The central plot device for this installment",
+        "name": "Water-damaged marriage register",
+        "description": "A heavy leather-bound book with pages fused together by moisture; the entry for Peter and Mara Ellis is on page 412"
+      },
+      {
+        "significance": "Tool for reproduction",
+        "name": "Flatbed scanner",
+        "description": "Large, industrial-grade scanner in the printing room"
+      }
+    ],
+    "timeline": ["Thursday afternoon, present day"],
+    "threads": ["The pension claim deadline is Friday"],
+    "locations": [{
+      "significance": "Place of preservation and bureaucratic hurdle",
+      "name": "County Records Office",
+      "description": "Small, quiet room in a municipal building; filled with filing cabinets, a large wooden worktable, and the smell of old paper and dust"
+    }],
+    "artStyle": "Detailed painterly deluxe book illustration; indigo, teal and warm amber; natural faces; no text",
+    "events": [
+      {
+        "consequence": "Date of marriage confirmed, but book remains fragile",
+        "name": "Thursday Recovery Attempt",
+        "description": "Nora and Mara begin separating the fused pages of the register"
+      },
+      {
+        "consequence": "High-fidelity copy initiated; Eli waiting outside",
+        "name": "The Printing Negotiation",
+        "description": "Nora convinces Sam to handle the page carefully, accepting a longer wait time"
+      }
+    ],
+    "summaries": []
+  },
+  "scenes": [
+    {
+      "text": "Nora dialed the extension for the printing room, her fingers hovering over the keypad\u2019s worn plastic. The line rang twice before a voice, young and impatient, answered. \"Printing, Sam speaking.\" Nora took a breath, smoothing the front of her grey cardigan. \"This is Nora Bell in Records. I have a urgent request for a certified copy, but the source material is extremely fragile.\" She heard the sigh on the other end, the specific sound of someone who wanted to go home. \"Fragile how? I can\u2019t tape it down if it\u2019s crumbling, Nora.\"\n\n\"It\u2019s a register page. Water-damaged. The ink is stable, but the paper is weak,\" Nora said, keeping her voice steady, professional, though her eyes flicked to Mara, who sat rigid in the folding chair. \"I need a high-fidelity scan, Sam. No compression. If you rush it, you\u2019ll tear the sheet or blur the signature. The date is there, but the margin is compromised.\"\n\nThere was a pause, the hum of fluorescent lights filling the silence. \"If I do that, it takes twenty minutes setup. You know Eli is picking you up in fifteen. He called the front desk earlier asking if you were stuck again.\"\n\n\"Tell Eli I\u2019m stuck,\" Nora said, the words tasting like defiance and necessity. \"And tell him it\u2019s for a good reason. Can you do it or not?\"\n\nSam grunted. \"Bring it down. Don\u2019t let anyone breathe on it. But Nora, if it tears, that\u2019s on you. I\u2019m not a magician.\"",
+      "prompt": "Nora Bell at a desk, holding a beige telephone receiver, looking anxious but determined. Warm amber lamp light. In background, Mara Ellis sits waiting."
+    },
+    {
+      "text": "The walk to the printing room was only twenty steps, but the distance felt charged. The air changed from the dusty, sweet stagnation of the records archive to the sharp, chemical ozone smell of toner and hot plastic. Sam was already waiting by the long flatbed scanner, his arms crossed over his faded band t-shirt. He looked at the leather-bound book in Nora\u2019s hands as if it were a ticking bomb.\n\n\"Just the page?\" Sam asked, pointing to the scanner bed.\n\n\"Just page 412,\" Nora confirmed. She carefully opened the book, the spine cracking softly. She used a thin, non-adhesive spatula to lift the corner, angling it so a sheet of protective acetate could slide underneath. \"Mara, I need you to come look at this. Confirm the line for me.\"\n\nMara stood, her wool skirt brushing the linoleum. She moved slowly, leaning over the table, her trembling hands steadying themselves on the edge. \"There,\" Mara whispered, pointing to the wet-looking stain that obscured the left margin. \"The day is clear. The year is there, just the paper is soft.\"\n\nSam watched them, his impatience visibly cooling slightly. \"You people and your paper,\" he muttered, but he stepped back, giving them space. \"Okay. Lay it flat. I\u2019m setting the resolution to maximum. It\u2019s going to take a moment.\"",
+      "prompt": "Nora Bell using a tool to lift a fragile book page. Mara Ellis leans close, pointing at the text. Sam watches from beside a large scanner."
+    },
+    {
+      "text": "The scanner bed lowered with a mechanical whir, a beam of light sweeping across the stained paper. The sound was rhythmic, hypnotic, like a heartbeat. Nora watched the progress bar on Sam\u2019s monitor, her heart hammering against her ribs. She had chosen this. The slow, careful way. The way that respected the truth of the record, even if it meant inconveniencing her own life, her own schedule, her own brother.\n\n\"It\u2019s holding,\" Sam said, surprised. \"No tear. The ghosting is minimal.\"\n\nNora exhaled, a long, shuddering breath she hadn\u2019t realized she was holding. \"Good. That\u2019s good.\"\n\nMara touched Nora\u2019s arm, her grip suddenly strong. \"Thank you,\" she said, her voice thick. \"I thought he would just take a snapshot and be done.\"\n\n\"I couldn't take the risk,\" Nora said softly, closing the book again, treating it like a sleeping animal. \"It\u2019s not just a date, Mara. It\u2019s proof that he was there. That it happened.\"\n\nAs the image file finalized, a high-resolution TIFF popping up on the screen, the clock on the wall read 3:45 PM. Nora knew Eli would be waiting by her car, likely tapping his foot, likely wondering if she was lost in the archives again. But as she looked at the crisp, digital copy of Peter\u2019s signature, she felt a rare, solid sense of peace. She had preserved something. And perhaps, just this once, she had allowed herself to be preserved, too.",
+      "prompt": "Close-up of the scanner monitor showing a high-res image of a signature. Nora Bell and Mara Ellis look on with relief. Warm, quiet atmosphere."
+    }
+  ],
+  "synopsis": "An intimate portrait of a records clerk navigating the bureaucratic and emotional intricacies of preserving history one fragile page at a time.",
+  "title": "The Weight of Ink",
+  "authorProvider": "AI Horde · Qwen/Qwen3.8-Flash-Next",
+  "bookTitle": "An Unwritten World",
+  "readerAfter": {
+    "introducedCharacters": [
+      "Nora Bell",
+      "Mara Ellis",
+      "Sam"
+    ],
+    "resolvedQuestions": ["Will Nora get the certified copy printed in time?"],
+    "knownFacts": [
+      "Nora works in a county records office.",
+      "Mara needs a marriage certificate for a pension claim due Friday.",
+      "The register is water-damaged but the key entry is recoverable.",
+      "Nora\u2019s brother Eli collects her after work.",
+      "Sam works in the printing room.",
+      "Nora chose a high-fidelity scan over a quick copy.",
+      "The scan was successful and preserved the page's integrity.",
+      "Eli is waiting outside and was likely asked to wait by Sam."
+    ],
+    "openQuestions": [
+      "How will Eli react to the delay?",
+      "Will Nora feel guilty about making her brother wait?"
+    ]
+  }
+}

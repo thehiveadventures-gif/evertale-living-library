@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "from": "0.4.1",
+  "to": "0.4.2",
+  "books": 3,
+  "positionMs": 2357,
+  "bookmarks": 1,
+  "signing": "Same ephemeral CI identity; owner certificate checked separately"
+}

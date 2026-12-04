@@ -1,6 +1,6 @@
-# Installing EverTale 0.4.1
+# Installing EverTale 0.4.2
 
-1. Download `EverTale-0.4.1.apk` on your phone and open it.
+1. Download `EverTale-0.4.2.apk` on your phone and open it.
 2. Keep your existing EverTale installed and apply the APK as an update to retain books and settings. If Android asks, allow this download app to install unknown apps, then tap Install.
 3. Open **EverTale**. It installs alongside Lilt, Faith, ComicForge and Kindred.
 4. Open **The Lanterns We Leave → Listen with Lilt** for an immediately available, fully illustrated offline story.
@@ -11,7 +11,7 @@ Open **The Author's Desk**, type or speak your idea, and press **Write my story*
 
 No local model, address, account, API token or separate software is required by default. Creation needs internet. Free community generation uses AI Horde; your instructions and story context go to its generation workers. Queues can take several minutes and available capacity varies. Current progress appears in the book. You can leave the app while its background preparation runs.
 
-The default author plans a beginning for a reader who has not seen your primer: a viewpoint character, concrete place, immediate concern and introductions as people or ideas become relevant. Future directions stay author background until the story reaches them. The primer limit remains **16,000 characters**.
+Every newly submitted opening, continuation or guided revision automatically includes the researched writing guide and current book context. It asks for clear setting, introductions, causal action, proportional characterization and continuity of knowledge, objects and consequences. Continuations include recent actual published prose and saved handoff notes. Your chosen writing influence still applies; no extra setting or pasted prompt is needed. Existing chapters and already-queued requests are retained. Community models can still make writing mistakes. The primer limit remains **16,000 characters**.
 
 James Bardwell's craft profile is selected by default. Choose another writing influence at the desk, from a book's **Writing influence · next chapter** button, or in **Speak to the author**. Existing text, narration and artwork remain unchanged.
 
@@ -29,7 +29,7 @@ Open a book, choose the chapter and select **Revise this chapter**. Describe the
 
 ## Hear an existing chapter with pending pictures
 
-Install 0.4.1 over your current app. Open your book and tap **Listen now** near its title. Existing saved recordings are recognized immediately; you do not need to rewrite or rerecord the chapter. If you have already listened, the button says **Resume listening**.
+Install 0.4.2 over your current app. Open your book and tap **Listen now** near its title. Existing saved recordings are recognized immediately; you do not need to rewrite or rerecord the chapter. If you have already listened, the button says **Resume listening**.
 
 The chapter stays labeled **Audio ready · illustrations pending**. You can listen, seek, bookmark and use background/media controls with those local recordings. Missing scene artwork uses your cover. To finish the illustrated edition, choose **Resume illustrations**. A declined scene stays available for review: **Art prompt → Scene description → Save art description**, then resume, or use **Add illustration**. This preserves the story and audio. The artist also tries later scenes when one request fails.
 

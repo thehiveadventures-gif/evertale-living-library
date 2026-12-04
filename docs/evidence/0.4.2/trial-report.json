@@ -1,0 +1,30 @@
+{
+  "textOnly": true,
+  "syntheticFixtures": true,
+  "androidPublicationOrAssetVerification": false,
+  "literaryQualityMustBeReviewedSeparately": true,
+  "results": [
+    {
+      "stage": "opening",
+      "model": "Qwen/Qwen3.8-Flash-Next",
+      "id": "9ad6fe51-5964-4b5b-ad15-e2c163e60252",
+      "words": 752,
+      "segments": 3,
+      "contractVersion": 2,
+      "handoffSaved": true,
+      "productionValidationPassed": true,
+      "elapsedSeconds": 149.8
+    },
+    {
+      "stage": "continuation",
+      "model": "Qwen/Qwen3.8-Flash-Next",
+      "id": "96cd3031-12ef-4739-9692-5dc171150f04",
+      "words": 700,
+      "segments": 3,
+      "contractVersion": 2,
+      "handoffSaved": true,
+      "productionValidationPassed": true,
+      "elapsedSeconds": 113.2
+    }
+  ]
+}

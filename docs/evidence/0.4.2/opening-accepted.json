@@ -1,0 +1,141 @@
+{
+  "summary": "Nora Bell and Mara Ellis examine a water-damaged marriage register. Nora, focused and precise, guides Mara through the delicate process of separating fused pages. They successfully identify the date of the marriage, providing Mara with the necessary proof for her pension claim, though the physical document remains fragile.",
+  "writingWorkflow": {
+    "readerBefore": {
+      "introducedCharacters": [],
+      "knownFacts": [],
+      "openQuestions": []
+    },
+    "stage": "opening",
+    "chapterNumber": 1,
+    "version": 2
+  },
+  "continuityAfter": {
+    "viewpoint": "Nora Bell",
+    "lastConcreteAction": "Nora spotted the marriage date and picked up the phone to call the printing room",
+    "immediateGoal": "Obtain a certified copy of the marriage entry before the office closes",
+    "presentCharacters": [
+      "Nora Bell",
+      "Mara Ellis"
+    ],
+    "characterKnowledge": [
+      {
+        "name": "Nora Bell",
+        "knows": "The marriage date is legible; the book is fragile but recoverable"
+      },
+      {
+        "name": "Mara Ellis",
+        "knows": "The proof of marriage exists and is readable"
+      }
+    ],
+    "location": "County Records Office, worktable",
+    "time": "Thursday afternoon",
+    "tense": "Past",
+    "pendingConsequences": [
+      "Friday pension deadline",
+      "Eli\u2019s arrival in 30 minutes"
+    ]
+  },
+  "chapterPlan": {
+    "viewpoint": "Close third person, centered on Nora Bell",
+    "sceneBeats": [
+      "Nora assesses the damage with Mara, establishing the stakes of Friday\u2019s deadline",
+      "They attempt a careful separation of the pages, revealing Nora\u2019s competence and Mara\u2019s fragility",
+      "A small breakthrough confirms the date, offering hope before the shift ends"
+    ],
+    "immediateGoal": "Recover a legible marriage entry from a water-damaged register for Mara Ellis\u2019s pension claim",
+    "introduceNow": [
+      "Nora Bell, 35, records clerk",
+      "Mara Ellis, widow needing proof of marriage",
+      "Peter Ellis, deceased husband (mentioned)"
+    ],
+    "setting": "The county records office in a small, ordinary town, Thursday afternoon",
+    "holdBack": [
+      "The sealed box mystery",
+      "Eli\u2019s arrival details",
+      "The final success or failure of the recovery"
+    ]
+  },
+  "bibleAfter": {
+    "worldRules": ["Realistic contemporary setting without supernatural elements"],
+    "voice": "Lyrical, intimate third person; nuanced dialogue; hope earned through choices",
+    "characters": [
+      {
+        "development": "Beginning to acknowledge her limits",
+        "appearance": "35 years old; shoulder-length dark hair often tied back; wears practical, muted clothing, currently a grey cardigan over a white blouse; glasses on a chain",
+        "personality": "Competent, quietly funny, reluctant to admit when she needs help, precise",
+        "motivation": "To do her job well and help those she can",
+        "name": "Nora Bell"
+      },
+      {
+        "development": "Finding hope through Nora\u2019s assistance",
+        "appearance": "Elderly; silver hair pinned up neatly; wears a floral blouse and a wool skirt; hands slightly trembling",
+        "personality": "Anxious, polite, clinging to routine, weary",
+        "motivation": "To secure Peter\u2019s pension",
+        "name": "Mara Ellis"
+      }
+    ],
+    "relationships": [{
+      "dynamic": "Professional yet deeply empathetic; a shared focus on preservation",
+      "type": "Clerk and client",
+      "participants": [
+        "Nora Bell",
+        "Mara Ellis"
+      ]
+    }],
+    "objects": [{
+      "significance": "The central plot device for this installment",
+      "name": "Water-damaged marriage register",
+      "description": "A heavy leather-bound book with pages fused together by moisture; the entry for Peter and Mara Ellis is on page 412"
+    }],
+    "timeline": ["Thursday afternoon, present day"],
+    "threads": ["The pension claim deadline is Friday"],
+    "locations": [{
+      "significance": "Place of preservation and bureaucratic hurdle",
+      "name": "County Records Office",
+      "description": "Small, quiet room in a municipal building; filled with filing cabinets, a large wooden worktable, and the smell of old paper and dust"
+    }],
+    "artStyle": "Detailed painterly deluxe book illustration; indigo, teal and warm amber; natural faces; no text",
+    "events": [{
+      "consequence": "Date of marriage confirmed, but book remains fragile",
+      "name": "Thursday Recovery Attempt",
+      "description": "Nora and Mara begin separating the fused pages of the register"
+    }],
+    "summaries": []
+  },
+  "scenes": [
+    {
+      "text": "The fluorescent light in the records office hummed, a low, persistent drone that usually faded into the background of Nora\u2019s day. Today, it felt like a countdown. She adjusted her glasses, staring at the open register on the worktable. The leather cover, once supple, was now warped and stained with grey mildew. Beside her, Mara Ellis sat on the edge of a folding chair, her hands clasped tightly in her lap. The knuckles were white, a stark contrast to the faded floral pattern of her blouse.\n\n\"It looks worse than I remember,\" Mara said, her voice barely above a whisper. She didn\u2019t look at Nora, focusing instead on the swollen spine of the book. \"Peter kept this right on the shelf. He said it was sturdy.\"\n\nNora pulled a pair of cotton gloves from her pocket, slipping them on with practiced ease. The act was a ritual, a way to anchor her own anxiety in procedure. \"Sturdy doesn\u2019t mean waterproof, Mrs. Ellis. But it means it\u2019s built to last. We just have to be patient.\"\n\nShe glanced at the clock. It was 2:14 PM. Friday noon was the deadline for the pension application. Three hours of daylight left, and then the office closed. Nora\u2019s older brother, Eli, would arrive in forty-five minutes to drive her home, but that was a future problem. This book was the present one. She needed to find the entry for October 14, 1998. If the pages were fused, they were lost. If they weren\u2019t, they were fragile.",
+      "prompt": "Close view of Nora\u2019s gloved hands near a warped, mildew-stained leather register on a wooden table. Mara Ellis, elderly with silver hair, sits anxiously in the background. Warm amber light from a lamp contrasts with cool office lighting."
+    },
+    {
+      "text": "Nora reached for a small spray bottle filled with a humectant solution\u2014a mix of glycerin and water she\u2019d made herself. It was a trick she\u2019d learned from an archivist in the next county, a woman who had taught her that paper, like people, sometimes needed to be coaxed back to flexibility rather than forced.\n\n\"I\u2019m going to mist the edge,\" Nora said, keeping her tone light. \"It might smell a bit like a hospital, but it helps.\"\n\nMara nodded, her eyes tracking Nora\u2019s hand. \"Please be careful. It\u2019s the only copy.\"\n\n\"I know,\" Nora said. She gave a single, fine spray onto the top corner of the page block. The smell of damp earth and old chemicals rose up. Nora picked up a bone folder, a thin tool made for separating pages without tearing them. She held her breath, a habit she couldn\u2019t break, and slid the tip into the gap between what she hoped were two pages.\n\nFor a moment, the paper resisted. It clung with the tenacity of a secret. Nora felt a spike of panic, the irrational fear that the entire event\u2014the marriage, the life they\u2019d built, the claim\u2014was dissolving under her touch. She steadied herself, remembering her own voice, a quiet reminder that she was competent. She wasn\u2019t just a clerk; she was a keeper of records.\n\n\"Tell me about Peter,\" Nora said, noticing Mara\u2019s shoulders tense. Distraction helped. It gave the hands something to do besides tremble.\n\nMara blinked, surprised by the question. \"He... he loved gardening. Terrible at it, actually. kept killing the ferns. But he never gave up on them. He said they were trying their best.\"",
+      "prompt": "Nora uses a bone folder to gently pry apart fused pages of a damp book. Close-up on the delicate action. Mara watches intently, her hands gripping the chair arms. The atmosphere is tense but focused."
+    },
+    {
+      "text": "The page separated with a soft tear, a sound like a sigh. Nora exhaled. The front of the verso page was ruined, a patch of illegible grey pulp, but the facing page\u2014the one with the entries\u2014had held. She rotated the book slightly, angling it toward Mara so the lamp could catch the ink.\n\n\"Is that the date?\" Mara asked, leaning forward. Her chair scraped against the linoleum.\n\nNora traced the line with her gloved finger. The ink was faded, ghostly against the stained paper, but the numbers were there. October 14. The registrar\u2019s signature was wobbling, but legible.\n\n\"It\u2019s there,\" Nora said, a genuine smile breaking through her concentration. \"Look. The day.\"\n\nMara let out a breath she seemed to have been holding for years. Her shoulders dropped, the rigid curve of her spine softening. \"Oh. Oh, thank you, Nora. I didn\u2019t think... I didn\u2019t think it would survive the leak.\"\n\n\"It did,\" Nora said, carefully closing the book back up to protect the remaining pages. \"We just have to get a certified copy printed before Eli gets here. If we rush, we might miss a step, but it\u2019s doable.\"\n\nFor the first time, Nora let herself hope. Not just for the claim, but for the moment itself\u2014the quiet victory of preservation. She picked up the phone to call the printing room, her hand surprisingly steady.",
+      "prompt": "Nora and Mara looking down at the open book. The entry is visible. Nora smiles softly, relief easing her posture. Mara\u2019s face shows emotional release. Warm, hopeful lighting on the open pages."
+    }
+  ],
+  "synopsis": "In a quiet county records office, clerk Nora Bell races against time to salvage a water-damaged marriage certificate for widow Mara Ellis. As they work to preserve the fragile evidence of a life together, Nora confronts her reluctance to ask for help, while finding solace in the tangible restoration of history. The story explores faith in institutions, the dignity of ordinary work, and the mercy found in shared human effort.",
+  "title": "Thursday\u2019s Weight",
+  "authorProvider": "AI Horde · Qwen/Qwen3.8-Flash-Next",
+  "bookTitle": "An Unwritten World",
+  "readerAfter": {
+    "introducedCharacters": [
+      "Nora Bell",
+      "Mara Ellis"
+    ],
+    "resolvedQuestions": [],
+    "knownFacts": [
+      "Nora works in a county records office.",
+      "Mara needs a marriage certificate for a pension claim due Friday.",
+      "The register is water-damaged but the key entry is recoverable.",
+      "Nora\u2019s brother Eli collects her after work."
+    ],
+    "openQuestions": [
+      "Will Nora get the certified copy printed in time?",
+      "How will Eli react to the delay?"
+    ]
+  }
+}

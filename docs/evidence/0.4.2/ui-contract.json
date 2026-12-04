@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "width": 320,
+      "audioReadyDraft": true,
+      "sharedCoverSceneText": true,
+      "liveArtPreservesControls": true,
+      "editableArtPrompt": true,
+      "noSetupWriting": true,
+      "passed": true,
+      "sharedShelf": true,
+      "chapterWriting": true,
+      "authorSelection": true,
+      "originalPreserved": true,
+      "maleFemaleNarration": true,
+      "revisionInstructionsRetained": true,
+      "revisionOriginalPreserved": true,
+      "deletionConfirmation": true,
+      "narrationEdition": true
+    },
+    {
+      "width": 390,
+      "audioReadyDraft": true,
+      "sharedCoverSceneText": true,
+      "liveArtPreservesControls": true,
+      "editableArtPrompt": true,
+      "noSetupWriting": true,
+      "passed": true,
+      "sharedShelf": true,
+      "chapterWriting": true,
+      "authorSelection": true,
+      "originalPreserved": true,
+      "maleFemaleNarration": true,
+      "revisionInstructionsRetained": true,
+      "revisionOriginalPreserved": true,
+      "deletionConfirmation": true,
+      "narrationEdition": true
+    },
+    {
+      "width": 768,
+      "audioReadyDraft": true,
+      "sharedCoverSceneText": true,
+      "liveArtPreservesControls": true,
+      "editableArtPrompt": true,
+      "noSetupWriting": true,
+      "passed": true,
+      "sharedShelf": true,
+      "chapterWriting": true,
+      "authorSelection": true,
+      "originalPreserved": true,
+      "maleFemaleNarration": true,
+      "revisionInstructionsRetained": true,
+      "revisionOriginalPreserved": true,
+      "deletionConfirmation": true,
+      "narrationEdition": true
+    }
+  ],
+  "errors": [],
+  "evidence": "Browser UI contract fixtures; does not establish Android or AI provider operation"
+}
