@@ -1,6 +1,6 @@
 {
   "project": "EverTale: The Living Library",
-  "state": "RELEASED_AUDIO_PLAYBACK_FIX",
+  "state": "RESEARCHING_HORDE_WRITING_CONTRACT",
   "date": "2026-12-04",
   "budget_additional_usd": 0,
   "repository": "thehiveadventures-gif/evertale-living-library",
@@ -9,7 +9,7 @@
   "lilt_source_recovered": true,
   "forge_dependency": false,
   "last_verified": "46 native Android checks passed offline with zero failures/crashes; strict 0.4.0-to-0.4.1 install-over preserved the complete library manifest including a recorded missing-art draft. Actual draft playback/seek/background/MediaSession/bookmarks/scene navigation and real narration-before-art failure recovery passed. UI at 320/390/768 and seven host author checks passed.",
-  "next_action": "Owner: install EverTale-0.4.1.apk over the existing app, open the saved book and choose Listen now or Resume listening. No regeneration is required for complete existing recordings. Developer: follow device feedback; physical Galaxy S26/Android17 and Bluetooth acceptance remain separate. Optional fresh online generation can be run with workflow_dispatch live_generation=true.",
+  "next_action": "Implement common writing contract and rich, bounded actual-prose/context handoff for every initial/continuation/revision request; preserve existing canon and style. Test prompt composition, interrupted-request freezing, native regressions and actual synthetic Horde opening/continuation. Package a stable-key 0.4.2 update and report literary limits honestly.",
   "blockers": [],
   "limitations": [
     "Physical Galaxy S26/Android17 and Bluetooth verification remain device-specific",
@@ -38,7 +38,7 @@
   "story_primer_limit_characters": 16000,
   "long_brief_expansion": "Paused by owner; excluded from 0.4 scope",
   "last_verified_native_checks": 46,
-  "candidate_apk_version": "0.4.1",
+  "candidate_apk_version": "0.4.2",
   "candidate_apk_sha256": "20d814190ef2f8741208a87cb717cb13251ed0d3ec28db85ead34618d9e60010",
   "current_diagnosis": "Resolved: published-only gates prevented listening to complete saved narration when images were missing. 0.4.1 derives listening readiness without modifying the library and validates audio independently. Old 0.4 artist errors may be ambiguously labeled as declines; their requests remain available for explicit review.",
   "candidate_verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47408258591",
@@ -53,5 +53,10 @@
   "verification_source_commit": "04c984dcb9583caccb812680baa321fe59d9edfa",
   "delivered_apk_file_id": "file_00000000481081f58a35ae7c67494ac5",
   "latest_live_online_pipeline_verified_version": "0.4.0",
-  "fresh_live_online_pipeline_run_for_0_4_1": false
+  "fresh_live_online_pipeline_run_for_0_4_1": false,
+  "active_task": "Researched universal writing pre-prompt and stronger per-request continuity for existing Horde author",
+  "personal_author_status": "Paused by owner; no ChatGPT account integration for this update",
+  "owner_feedback": "Mechanics working; writing lacks grounding/continuity/nuance and overweights a supplied character trait",
+  "current_default_author": "AI Horde community models; preferred Qwen/Qwen3.8-Flash-Next when eligible and online",
+  "personal_author_design": "docs/PERSONAL_CHATGPT_AUTHOR.md"
 }
