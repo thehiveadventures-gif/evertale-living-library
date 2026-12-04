@@ -43,6 +43,7 @@ public final class AuthoringChecks {
       LibraryStore s=isolated(ctx);s.seed();JSONObject book=s.getBook("welcome-lanterns"),draft=LibraryStore.copy(book.getJSONArray("chapters").getJSONObject(0));
       boolean refused=false;try{AuthorWorkflow.accept(book,draft,true);}catch(IOException e){refused=true;}need(refused,"Missing introduction plan accepted as a new workflow chapter");
       draft.put("chapterPlan",plan()).put("readerAfter",reader());AuthorWorkflow.accept(book,draft,true);need(draft.getJSONObject("writingWorkflow").getInt("chapterNumber")==2&&draft.getJSONObject("readerAfter").toString().contains("Mira"),"Reader history was not captured");
+      JSONObject punctuation=CommunityProvider.decodeDraft(new JSONObject().put("text","her brother\u00e2\u0080\u0099s lamp").put("name","François and Māori").toString());need(punctuation.getString("text").equals("her brother’s lamp")&&punctuation.getString("name").equals("François and Māori"),"Provider punctuation repair corrupts generated story text");
     });
     runner.check("Guided revisions preserve originals, rewrite selected text and exclude later history",()->{
       LibraryStore s=isolated(ctx);s.seed();String second=duplicateChapter(s,"welcome-lanterns","SECOND_CHAPTER_EVENT");duplicateChapter(s,"welcome-lanterns","LATER_ONLY_SECRET");String before=s.getBook("welcome-lanterns").toString();

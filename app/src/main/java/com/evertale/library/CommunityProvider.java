@@ -64,7 +64,18 @@ public final class CommunityProvider {
     try{draft=decodeDraft(text);LibraryStore.validateDraft(draft);AuthorWorkflow.accept(book,draft,work.optInt("workflowVersion")>=1);}catch(Exception e){store.edit(d->{JSONObject pending=LibraryStore.book(d,b).optJSONObject("authorTask");if(pending!=null)pending.put("invalidResult",true);});throw new IOException("The author returned an unfinished chapter. Its text is saved. Tap Retry writing to request a new attempt, or keep the saved text from Other writing options.");}
     draft.put("bibleAfter",Providers.mergeBible(book.getJSONObject("bible"),draft.getJSONObject("bibleAfter"))).put("writingStyle",work.getJSONObject("profile")).put("generationKey",work.getString("operation")).put("authorProvider","AI Horde · "+result.optString("model","community author")).put("direction",work.optString("direction"));return draft;
   }
-  static JSONObject decodeDraft(String text)throws Exception {text=text.replaceAll("(?s)<think>.*?</think>","").trim();int from=text.indexOf('{'),through=text.lastIndexOf('}');if(from<0||through<from)throw new IOException("Missing chapter JSON");return new JSONObject(text.substring(from,through+1));}
+  static JSONObject decodeDraft(String text)throws Exception {text=text.replaceAll("(?s)<think>.*?</think>","").trim();int from=text.indexOf('{'),through=text.lastIndexOf('}');if(from<0||through<from)throw new IOException("Missing chapter JSON");return (JSONObject)cleanGenerated(new JSONObject(text.substring(from,through+1)));}
+  private static Object cleanGenerated(Object value)throws Exception {
+    if(value instanceof String){
+      String text=(String)value;
+      String[] broken={"\u00e2\u0080\u0099","\u00e2\u20ac\u2122","\u00e2\u0080\u0098","\u00e2\u20ac\u02dc","\u00e2\u0080\u009c","\u00e2\u20ac\u0153","\u00e2\u0080\u009d","\u00e2\u20ac\u009d","\u00e2\u0080\u0093","\u00e2\u20ac\u201c","\u00e2\u0080\u0094","\u00e2\u20ac\u201d","\u00e2\u0080\u00a6","\u00e2\u20ac\u00a6","\u00c2\u00a0"};
+      String[] fixed={"\u2019","\u2019","\u2018","\u2018","\u201c","\u201c","\u201d","\u201d","\u2013","\u2013","\u2014","\u2014","\u2026","\u2026","\u00a0"};
+      for(int i=0;i<broken.length;i++)text=text.replace(broken[i],fixed[i]);return text;
+    }
+    if(value instanceof JSONObject){JSONObject source=(JSONObject)value,out=new JSONObject();Iterator<String> keys=source.keys();while(keys.hasNext()){String key=keys.next();out.put(key,cleanGenerated(source.get(key)));}return out;}
+    if(value instanceof JSONArray){JSONArray source=(JSONArray)value,out=new JSONArray();for(int i=0;i<source.length();i++)out.put(cleanGenerated(source.get(i)));return out;}
+    return value;
+  }
   private void saveAuthorId(String b,String id)throws Exception{store.edit(d->LibraryStore.book(d,b).getJSONObject("authorTask").put("id",id));}
   private JSONObject submit(String path,JSONObject body)throws Exception {
     for(int i=0;;i++){try{return transport.call("POST",path,body);}catch(ServiceError e){if((e.status==429||e.status==503)&&i<12){progress.update("The free online queue is busy · waiting to submit");sleeper.waitFor(10000);continue;}throw e;}}

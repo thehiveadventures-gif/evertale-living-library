@@ -71,6 +71,6 @@ jobs:
             tests/output/verified-male.wav
             tests/output/author-host-checks.json
             tests/output/process-restart-library.json
-            tests/output/upgrade-verification.json
+            tests/output/upgrade-*.json
             tests/output/online-*
           retention-days: 7

@@ -3,7 +3,14 @@ set -euo pipefail
 mkdir -p tests/output
 adb install -r build/previous-release/dist/EverTale-0.3.0.apk
 adb shell am start -W -n com.evertale.library/.MainActivity
-sleep 4
+# The previous release commits this flag only after its welcome library is fully seeded.
+# A fixed sleep can stop it halfway through first-run publication and invalidate the fixture.
+previous_ready=0
+for attempt in $(seq 1 60); do
+ if adb exec-out run-as com.evertale.library cat shared_prefs/app.xml 2>/dev/null | rg -q 'name="welcomeAdded" value="true"'; then previous_ready=1; break; fi
+ sleep 2
+done
+if [[ "$previous_ready" != 1 ]]; then echo 'Previous release did not finish initializing its library'; exit 1; fi
 adb shell am force-stop com.evertale.library
 adb exec-out run-as com.evertale.library cat files/library/library.json > tests/output/upgrade-seeded.json
 python3 - <<'PYUPGRADE'
@@ -28,6 +35,13 @@ python3 - <<'PYUPGRADE'
 import json
 from pathlib import Path
 before=json.loads(Path('tests/output/upgrade-seeded.json').read_text());after=json.loads(Path('tests/output/upgrade-after.json').read_text())
+if before!=after:
+ def differences(a,b,path='library'):
+  if type(a)!=type(b):return [path+': type changed']
+  if isinstance(a,dict):return [x for k in sorted(set(a)|set(b)) for x in differences(a.get(k),b.get(k),path+'.'+k)]
+  if isinstance(a,list):return ([path+': length '+str(len(a))+' -> '+str(len(b))] if len(a)!=len(b) else [x for i,(v,w) in enumerate(zip(a,b)) for x in differences(v,w,path+'['+str(i)+']')])
+  return [] if a==b else [path+': '+repr(a)[:180]+' -> '+repr(b)[:180]]
+ print('UPGRADE DIFFERENCES:',json.dumps(differences(before,after),indent=2))
 assert before==after,'Installing 0.4.0 over 0.3.0 altered the existing library'
 Path('tests/output/upgrade-verification.json').write_text(json.dumps({'passed':True,'from':'0.3.0','to':'0.4.0','books':len(after['books']),'positionMs':after['position']['ms'],'bookmarks':len(after['bookmarks']),'signing':'Same ephemeral CI identity; owner certificate checked separately'},indent=2))
 print('UPGRADE VERIFICATION PASSED; books, chapters, media references, bookmarks and reading position preserved')

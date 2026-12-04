@@ -36,6 +36,9 @@ public final class AuthorWorkflowHostChecks {
     JSONObject request=CommunityProvider.authorRequest(book,"",cards,"11111111-1111-4111-8111-111111111111");
     need(request.getJSONArray("messages").getJSONObject(1).getString("content").contains("THIS IS CHAPTER ONE")&&request.getJSONObject("horde").getString("context_fit").equals("grow"),"Actual default request omits the workflow");
     checks.put("The actual default request uses the opening workflow and preserves its complete context");
+    JSONObject punctuation=CommunityProvider.decodeDraft(new JSONObject().put("text","her brother\u00e2\u0080\u0099s lamp").put("nested",new JSONArray().put(new JSONObject().put("name","François, Māori and gâteau").put("quote","\u00e2\u20ac\u0153Hello\u00e2\u20ac\u009d"))).toString());
+    need(punctuation.getString("text").equals("her brother’s lamp")&&punctuation.getJSONArray("nested").getJSONObject(0).getString("name").equals("François, Māori and gâteau")&&punctuation.getJSONArray("nested").getJSONObject(0).getString("quote").equals("“Hello”"),"Generated punctuation repair damages prose or legitimate accents");
+    checks.put("Known provider punctuation encoding errors are repaired while legitimate Unicode remains intact");
     JSONObject report=new JSONObject().put("passed",true).put("checks",checks).put("environment","Host JVM with compiled production classes; not Android runtime or subjective literary-quality proof");
     Files.write(Paths.get(args[1]),report.toString(2).getBytes(StandardCharsets.UTF_8));Files.write(Paths.get(args[2]),request.toString(2).getBytes(StandardCharsets.UTF_8));System.out.println(report.toString(2));
   }
