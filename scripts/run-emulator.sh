@@ -19,7 +19,7 @@ adb shell getprop sys.boot_completed
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
-adb install -r dist/EverTale-0.4.0.apk
+adb install -r dist/EverTale-0.4.1.apk
 adb install -r dist/EverTale-Tests.apk
 adb shell pm grant com.evertale.library android.permission.POST_NOTIFICATIONS
 adb shell cmd connectivity airplane-mode enable

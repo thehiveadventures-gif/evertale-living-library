@@ -29,7 +29,7 @@ public final class PlaybackService extends Service {
     startForeground(7,notification());if(in==null)return START_NOT_STICKY;
     String action=in.getStringExtra("action");if(action==null)action="play";
     try{switch(action){
-      case "play":String b=in.getStringExtra("book"),c=in.getStringExtra("chapter");if(b!=null&&c!=null&&(!b.equals(bookId)||!c.equals(chapterId)||player==null)){load(b,c,in.getLongExtra("position",0));}else if(in.hasExtra("position")){seekChapter(in.getLongExtra("position",position()));}resume();break;
+      case "play":String b=in.getStringExtra("book"),c=in.getStringExtra("chapter");if(b!=null&&c!=null){load(b,c,in.getLongExtra("position",0));}else if(in.hasExtra("position")){seekChapter(in.getLongExtra("position",position()));}resume();break;
       case "toggle":if(playing)pause();else resume();break;case "pause":pause();break;
       case "seek":seekChapter(in.getLongExtra("position",0));break;
       case "forward":seekChapter(position()+15000);break;case "rewind":seekChapter(position()-15000);break;
@@ -40,8 +40,8 @@ public final class PlaybackService extends Service {
     updateSession();return START_NOT_STICKY;
   }
   private void load(String b,String c,long seek)throws Exception{
-    JSONObject next=store.getChapter(b,c);if(!next.optString("status").equals("published"))throw new IllegalStateException("Prepare this chapter for offline listening first");
-    store.verifyMedia(next);pause();bookId=b;chapterId=c;chapter=next;duration=0;JSONArray scenes=chapter.getJSONArray("scenes");for(int i=0;i<scenes.length();i++)duration+=scenes.getJSONObject(i).getLong("durationMs");scene=0;totalPosition=0;ended=false;error="";seekChapter(seek);
+    JSONObject next=store.getChapter(b,c);store.verifyAudio(next);
+    pause();bookId=b;chapterId=c;chapter=next;duration=0;JSONArray scenes=chapter.getJSONArray("scenes");for(int i=0;i<scenes.length();i++)duration+=scenes.getJSONObject(i).getLong("durationMs");scene=0;totalPosition=0;ended=false;error="";seekChapter(seek);
   }
   private long start(int index)throws Exception{long n=0;JSONArray a=chapter.getJSONArray("scenes");for(int i=0;i<index;i++)n+=a.getJSONObject(i).getLong("durationMs");return n;}
   private void openScene(int index,int at)throws Exception{
@@ -58,7 +58,7 @@ public final class PlaybackService extends Service {
     if(!bookId.equals(book))return;pause();if(player!=null){player.release();player=null;}bookId="";chapterId="";chapter=null;duration=0;totalPosition=0;ended=false;error="";updateSession();stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();
   }
   public void setSpeed(float v){speed=Math.max(.5f,Math.min(2f,v));if(player!=null)try{player.setPlaybackParams(new PlaybackParams().setSpeed(speed));if(!playing)player.pause();}catch(Exception e){error="This audio route cannot change speed";}updateSession();}
-  private void nextChapter(int step){try{JSONArray a=store.getBook(bookId).getJSONArray("chapters");for(int i=0;i<a.length();i++)if(a.getJSONObject(i).getString("id").equals(chapterId)){int j=i+step;if(j>=0&&j<a.length()&&a.getJSONObject(j).optString("status").equals("published")){load(bookId,a.getJSONObject(j).getString("id"),0);resume();}return;}}catch(Exception e){error=e.getMessage();}}
+  private void nextChapter(int step){try{JSONArray a=store.getBook(bookId).getJSONArray("chapters");for(int i=0;i<a.length();i++)if(a.getJSONObject(i).getString("id").equals(chapterId)){int j=i+step;if(j>=0&&j<a.length()&&store.hasNarration(a.getJSONObject(j))){load(bookId,a.getJSONObject(j).getString("id"),0);resume();}return;}}catch(Exception e){error=e.getMessage();}}
   private void persist(){if(store==null||bookId.isEmpty())return;try{long pos=position();store.edit(d->d.put("position",new JSONObject().put("book",bookId).put("chapter",chapterId).put("ms",pos).put("speed",speed).put("updatedAt",System.currentTimeMillis())));lastSave=SystemClock.elapsedRealtime();}catch(Exception e){error="Reading position could not be saved";}}
   public JSONObject state(){JSONObject o=new JSONObject();try{o.put("book",bookId).put("chapter",chapterId).put("scene",scene).put("position",position()).put("duration",duration).put("playing",playing).put("ended",ended).put("speed",speed).put("sleepMinutes",sleepAt==0?0:Math.max(1,(sleepAt-SystemClock.elapsedRealtime()+59999)/60000)).put("error",error);}catch(Exception ignored){}return o;}
   private final Runnable tick=new Runnable(){public void run(){if(sleepAt>0&&SystemClock.elapsedRealtime()>=sleepAt){sleepAt=0;pause();}if(playing&&SystemClock.elapsedRealtime()-lastSave>3000)persist();if(playing)updateSession();main.postDelayed(this,700);}};

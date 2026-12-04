@@ -173,7 +173,19 @@ public final class LibraryStore {
     MediaMetadataRetriever r=new MediaMetadataRetriever();try{r.setDataSource(file(path).getAbsolutePath());long n=Long.parseLong(r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION));if(n<100)throw new IOException("Audio is empty");return n;}finally{r.release();}
   }
   public void assignImage(String b,String c,int i,String path,String provider) throws Exception {
-    edit(d->{JSONObject bk=book(d,b),ch=chapter(bk,c);if(ch.optString("status").equals("published"))throw new IOException("Fork the chapter before changing published illustrations");JSONObject scene=ch.getJSONArray("scenes").getJSONObject(i);scene.put("image",path).put("imageProvider",provider);if(bk.optString("cover").isEmpty())bk.put("cover",path);});
+    edit(d->{JSONObject bk=book(d,b),ch=chapter(bk,c);if(ch.optString("status").equals("published"))throw new IOException("Fork the chapter before changing published illustrations");JSONObject scene=ch.getJSONArray("scenes").getJSONObject(i);scene.put("image",path).put("imageProvider",provider);for(String field:new String[]{"artTask","artErrorKind","artErrorPrompt","artError"})scene.remove(field);if(bk.optString("cover").isEmpty())bk.put("cover",path);});
+  }
+  /** Cheap UI hint for existing recordings; playback independently verifies every hash and duration. */
+  public boolean hasNarration(JSONObject ch) {
+    try{JSONArray scenes=ch.getJSONArray("scenes");if(scenes.length()<2)return false;String voice=ch.optString("voice","lilt");for(int i=0;i<scenes.length();i++){JSONObject s=scenes.getJSONObject(i);if(s.optString("audio").isEmpty()||!file(s.getString("audio")).isFile()||s.optLong("durationMs")<100||!voice.equals(s.optString("narrator","lilt")))return false;}return true;}catch(Exception e){return false;}
+  }
+  public void verifyAudio(JSONObject ch)throws Exception {
+    validateDraft(ch);if(!hasNarration(ch))throw new IOException("Narration is still being prepared. Your completed scenes are saved.");
+    JSONArray scenes=ch.getJSONArray("scenes");for(int i=0;i<scenes.length();i++){JSONObject s=scenes.getJSONObject(i);String audio=s.getString("audio");verifyHash(audio);if(Math.abs(duration(audio)-s.getLong("durationMs"))>100)throw new IOException("Scene "+(i+1)+" timing does not match its saved narration");}
+  }
+  public void setScenePrompt(String b,String c,int index,String prompt)throws Exception {
+    prompt=prompt.trim();if(prompt.length()<10||prompt.length()>6000)throw new IOException("Use a scene description between 10 and 6,000 characters");final String text=prompt;
+    editChapter(b,c,ch->{if(ch.optString("status").equals("published"))throw new IOException("Branch before changing published illustrations");JSONObject scene=ch.getJSONArray("scenes").getJSONObject(index);if(!scene.optString("image").isEmpty())throw new IOException("This completed illustration is kept. Use Change illustration to replace it.");scene.put("prompt",text);for(String field:new String[]{"artTask","artErrorKind","artErrorPrompt","artError"})scene.remove(field);});
   }
   public void publish(String b,String c) throws Exception {
     edit(d->{JSONObject bk=book(d,b),ch=chapter(bk,c);validateDraft(ch);if(ch.optString("status").equals("published"))return;
@@ -184,10 +196,11 @@ public final class LibraryStore {
     });
   }
   public void verifyMedia(JSONObject ch) throws Exception {
+    verifyAudio(ch);
     JSONArray a=ch.getJSONArray("scenes");Set<String> unique=new HashSet<>();
     for(int i=0;i<a.length();i++){JSONObject s=a.getJSONObject(i);String image=s.optString("image"),audio=s.optString("audio");if(image.isEmpty()||!file(image).isFile()||audio.isEmpty()||!file(audio).isFile())throw new IOException("Scene "+(i+1)+" still needs its illustration and narration");
       verifyHash(image);verifyHash(audio);BitmapFactory.Options bounds=new BitmapFactory.Options();bounds.inJustDecodeBounds=true;BitmapFactory.decodeFile(file(image).getPath(),bounds);if(bounds.outWidth<320||bounds.outHeight<320)throw new IOException("A scene image is unreadable");
-      if(!unique.add(image))throw new IOException("Each scene needs a distinct illustration");long actual=duration(audio);if(Math.abs(actual-s.optLong("durationMs"))>100)throw new IOException("Scene timing does not match its saved narration");
+      if(!unique.add(image))throw new IOException("Each scene needs a distinct illustration");
     }
   }
   public void verifyHash(String path) throws Exception {if(!sha(Files.readAllBytes(file(path).toPath())).equals(new File(path).getName().split("\\.")[0]))throw new IOException("A saved asset is damaged; restore a backup or regenerate this scene");}

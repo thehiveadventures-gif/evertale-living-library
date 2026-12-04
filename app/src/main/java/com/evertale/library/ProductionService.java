@@ -33,31 +33,48 @@ public final class ProductionService extends Service {
     }finally{running=false;bookId="";stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();}});return START_NOT_STICKY;
   }
   public interface Progress {void update(String s);}
+  interface Artist {JSONObject illustrate(JSONObject book,JSONObject scene,int index,Progress progress)throws Exception;}
   public static void prepare(Context context,LibraryStore store,Providers providers,String b,String c,String voice,Progress progress)throws Exception{
+    prepareWithArtist(context,store,providers::illustrate,b,c,voice,progress);
+  }
+  static void prepareWithArtist(Context context,LibraryStore store,Artist artist,String b,String c,String voice,Progress progress)throws Exception{
     JSONObject ch=store.getChapter(b,c);if(ch.optString("status").equals("published"))return;
-    String savedVoice=ch.optString("voice","lilt");boolean change=!savedVoice.equals(voice);store.editChapter(b,c,v->v.put("voice",voice));JSONArray scenes=ch.getJSONArray("scenes");
-    // Images are independent jobs. Missing artist configuration does not discard speech work.
-    String artError="";
-    for(int i=0;i<scenes.length();i++){
-      final int index=i;JSONObject s=store.getChapter(b,c).getJSONArray("scenes").getJSONObject(i);
-      if(!validAsset(store,s.optString("image"))){
-        progress.update("Illustrating scene "+(i+1)+" of "+scenes.length());store.editChapter(b,c,v->v.put("phase","Illustrating scene "+(index+1)));
-        try{JSONObject bk=store.getBook(b);bk.put("bible",ch.getJSONObject("bibleAfter"));JSONObject result=providers.illustrate(bk,s,i,progress);store.edit(d->{JSONObject book=LibraryStore.book(d,b),scene=LibraryStore.chapter(book,c).getJSONArray("scenes").getJSONObject(index);java.util.Iterator<String> keys=result.keys();while(keys.hasNext()){String k=keys.next();scene.put(k,result.get(k));}scene.remove("artTask");if(result.has("communityModel"))book.put("illustrationModel",result.getString("communityModel"));if(book.optString("cover").isEmpty())book.put("cover",result.getString("image"));});}
-        catch(Exception e){artError=e.getMessage();break;}
-      }
-    }
-    try(LiltNarrator narrator=new LiltNarrator(context)){
+    final String legacyError=ch.optString("error");
+    store.editChapter(b,c,v->v.put("voice",voice));JSONArray scenes=ch.getJSONArray("scenes");
+    // Listening depends on verified local narration, never on an online artist completing its queue.
+    LiltNarrator narrator=null;
+    try{
       for(int i=0;i<scenes.length();i++){
-        final int index=i;JSONObject s=store.getChapter(b,c).getJSONArray("scenes").getJSONObject(i);
-        if(!voice.equals(s.optString("narrator","lilt"))||!validAsset(store,s.optString("audio"))){
+        final int index=i;JSONObject scene=store.getChapter(b,c).getJSONArray("scenes").getJSONObject(i);
+        if(!validNarration(store,scene,voice)){
           progress.update((voice.equals(Narrators.MALE)?"Bruno":"Lilt")+" is narrating scene "+(i+1)+" of "+scenes.length());store.editChapter(b,c,v->v.put("phase","Narrating scene "+(index+1)));
-          File generated=narrator.synthesize(s.getString("text"),voice);String path;try{path=store.asset(Files.readAllBytes(generated.toPath()),"wav");}finally{generated.delete();}long duration=store.duration(path);store.editChapter(b,c,v->v.getJSONArray("scenes").getJSONObject(index).put("audio",path).put("durationMs",duration).put("narrator",voice));
+          if(narrator==null)narrator=new LiltNarrator(context);
+          File generated=narrator.synthesize(scene.getString("text"),voice);String path;try{path=store.asset(Files.readAllBytes(generated.toPath()),"wav");}finally{generated.delete();}long duration=store.duration(path);store.editChapter(b,c,v->v.getJSONArray("scenes").getJSONObject(index).put("audio",path).put("durationMs",duration).put("narrator",voice));
         }
       }
+    }finally{if(narrator!=null)narrator.close();}
+    store.verifyAudio(store.getChapter(b,c));
+    store.edit(d->{LibraryStore.chapter(LibraryStore.book(d,b),c).put("phase","Ready to listen · preparing illustrations").remove("error");LibraryStore.book(d,b).remove("error");});
+    progress.update("Your narration is ready · preparing illustrations");
+    for(int i=0;i<scenes.length();i++){
+      final int index=i;JSONObject scene=store.getChapter(b,c).getJSONArray("scenes").getJSONObject(i);
+      if(validAsset(store,scene.optString("image")))continue;
+      JSONObject task=scene.optJSONObject("artTask");String kind=scene.optString("artErrorKind");
+      // 0.4 used the same decline message for several failures. Keep its failed request for review.
+      boolean legacy=task!=null&&task.optBoolean("failed")&&legacyError.startsWith("The online service declined this scene");
+      if(legacy){store.editChapter(b,c,v->v.getJSONArray("scenes").getJSONObject(index).put("artErrorKind","needs-attention").put("artErrorPrompt",scene.getString("prompt")).put("artError","This saved illustration request needs attention. Edit its art description or retry this illustration."));continue;}
+      if((kind.equals("declined")||kind.equals("needs-attention"))&&scene.optString("artErrorPrompt").equals(scene.getString("prompt")))continue;
+      progress.update("Ready to listen · illustrating scene "+(i+1)+" of "+scenes.length());store.editChapter(b,c,v->v.put("phase","Ready to listen · illustrating scene "+(index+1)));
+      try{
+        JSONObject bk=store.getBook(b);bk.put("bible",ch.getJSONObject("bibleAfter"));JSONObject result=artist.illustrate(bk,scene,i,progress);
+        store.edit(d->{JSONObject book=LibraryStore.book(d,b),item=LibraryStore.chapter(book,c).getJSONArray("scenes").getJSONObject(index);java.util.Iterator<String> keys=result.keys();while(keys.hasNext()){String k=keys.next();item.put(k,result.get(k));}for(String field:new String[]{"artTask","artErrorKind","artErrorPrompt","artError"})item.remove(field);if(result.has("communityModel"))book.put("illustrationModel",result.getString("communityModel"));if(book.optString("cover").isEmpty())book.put("cover",result.getString("image"));});
+      }catch(Exception e){final String message=readable(e);store.editChapter(b,c,v->v.getJSONArray("scenes").getJSONObject(index).put("artError",message).put("artErrorKind",e instanceof CommunityProvider.GenerationDeclined?"declined":"retryable").put("artErrorPrompt",scene.getString("prompt")));}
     }
-    if(!artError.isEmpty()){final String error=artError;store.editChapter(b,c,v->v.put("phase","Narration saved · add illustrations").put("error",error));return;}
-    progress.update("Verifying every offline asset");store.publish(b,c);store.edit(d->LibraryStore.book(d,b).remove("error"));progress.update("Your chapter is ready offline");
+    StringBuilder missing=new StringBuilder();JSONArray latest=store.getChapter(b,c).getJSONArray("scenes");for(int i=0;i<latest.length();i++)if(!validAsset(store,latest.getJSONObject(i).optString("image"))){if(missing.length()>0)missing.append(", ");missing.append(i+1);}
+    if(missing.length()>0){final String message="Your saved narration is ready to listen to. Illustrations are pending for scenes "+missing+". See each scene for details.";store.editChapter(b,c,v->v.put("phase","Ready to listen · illustrations pending").put("error",message));progress.update("Ready to listen · illustrations pending");return;}
+    progress.update("Verifying every offline asset");store.publish(b,c);store.edit(d->LibraryStore.book(d,b).remove("error"));progress.update("Your illustrated chapter is ready offline");
   }
+  private static boolean validNarration(LibraryStore store,JSONObject scene,String voice){try{return voice.equals(scene.optString("narrator","lilt"))&&validAsset(store,scene.optString("audio"))&&Math.abs(store.duration(scene.getString("audio"))-scene.optLong("durationMs"))<=100;}catch(Exception e){return false;}}
   private static boolean validAsset(LibraryStore store,String path){try{if(path.isEmpty()||!store.file(path).isFile())return false;store.verifyHash(path);return true;}catch(Exception e){return false;}}
   private static String readable(Throwable e){if(e instanceof java.lang.reflect.InvocationTargetException&&e.getCause()!=null)e=e.getCause();String message=e.getMessage();return message==null?"Preparation stopped ("+e.getClass().getSimpleName()+"). Your completed scenes are saved; retry to continue.":message;}
   public void onDestroy(){worker.shutdown();super.onDestroy();}

@@ -1,6 +1,6 @@
 {
   "project": "EverTale: The Living Library",
-  "state": "FIXING_AUDIO_READY_DRAFT_PLAYBACK",
+  "state": "VERIFYING_AUDIO_READY_PLAYBACK",
   "date": "2026-12-04",
   "budget_additional_usd": 0,
   "repository": "thehiveadventures-gif/evertale-living-library",
@@ -9,7 +9,7 @@
   "lilt_source_recovered": true,
   "forge_dependency": false,
   "last_verified": "36 native Android checks passed; strict 0.3-to-0.4 install-over preserves library/shared book/profile/bookmarks/position. Actual default online author/three new images/Lilt runtime/publication/offline playback/scene seek passed. Signature and 16KB alignment verified.",
-  "next_action": "Complete audio-first preparation, draft playback and UI; test a declined-image recovery on Android and install-over from 0.4.0; sign and deliver versionCode6.",
+  "next_action": "Run 46 native Android regressions offline, strict install-over from 0.4.0 including a narrated draft with missing art, and actual free online pipeline. Finish browser UI checks at 320/390/768. Only then deliver signed 0.4.1.",
   "blockers": [],
   "limitations": [
     "Physical Galaxy S26/Android17 and Bluetooth verification remain device-specific",
@@ -30,7 +30,7 @@
   "cooperation": "Portable single-book story files; safe appends and divergent shared editions; no live cloud sync",
   "implementation_commit": "170f2d3115cd694a2d805f87f957e372e59e315c",
   "verification_job_id": 144816065542,
-  "native_regression_checks_expected": 36,
+  "native_regression_checks_expected": 46,
   "delivered_apk_version": "0.4.0",
   "last_verified_native_version": "0.4.0",
   "default_narrator_for_new_stories": "bruno",
