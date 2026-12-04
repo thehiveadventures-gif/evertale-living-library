@@ -39,15 +39,16 @@
   "long_brief_expansion": "Paused by owner; excluded from 0.4 scope",
   "last_verified_native_checks": 36,
   "candidate_apk_version": "0.4.1",
-  "candidate_apk_sha256": "22533ee4ca1b8f4b9dac4e83f95d32a478d03a8d1386211b2112609135c391d3",
+  "candidate_apk_sha256": "20d814190ef2f8741208a87cb717cb13251ed0d3ec28db85ead34618d9e60010",
   "current_diagnosis": "Owner screenshots show saved narration for all scenes, an online artist refusal and missing images. Published-only UI and playback gates prevent listening to valid saved audio. Image preparation stops at first error.",
-  "candidate_verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47393542421",
-  "candidate_verification_job": 145252938745,
+  "candidate_verification_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47405665933",
+  "candidate_verification_job": 145295414175,
   "candidate_ui_widths_passed": [
     320,
     390,
     768
   ],
   "candidate_host_checks_passed": 7,
-  "candidate_verification_conclusion": "Initial run cancelled at 40 minute job limit after a singleTop instrumentation screen-reuse stall; partial checks and successful install-over retained."
+  "candidate_verification_conclusion": "in_progress",
+  "verification_source_commit": "745d924ab83ea92168577d236d038395746301da"
 }
