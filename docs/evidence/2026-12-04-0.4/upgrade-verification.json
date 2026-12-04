@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "from": "0.3.0",
+  "to": "0.4.0",
+  "books": 2,
+  "positionMs": 2357,
+  "bookmarks": 1,
+  "signing": "Same ephemeral CI identity; owner certificate checked separately",
+  "source_commit": "170f2d3115cd694a2d805f87f957e372e59e315c",
+  "workflow_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47265825974"
+}

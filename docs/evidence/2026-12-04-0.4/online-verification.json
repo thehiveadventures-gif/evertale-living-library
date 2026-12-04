@@ -1,0 +1,42 @@
+{
+  "book": "e7a5bd6a-2d4a-49e6-925c-c3087b60e319",
+  "authorSource": "community",
+  "artistSource": "community",
+  "configuredEndpoints": false,
+  "configuredPrivateTokens": false,
+  "bookTitle": "The Hour That Wasn't",
+  "scenes": 3,
+  "authorProvider": "AI Horde \u00b7 Qwen/Qwen3.8-Flash-Next",
+  "imageProviders": [
+    {
+      "provider": "AI Horde \u00b7 Deliberate",
+      "imageBytes": 31204,
+      "seed": "1727304756"
+    },
+    {
+      "provider": "AI Horde \u00b7 Deliberate",
+      "imageBytes": 29890,
+      "seed": "1423242846"
+    },
+    {
+      "provider": "AI Horde \u00b7 Deliberate",
+      "imageBytes": 21578,
+      "seed": "1896395777"
+    }
+  ],
+  "writingProfile": "james-bardwell",
+  "narrationDurationMs": 145045,
+  "published": true,
+  "allMediaVerified": true,
+  "networkDisabledBeforePlayback": true,
+  "offlinePlayback": true,
+  "sceneSeek": true,
+  "savedPositionMs": 52482,
+  "passed": true,
+  "elapsedMs": 768066,
+  "environment": "Android API35 emulator, documented anonymous public AI Horde APIs, actual Lilt runtime",
+  "physicalDeviceTested": false,
+  "additionalSpendUsd": 0,
+  "source_commit": "170f2d3115cd694a2d805f87f957e372e59e315c",
+  "workflow_run": "https://github.com/thehiveadventures-gif/evertale-living-library/actions/runs/47265825974"
+}

@@ -1,4 +1,4 @@
-# EverTale 0.3.0 — accurate release status
+# EverTale 0.4.0 — accurate release status
 
 This is the no-setup online production update of the independent Living Library app. It preserves all existing apps and uses no paid endpoint. See INSTALL.md for installation and provider setup.
 
@@ -18,6 +18,8 @@ This is the no-setup online production update of the independent Living Library 
 - Portable ZIP export/restore including stories, media and bookmarks; restores preserve existing books.
 
 ## Evidence and limits
+Current release: all 36 native Android checks and strict 0.3-to-0.4 update preservation passed in run 47265825974. The actual default online pipeline generated text, three illustrations and narration, published complete local assets, and played offline with correct scene seeking. No AndroidRuntime crashes were reported. Final owner-signed APK and exact artifact metadata are recorded in docs/evidence/2026-12-04-0.4/release-artifact.json. Physical Galaxy S26/Android17 verification remains separate.
+
 Extended browser UI/native-bridge contract tests passed at 320, 390 and 768 pixels, including art/text synchronization, controls, bookmarks, persistent creation, shared shelf isolation, manual chapter entry and recovery, author selection and original preservation. Real host Lilt synthesis produced 167.69 seconds of audible speech. Actual local llama.cpp/Qwen3-0.6B inference produced valid structured fiction at zero cost, but this small test model is weak at continuity; inference success is not a guarantee of literary quality. Story memory merging protects established physical descriptions and prior facts. Actual host public anonymous generation returned complete fiction JSON and a verified, visually inspected 512x768 painted illustration. See docs/evidence/2026-12-03-0.3/live-host-generation.json.
 
 All 21 native Android integration checks passed in Actions run 47224134576 with offline operation verified. The actual 0.1-to-0.2 install-over test preserved the full library manifest, bookmarks and reading position; cold reopen also passed, with zero AndroidRuntime crashes. Detailed results are recorded in RECOVERY_LEDGER.md and docs/evidence/2026-12-03-0.2. Do not substitute a browser fixture or host synthesis result for native verification.
