@@ -1,0 +1,23 @@
+{
+  "version": "0.4.0",
+  "versionCode": 5,
+  "package": "com.evertale.library",
+  "sha256": "d68ea2d8ce80d26b2d986e4cc02291da6aa047912bfa52306e54bac286181d0e",
+  "bytes": 55811782,
+  "signingCertificateSha256": "83f5c970eba51e018c51379d795f2a93fd2ba6d79dd8321a1aae3111899661e7",
+  "signatureVerified": true,
+  "alignment16KbChecked": true,
+  "originalVoiceAndModelAssets": [
+    {
+      "path": "assets/lilt/voices.bin",
+      "sha256": "e59f953e4ab7339f4df864dc971b2feb18a46014ac75c9617283cba092502915",
+      "identicalToOriginal": true
+    },
+    {
+      "path": "assets/lilt/model.int8.onnx",
+      "sha256": "0ba1e21eda9c8bcc4a70ada7e0d27fefc9ba775aaa037547248ec71f9a3d9b7d",
+      "identicalToOriginal": true
+    }
+  ],
+  "sourceCommit": "ca7290c3a5a6f3b126b2e639ed02d45e417488a2"
+}

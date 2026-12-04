@@ -1,0 +1,134 @@
+{
+  "summary": "Mira Vale struggles to repair a delicate oil lamp in her workshop while worrying about overdue rent. Her younger brother, Eli, interrupts her work with a mysterious, unmarked lantern he found in the docks. Mira is skeptical and annoyed, but the lantern's unique, cold metal intrigues her. She examines it, noticing it lacks a wick yet emits a faint, unnatural chill. The scene establishes Mira's financial desperation, her protective dynamic with Eli, and the introduction of the anomalous object, setting the stage for the mystery.",
+  "writingWorkflow": {
+    "readerBefore": {
+      "introducedCharacters": [],
+      "knownFacts": [],
+      "openQuestions": []
+    },
+    "stage": "opening",
+    "chapterNumber": 1,
+    "version": 1
+  },
+  "chapterPlan": {
+    "viewpoint": "Third Person Limited (Mira Vale)",
+    "sceneBeats": [
+      "Mira struggles with rent and repairs.",
+      "Eli enters with the strange lantern.",
+      "Mira examines the lantern, noting its impossibility."
+    ],
+    "immediateGoal": "Repair a lamp to earn money for rent while dealing with her brother Eli's interruption.",
+    "introduceNow": [
+      "Mira Vale",
+      "Eli Vale",
+      "The Cold Lantern",
+      "Financial stress"
+    ],
+    "setting": "Mira's cluttered, dimly lit lamp repair workshop in a coastal town.",
+    "holdBack": [
+      "The Guild's specific laws",
+      "The origin of the lantern",
+      "The nature of the 'missing hour'",
+      "Other characters"
+    ]
+  },
+  "bibleAfter": {
+    "worldRules": [{
+      "name": "Lamp Guild",
+      "description": "Local authority that regulates lighting sources. Not yet fully explained to reader, mentioned only as a source of rules.",
+      "relevance": "Future plot driver."
+    }],
+    "voice": "Lyrical, intimate third person; nuanced dialogue; hope earned through choices",
+    "characters": [
+      {
+        "development": "Starts as overwhelmed and defensive, becomes curious despite herself.",
+        "appearance": "Young woman with messy dark hair tied back with a frayed ribbon. Wears a grease-stained canvas apron over a worn wool sweater. Sharp, tired eyes.",
+        "personality": "Pragmatic, anxious, protective, meticulous.",
+        "motivation": "To pay her workshop rent and keep her brother safe.",
+        "name": "Mira Vale"
+      },
+      {
+        "development": "Brings the anomaly into Mira's world.",
+        "appearance": "Age 12. Small stature, wears oversized clothes. Has a bandage on his left cheek. Messy blond hair.",
+        "personality": "Imaginative, restless, trusting.",
+        "motivation": "To find interesting things and bring them to Mira.",
+        "name": "Eli Vale"
+      }
+    ],
+    "relationships": [{
+      "characters": [
+        "Mira Vale",
+        "Eli Vale"
+      ],
+      "type": "Siblings",
+      "status": "Close but strained by financial stress. Mira is protective; Eli is dependent but independent-minded."
+    }],
+    "objects": [{
+      "name": "The Cold Lantern",
+      "description": "Small, unmarked brass lantern. Metal is unnaturally cold to the touch. Has no wick or oil reservoir. Emits a faint, non-thermal chill.",
+      "relevance": "The inciting mystery object."
+    }],
+    "timeline": [
+      {
+        "time": "Prior to scene",
+        "event": "Mira receives rent notice"
+      },
+      {
+        "time": "Start of scene",
+        "event": "Eli brings the lantern"
+      }
+    ],
+    "threads": [
+      "Financial desperation",
+      "The origin of the Cold Lantern"
+    ],
+    "locations": [{
+      "name": "Mira's Workshop",
+      "description": "Cluttered, dimly lit ground-floor room in a stone cottage. Smells of lamp oil and dust. Shelves lined with broken brass fixtures.",
+      "relevance": "Primary setting for Chapter 1."
+    }],
+    "artStyle": "Detailed painterly deluxe book illustration; indigo, teal and warm amber; natural faces; no text",
+    "events": [{
+      "name": "Discovery of the Cold Lantern",
+      "description": "Eli brings a strange lantern from the docks into Mira's workshop.",
+      "timestamp": "Day 1, Morning"
+    }],
+    "summaries": []
+  },
+  "scenes": [
+    {
+      "text": "The rain tapped a frantic rhythm against the workshop window, mirroring the panic in Mira\u2019s chest. She tweaked the brass arm of a harbor lamp, her fingers stained with soot and fear. The landlord\u2019s note sat on the workbench, a stark white square demanding rent by Friday. Friday was three days away. Her workshop, her livelihood, hung by a thread spun from oil and goodwill. She tried to steady her breathing, focusing on the delicate filament. If she broke this one, she couldn't afford the parts. The silence of the tools was louder than the storm. She was alone, except for the gnawing certainty that her careful, quiet life was unraveling.",
+      "prompt": "Close-up of Mira Vale's soot-stained hands holding a brass lamp arm. Rain streaks the window behind her. Dim workshop interior, warm amber lamp light contrasting with cold blue rain."
+    },
+    {
+      "text": "The door creaked open, admitting a gust of salt-sprayed wind. Eli stood in the threshold, shivering, his oversized coat dripping. \"Mira, look,\" he whispered, thrusting a small object toward her. It was a lantern, but wrong. No glass, no wick. Just cold, unmarked brass. Mira sighed, irritation flaring before worry. \"Eli, I told you, no dock scraps. They're rusted junk.\" But her brother\u2019s eyes were wide, not with mischief, but with a strange, unsettling awe. He pulled off his gloves, handing it over. \"It doesn't feel like metal,\" he said. The weight was negligible, yet the chill seeped into Mira\u2019s palms instantly, defying the draft.",
+      "prompt": "Eli Vale handing a small, dark brass lantern to Mira Vale. Mira's annoyed expression shifting to confusion. Workshop doorway, grey stormy light from outside."
+    },
+    {
+      "text": "Mira set the lantern on the workbench, her irritation dissolving into professional curiosity. It was seamless, no seams or solder marks. She touched it again; the cold wasn't just temperature, it was an absence of heat, a void. \"Where did you find this?\" she asked, her voice softer now. \"Under the old pier,\" Eli said, scratching his bandaged cheek. \"The Guild inspectors didn't see it. It was tucked in the shadows.\" Mira frowned. The Guild was strict; unregistered lighting was illegal, punishable by heavy fines. She looked at the rent note, then at the strange, cold object. It wasn't rusted. It was new, and it was wrong. A small, dangerous spark of interest kindled in the dark, replacing the fear with something sharper.",
+      "prompt": "Mira leaning over the workbench, examining the small brass lantern with a magnifying glass. Eli watches nervously. The lantern casts no shadow. Focus on the contrast between the familiar workshop tools and the alien object."
+    }
+  ],
+  "synopsis": "Mira Vale, a struggling lamp repairer in a fog-choked coastal town, faces eviction while caring for her younger brother. When a mysterious, unlit lantern appears in her workshop, she must navigate local superstitions, guild politics, and her own debt to uncover a hidden secret that threatens to erase time itself.",
+  "title": "Chapter One: The Cold Wick",
+  "bookTitle": "The Flickerless Hour",
+  "readerAfter": {
+    "introducedCharacters": [
+      "Mira Vale",
+      "Eli Vale"
+    ],
+    "resolvedQuestions": [],
+    "knownFacts": [
+      "Mira is in debt and needs to pay rent by Friday.",
+      "Eli is Mira's younger brother.",
+      "Eli found a cold, seamless brass lantern with no wick.",
+      "The Guild regulates lighting sources."
+    ],
+    "openQuestions": [
+      "What is the Cold Lantern?",
+      "Where did Eli find it?",
+      "Can Mira pay her rent?",
+      "Is the lantern dangerous?"
+    ]
+  }
+}

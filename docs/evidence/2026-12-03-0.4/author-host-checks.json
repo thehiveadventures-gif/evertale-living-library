@@ -1,0 +1,13 @@
+{
+  "environment": "Host JVM with compiled production classes; not Android runtime or subjective literary-quality proof",
+  "checks": [
+    "Fresh opening starts with no reader knowledge and concrete grounding guidance",
+    "Continuations use published reader facts and ignore unfinished revelations",
+    "Revision prompts contain the selected text and requested changes without mutating the source",
+    "New outputs require a scene plan and reader notes; accepted context is frozen",
+    "Male and female narrator choices map to distinct original model speakers",
+    "The actual default request uses the opening workflow and preserves its complete context",
+    "Known provider punctuation encoding errors are repaired while legitimate Unicode remains intact"
+  ],
+  "passed": true
+}

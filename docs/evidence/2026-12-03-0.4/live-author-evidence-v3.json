@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "environment": "Real anonymous host generation; actual output processed through the compiled production decoder and validators. Separate native pipeline verification pending.",
+  "sourceSha256": "3edec4f6d65258228116d5c998f192b53bfaf683e2b448f549d3c3d8925dddf1",
+  "title": "Chapter One: The Cold Wick",
+  "scenes": 3,
+  "words": 339,
+  "observedOpening": [
+    "Mira is working on a lamp at a workshop; rent deadline supplies immediate stakes.",
+    "Eli enters through the door; the prose explicitly identifies him as her brother.",
+    "The strange lantern enters the scene before regulations matter.",
+    "Guild lighting restrictions are explained when Mira considers the found object.",
+    "The future missing-hour revelation remains absent from the prose."
+  ],
+  "structuralValidation": true,
+  "punctuationRepair": true,
+  "limits": "Single generated example; craft and reader-note accuracy remain model-dependent. No claim of guaranteed quality for every chapter."
+}
