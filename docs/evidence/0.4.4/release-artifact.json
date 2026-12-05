@@ -1,0 +1,29 @@
+{
+  "name": "EverTale-0.4.4.apk",
+  "bytes": 55824070,
+  "sha256": "8164d01c30e9fc0e34cb49ab58c1c2b014bbac57392929b5ceff8921d0dd2b72",
+  "certificate_sha256": "83f5c970eba51e018c51379d795f2a93fd2ba6d79dd8321a1aae3111899661e7",
+  "version": "0.4.4",
+  "versionCode": 9,
+  "package": "com.evertale.library",
+  "runtimeAndOriginalVoicePreserved": true,
+  "signatureAnd16KBAlignmentVerified": true,
+  "hostChecks": 16,
+  "physicalPhoneTested": false,
+  "source": "2609426505feebaacea194b52755014ae0a1e678",
+  "uiWidthsPassed": [
+    320,
+    390,
+    768
+  ],
+  "library_file_id": "libfile_fae8dffddbec8191a2b4cc63c9d1267c",
+  "file_id": "file_000000007f9081f5ae6773b114ae2b00",
+  "library_version": 0,
+  "nativeChecksPassed": 52,
+  "upgradePreserved": true,
+  "duplicateShelfOnColdReopen": false,
+  "run": 47580245221,
+  "job": 145862806081,
+  "verificationArtifact": 15958407039,
+  "verificationArtifactSHA256": "3c3428ed8e1d6b5dcf7170b0e0b6161896a81173417d41dc75b09fd33aa40aa9"
+}

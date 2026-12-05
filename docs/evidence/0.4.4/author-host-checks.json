@@ -1,0 +1,22 @@
+{
+  "environment": "Host JVM with compiled production classes; not Android runtime or subjective literary-quality proof",
+  "checks": [
+    "Fresh opening starts with no reader knowledge and concrete grounding guidance",
+    "Continuations use published reader facts and ignore unfinished revelations",
+    "Revision prompts contain the selected text and requested changes without mutating the source",
+    "New outputs require a scene plan and reader notes; accepted context is frozen",
+    "Male and female narrator choices map to distinct original model speakers",
+    "The actual default request uses the opening workflow and preserves its complete context",
+    "Known provider punctuation encoding errors are repaired while legitimate Unicode remains intact",
+    "Continuation supplies the whole recent chapter, current location/time/knowledge and actual ending without mutating or leaking drafts",
+    "Opening, continuation and revision share grounding, proportional characterization, causal continuity and non-formulaic pacing rules",
+    "Actual Horde submission includes shared rules and recent prose with room for connected development",
+    "Oversized prose has explicit bounded excerpts and existing books derive a handoff without migration",
+    "Saved-request provenance remains accurate and malformed new continuity metadata is rejected",
+    "Opening, continuation, revision and actual Horde requests blend every selected genre while retaining prose style and plain narration guidance",
+    "First genre order, custom labels, empty-selection rejection and legacy books preserve their intended single shelf",
+    "Speech cleanup removes emphasis/scene-break/escaped/Unicode asterisks, preserves source/words/numbers and feeds identical narration segments",
+    "Children's shelf is additive and idempotent, preserving custom order, all books, bookmarks and position; child genre reaches the author with its blend"
+  ],
+  "passed": true
+}

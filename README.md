@@ -14,6 +14,8 @@ The new [shared writing pre-prompt](docs/MASTER_WRITING_PREPROMPT.md), based on 
 
 Genre blends send every selected genre to the writer while shelving solo books only under the first genre. The desk and book controls preserve the independent prose craft profile. New narration skips formatting asterisks; finished older recordings can use **Refresh narration** to create a same-voice edition with the original preserved. [Genre and speech behavior](docs/GENRE_BLENDS_AND_SPEECH.md).
 
+Children’s Books is now a built-in shelf for both new and existing installations. Select it first to file a book there, and blend other genres for tone. [0.4.4 verification](docs/evidence/0.4.4/).
+
 The fully illustrated three-scene welcome story **The Lanterns We Leave** is bundled with 2m48s of actual Lilt narration and plays immediately offline.
 
 [Install and use](docs/INSTALL.md) · [Accurate release status and limits](docs/RELEASE_STATUS.md) · [Permanent recovery ledger](docs/RECOVERY_LEDGER.md) · [Independent pipeline](docs/AUTONOMOUS_PIPELINE.md)
