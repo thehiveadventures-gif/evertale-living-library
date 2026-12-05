@@ -27,8 +27,8 @@ function time(ms){const n=Math.max(0,Math.floor((ms||0)/1000));return `${Math.fl
 function media(path){return path?'/'+path:'';}
 function top(back=false){return `<header class="topbar">${back?`<button class="icon-btn" data-action="back" aria-label="Back">${icon('back')}</button>`:`<button class="brand" data-action="home"><span class="sigil">✦</span><span class="wordmark">EverTale</span></button>`}<span class="eyebrow">${back?'The Living Library':''}</span><button class="icon-btn" data-action="care" aria-label="Library care">${icon('care')}</button></header>`;}
 function nav(){return `<nav class="bottom-nav" aria-label="Main navigation"><button data-action="home" class="${route.page==='library'||route.page==='genre'||route.page==='book'||route.page==='shared'?'active':''}">${icon('book')} The Library</button><button data-action="desk" class="${route.page==='desk'?'active':''}">${icon('pen')} The Author’s Desk</button></nav>`;}
-const symbols=['✧','☾','⌁','⌕','⟡','❦','⌛','✵','✶','◈','♜'];
-const colors=['#284c4b','#462d41','#243956','#574d32','#465035','#62343e','#534236','#59432a','#3e3658','#344647','#384c50'];
+const symbols=['✧','☾','⌁','⌕','⟡','❦','⌛','✵','✶','◈','♜','☀'];
+const colors=['#284c4b','#462d41','#243956','#574d32','#465035','#62343e','#534236','#59432a','#3e3658','#344647','#384c50','#386659'];
 let pendingPenAction=null;
 function narratorName(voice){return voice==='bruno'?'Male · Bruno':voice==='lilt'?'Female · Lilt':'Installed voice';}
 function narratorSelect(id,voice){return `<label for="${id}">Narration voice</label><select id="${id}"><option value="bruno" ${voice==='bruno'?'selected':''}>Male · Bruno · offline</option><option value="lilt" ${voice==='lilt'?'selected':''}>Female · Lilt · offline</option></select>`;}

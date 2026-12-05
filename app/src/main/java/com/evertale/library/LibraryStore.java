@@ -36,6 +36,8 @@ public final class LibraryStore {
       db=new JSONObject().put("schema",1).put("genres",new JSONArray(Arrays.asList("Fantasy","Horror","Science fiction","Mystery","Adventure","Romance","Historical fiction","Western","Supernatural","Dystopian","Thriller"))).put("books",new JSONArray()).put("position",new JSONObject()).put("bookmarks",new JSONArray());
       commit(db);
     }
+    JSONObject upgraded=copy(db);
+    if(Genres.ensureChildrenShelf(upgraded))commit(upgraded);
   }
   public static String id() { return UUID.randomUUID().toString(); }
   public static String read(InputStream in,int max) throws IOException {

@@ -2,7 +2,7 @@
 
 Every book is a world still being written.
 
-Independent illustrated audiobook library for Android. Current update: 0.4.3. Original painted bookshelf and Author’s Desk, 11 genres and custom shelves, persistent books and story bibles, immutable published chapters and alternate branches, modular free local author/artist connections, assisted imports, original offline Lilt neural narration, synchronized scene art, native background media controls, saved reading positions and ZIP backup/restore.
+Independent illustrated audiobook library for Android. Current update: 0.4.4. Original painted bookshelf and Author’s Desk, 12 genres including Children’s Books and custom shelves, persistent books and story bibles, immutable published chapters and alternate branches, modular free local author/artist connections, assisted imports, original offline Lilt neural narration, synchronized scene art, native background media controls, saved reading positions and ZIP backup/restore.
 
 The default **Write my story** flow needs an internet connection and no setup: a free anonymous AI Horde author writes, a selected bundled voice records narration first, and its artist illustrates for full local publication. Saved narration is immediately listenable even when illustrations are pending. New stories use male Bruno by default; original female Lilt remains selectable. Optional local services and Perchance browser tools stay under advanced/other choices. [Provider research and limits](docs/PROVIDER_RESEARCH.md).
 
@@ -13,6 +13,8 @@ The new default [novel workflow](docs/NOVEL_WORKFLOW.md) plans an opening around
 The new [shared writing pre-prompt](docs/MASTER_WRITING_PREPROMPT.md), based on [16 primary craft/research sources](docs/WRITING_RESEARCH.md), adds grounding, causal continuity, proportional characterization and actual preceding prose to every new opening, continuation and revision. No extra setup is needed. Completed chapters are preserved; community-model writing quality remains variable.
 
 Genre blends send every selected genre to the writer while shelving solo books only under the first genre. The desk and book controls preserve the independent prose craft profile. New narration skips formatting asterisks; finished older recordings can use **Refresh narration** to create a same-voice edition with the original preserved. [Genre and speech behavior](docs/GENRE_BLENDS_AND_SPEECH.md).
+
+Children’s Books is now a built-in shelf for both new and existing installations. Select it first to file a book there, and blend other genres for tone. [0.4.4 verification](docs/evidence/0.4.4/).
 
 The fully illustrated three-scene welcome story **The Lanterns We Leave** is bundled with 2m48s of actual Lilt narration and plays immediately offline.
 

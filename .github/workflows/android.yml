@@ -1,7 +1,7 @@
 name: Android verification
 on:
   push:
-    branches: [main]
+    branches: [main, feature/children-books-20261205]
     paths: ['app/**', 'scripts/**', 'tests/**', 'vendor/**', '.github/workflows/**']
   workflow_dispatch:
     inputs:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   native-verification:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       EVERTALE_BUILD_TOOLS: ${{ github.workspace }}/build-tools
@@ -47,6 +47,14 @@ jobs:
         run: python3 scripts/build.py --tests
       - name: Verify default novel workflow and narrator mappings
         run: python3 scripts/test_author_workflow.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify bookshelf UI at three screen sizes
+        run: |
+          npm install --prefix "$RUNNER_TEMP/evertale-ui" playwright@1.57.0
+          node "$RUNNER_TEMP/evertale-ui/node_modules/playwright/cli.js" install --with-deps chromium
+          EVERTALE_PLAYWRIGHT="$RUNNER_TEMP/evertale-ui/node_modules/playwright" node tests/ui.cjs
       - name: Build pinned previous release with the same CI test identity
         run: python3 scripts/build_previous.py
       - name: Enable public-runner KVM
@@ -78,6 +86,8 @@ jobs:
             tests/output/verified-male.wav
             tests/output/author-host-checks.json
             tests/output/genre-speech.json
+            tests/output/ui-contract.json
+            tests/output/children-shelf-*.png
             tests/output/process-restart-library.json
             tests/output/upgrade-*.json
             tests/output/online-*

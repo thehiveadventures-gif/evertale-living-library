@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build pinned 0.4.2 with the same ephemeral CI key for an actual install-over test."""
+"""Build pinned 0.4.3 with the same ephemeral CI key for an actual install-over test."""
 import io,os,shutil,subprocess,tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-BASE='dfddc6dbcba049b9f4a210a41ba71a98ded5daef'
+BASE='47709ea8ac73e6997fc4246a358262febc6ebbaf'
 if os.environ.get('EVERTALE_CI_TEST_SIGNING')!='1':
     raise RuntimeError('Previous-release rebuild is for CI test signing only')
 previous=ROOT/'build/previous-release'
@@ -22,4 +22,4 @@ with tarfile.open(fileobj=io.BytesIO(archive)) as source:
 (previous/'build').mkdir(exist_ok=True)
 for name in ('ci-test.p12','ci-test-pass'): shutil.copy2(ROOT/'build'/name,previous/'build'/name)
 subprocess.run(['python3','scripts/build.py'],cwd=previous,check=True)
-print('PREVIOUS RELEASE APK='+str(previous/'dist/EverTale-0.4.2.apk'))
+print('PREVIOUS RELEASE APK='+str(previous/'dist/EverTale-0.4.3.apk'))
