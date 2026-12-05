@@ -67,6 +67,7 @@ if [[ "$native_status" != 0 ]]; then
  exit "$native_status"
 fi
 adb exec-out run-as com.evertale.library cat files/verification/verification.json > tests/output/verification.json
+adb exec-out run-as com.evertale.library cat files/verification/genre-speech.json > tests/output/genre-speech.json
 adb exec-out run-as com.evertale.library cat files/verification/verified-lilt.wav > tests/output/verified-lilt.wav
 adb exec-out run-as com.evertale.library cat files/verification/verified-male.wav > tests/output/verified-male.wav
 adb exec-out run-as com.evertale.library cat files/verification/native-library.png > tests/output/native-library.png

@@ -77,6 +77,7 @@ jobs:
             tests/output/verified-lilt.wav
             tests/output/verified-male.wav
             tests/output/author-host-checks.json
+            tests/output/genre-speech.json
             tests/output/process-restart-library.json
             tests/output/upgrade-*.json
             tests/output/online-*

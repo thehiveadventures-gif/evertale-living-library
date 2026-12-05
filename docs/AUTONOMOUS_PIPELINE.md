@@ -35,3 +35,9 @@ Read WRITING_RESEARCH.md and MASTER_WRITING_PREPROMPT.md. The shared Providers.p
 Run `python3 scripts/test_author_workflow.py` after compiling. It checks production classes on a host JVM and does not prove Android execution or literary quality. `python3 scripts/test_writing_live.py` is an opt-in, resumable anonymous text-only opening/continuation trial using invented characters; receipts/results stay under tests/output. Its host context fixture sets a publication flag solely to exercise continuation context; there are no assets or real device publication. Inspect the actual prose separately and record shortcomings. Never duplicate an ambiguous submitted request.
 
 Native48 includes actual handoff storage/backup/branch and malformed-author recovery. CI builds pinned0.4.1 with its separate ephemeral test identity, installs0.4.2 over existing data and compares the complete manifest. Keep the original owner's signing identity local; verify the release certificate separately. No paid services or new authentication are required.
+
+## Genre blends and speech formatting (0.4.3)
+
+Read GENRE_BLENDS_AND_SPEECH.md. Keep an ordered genres array with legacy genre equal to its first entry. Additional genres guide writing but must not create duplicate solo shelf placements. Preserve Shared Stories separation and earlier chapter snapshots. Queued author payloads stay frozen; do not change their selected genre context mid-request.
+
+Apply SpeechText cleanup to synthesis input, not the canonical source or playback metadata. Both bundled and optional Android voices use the cleaned text. Regenerate old starred audio only while explicitly preparing an unpublished draft. For published books, use a separate same-voice narration edition; do not silently edit old recordings or invalidate every existing chapter. Keep signature and exact install-over manifest comparison checks.
