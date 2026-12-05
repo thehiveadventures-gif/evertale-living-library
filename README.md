@@ -2,7 +2,7 @@
 
 Every book is a world still being written.
 
-Independent illustrated audiobook library for Android. Current update: 0.4.3. Original painted bookshelf and Author’s Desk, 11 genres and custom shelves, persistent books and story bibles, immutable published chapters and alternate branches, modular free local author/artist connections, assisted imports, original offline Lilt neural narration, synchronized scene art, native background media controls, saved reading positions and ZIP backup/restore.
+Independent illustrated audiobook library for Android. Current update: 0.4.4. Original painted bookshelf and Author’s Desk, 12 genres including Children’s Books and custom shelves, persistent books and story bibles, immutable published chapters and alternate branches, modular free local author/artist connections, assisted imports, original offline Lilt neural narration, synchronized scene art, native background media controls, saved reading positions and ZIP backup/restore.
 
 The default **Write my story** flow needs an internet connection and no setup: a free anonymous AI Horde author writes, a selected bundled voice records narration first, and its artist illustrates for full local publication. Saved narration is immediately listenable even when illustrations are pending. New stories use male Bruno by default; original female Lilt remains selectable. Optional local services and Perchance browser tools stay under advanced/other choices. [Provider research and limits](docs/PROVIDER_RESEARCH.md).
 

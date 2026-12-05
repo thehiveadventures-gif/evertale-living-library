@@ -3,7 +3,7 @@ set -euo pipefail
 mkdir -p tests/output
 # Always retain diagnostics, including when an instrumentation process stalls.
 trap 'adb logcat -d -v threadtime > tests/output/native-logcat.txt 2>/dev/null || true; adb exec-out run-as com.evertale.library cat files/verification/verification.json > tests/output/verification.json 2>/dev/null || true' EXIT
-adb install -r build/previous-release/dist/EverTale-0.4.2.apk
+adb install -r build/previous-release/dist/EverTale-0.4.3.apk
 adb shell am start -W -n com.evertale.library/.MainActivity
 # The previous release commits this flag only after its welcome library is fully seeded.
 # A fixed sleep can stop it halfway through first-run publication and invalidate the fixture.
@@ -33,7 +33,7 @@ PYUPGRADE
 adb push tests/output/upgrade-seeded.json /data/local/tmp/evertale-upgrade.json
 adb shell chmod 644 /data/local/tmp/evertale-upgrade.json
 adb shell run-as com.evertale.library cp /data/local/tmp/evertale-upgrade.json files/library/library.json
-adb install -r dist/EverTale-0.4.3.apk
+adb install -r dist/EverTale-0.4.4.apk
 adb shell am start -W -n com.evertale.library/.MainActivity
 sleep 4
 adb shell am force-stop com.evertale.library
@@ -42,15 +42,17 @@ python3 - <<'PYUPGRADE'
 import json
 from pathlib import Path
 before=json.loads(Path('tests/output/upgrade-seeded.json').read_text());after=json.loads(Path('tests/output/upgrade-after.json').read_text())
-if before!=after:
+if {k:v for k,v in before.items() if k!='genres'}!={k:v for k,v in after.items() if k!='genres'}:
  def differences(a,b,path='library'):
   if type(a)!=type(b):return [path+': type changed']
   if isinstance(a,dict):return [x for k in sorted(set(a)|set(b)) for x in differences(a.get(k),b.get(k),path+'.'+k)]
   if isinstance(a,list):return ([path+': length '+str(len(a))+' -> '+str(len(b))] if len(a)!=len(b) else [x for i,(v,w) in enumerate(zip(a,b)) for x in differences(v,w,path+'['+str(i)+']')])
   return [] if a==b else [path+': '+repr(a)[:180]+' -> '+repr(b)[:180]]
  print('UPGRADE DIFFERENCES:',json.dumps(differences(before,after),indent=2))
-assert before==after,'Installing 0.4.3 over 0.4.2 altered the existing library'
-Path('tests/output/upgrade-verification.json').write_text(json.dumps({'passed':True,'from':'0.4.2','to':'0.4.3','books':len(after['books']),'positionMs':after['position']['ms'],'bookmarks':len(after['bookmarks']),'signing':'Same ephemeral CI identity; owner certificate checked separately'},indent=2))
+expected=json.loads(json.dumps(before));expected['genres'].append("Children's Books")
+assert after==expected,'Upgrade must only append the Children\'s Books shelf'
+
+Path('tests/output/upgrade-verification.json').write_text(json.dumps({'passed':True,'from':'0.4.3','to':'0.4.4','books':len(after['books']),'positionMs':after['position']['ms'],'bookmarks':len(after['bookmarks']),'signing':'Same ephemeral CI identity; owner certificate checked separately'},indent=2))
 print('UPGRADE VERIFICATION PASSED; books, chapters, media references, bookmarks and reading position preserved')
 PYUPGRADE
 adb install -r dist/EverTale-Tests.apk
@@ -81,6 +83,7 @@ import json
 from pathlib import Path
 r=json.loads(Path('tests/output/verification.json').read_text());d=json.loads(Path('tests/output/process-restart-library.json').read_text())
 assert r['completed'] and r['failures']==0,r
+assert d['genres'].count("Children's Books")==1,'Children shelf missing or duplicated after cold reopen'
 assert d['position']['ms']>0,'Process restart lost reading position'
 assert any(c['status']=='published' for b in d['books'] for c in b['chapters'])
 print('NATIVE VERIFICATION PASSED; saved chapter and position survive force-stop/reopen')
