@@ -1,17 +1,19 @@
-# Installing EverTale 0.4.2
+# Installing EverTale 0.4.3
 
-1. Download `EverTale-0.4.2.apk` on your phone and open it.
+1. Download `EverTale-0.4.3.apk` on your phone and open it.
 2. Keep your existing EverTale installed and apply the APK as an update to retain books and settings. If Android asks, allow this download app to install unknown apps, then tap Install.
 3. Open **EverTale**. It installs alongside Lilt, Faith, ComicForge and Kindred.
 4. Open **The Lanterns We Leave → Listen with Lilt** for an immediately available, fully illustrated offline story.
 
 ## Write a new book
 
-Open **The Author's Desk**, type or speak your idea, and press **Write my story**. The free online author writes the chapter, the selected bundled voice records narration, and the artist prepares scene illustrations. New stories default to male Bruno; choose **Male** or **Female** at the desk. Female uses the original Lilt voice. Narration is prepared first. **Listen now** appears as soon as every scene recording is saved; pictures can finish afterward. Until then, the reader uses your book cover or library artwork. Full illustrated publication still waits for all scene assets.
+Open **The Author's Desk**. Choose **First genre · bookshelf**, then check any additional genres under **Blend other genres**. All selected genres shape the writing; the book is filed only under the first genre. For example, Horror + Supernatural + Thriller stays on Horror. Shared editions remain on Shared Stories. Type or speak your idea and press **Write my story**. The free online author writes the chapter, the selected bundled voice records narration, and the artist prepares scene illustrations. New stories default to male Bruno; choose **Male** or **Female** at the desk. Female uses the original Lilt voice. Narration is prepared first. **Listen now** appears as soon as every scene recording is saved; pictures can finish afterward. Until then, the reader uses your book cover or library artwork. Full illustrated publication still waits for all scene assets.
 
 No local model, address, account, API token or separate software is required by default. Creation needs internet. Free community generation uses AI Horde; your instructions and story context go to its generation workers. Queues can take several minutes and available capacity varies. Current progress appears in the book. You can leave the app while its background preparation runs.
 
 Every newly submitted opening, continuation or guided revision automatically includes the researched writing guide and current book context. It asks for clear setting, introductions, causal action, proportional characterization and continuity of knowledge, objects and consequences. Continuations include recent actual published prose and saved handoff notes. Your chosen writing influence still applies; no extra setting or pasted prompt is needed. Existing chapters and already-queued requests are retained. Community models can still make writing mistakes. The primer limit remains **16,000 characters**.
+
+A book's **Genres · next chapter** control can change future writing genres and the first shelf category. Existing chapters keep their prose and recorded genre snapshots. Resume an already-queued chapter before changing its blend.
 
 James Bardwell's craft profile is selected by default. Choose another writing influence at the desk, from a book's **Writing influence · next chapter** button, or in **Speak to the author**. Existing text, narration and artwork remain unchanged.
 
@@ -37,6 +39,10 @@ The chapter stays labeled **Audio ready · illustrations pending**. You can list
 
 Published books contain the text, story memory, covers, illustrations and actual narration on the device. Use the eye for artwork-only mode, the ribbon for a bookmark, and the reader controls for seek, speed, sleep timer and chapter selection. Playback continues when you leave the app. Allow notifications for visible background controls.
 
+## Stop spoken asterisks
+
+New narration automatically skips formatting asterisks while keeping the story text intact. For a finished older book containing recorded asterisks, tap **Refresh narration**. It records a separate edition in the same voice and keeps the original. For an unfinished draft, resume preparation; old starred audio is refreshed through the cleaned input and completed unaffected assets are reused. A recording that is already published cannot have spoken words removed just by filtering its displayed text.
+
 ## Optional ways to create
 
 **Other writing options** at the desk can begin with your own text or open Perchance in the browser. With Perchance, the complete style/continuity brief is copied for you to paste into its story page; bring the returned text/chapter back into EverTale. Its image page also remains available for normal human generation and image import. Perchance does not support the off-site automatic AI integration needed for the default pipeline.
@@ -47,7 +53,7 @@ Your own author needs a full private-network OpenAI-compatible chat completion U
 
 ## Cooperative stories
 
-Open a book and choose **Share a cooperative copy**, choose your pen name, and send its story file through Android's share sheet. The cooperative edition stays on **Shared Stories**, separate from your original. A friend imports the file there, writes or generates a chapter, and shares the edition back. Compatible returns add chapters; conflicting work stays as a separate path. Drafts can travel before narration is ready. Use 0.4 on both phones for the new automatic defaults. See [complete sharing instructions](COOPERATIVE_STORIES.md).
+Open a book and choose **Share a cooperative copy**, choose your pen name, and send its story file through Android's share sheet. The cooperative edition stays on **Shared Stories**, separate from your original. A friend imports the file there, writes or generates a chapter, and shares the edition back. Compatible returns add chapters; conflicting work stays as a separate path. Drafts can travel before narration is ready. Use 0.4.3 or newer on both phones for genre blends and cleaned narration. See [complete sharing instructions](COOPERATIVE_STORIES.md).
 
 ## Backup and updates
 

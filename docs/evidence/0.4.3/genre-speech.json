@@ -1,0 +1,35 @@
+{
+  "realOfflineSynthesis": true,
+  "voices": [
+    {
+      "voice": "lilt",
+      "actualInferenceInputs": [
+        "lilt:A quiet lamp. Elias waited."
+      ],
+      "identicalInferenceInputs": true,
+      "formattedBytes": 161706,
+      "plainBytes": 161686,
+      "repeatedPlainBytes": 161828,
+      "formattedSha256": "115445831f395eb2ae36b40a4d5fcb554cf61eed9ec1169d521b1bbe062850d4",
+      "plainSha256": "52180b64e2efb590bf3f746bf0750d6475c1eff23e69db78032e95dba23941be",
+      "repeatedPlainSha256": "ccd8d04d93829fabfe6ec85af37cadb24cb5add21198db721220f02339be2bd8",
+      "plainRepeatedPcmIdentical": false,
+      "allThreeRecordingsAudible": true
+    },
+    {
+      "voice": "bruno",
+      "actualInferenceInputs": [
+        "bruno:A quiet lamp. Elias waited."
+      ],
+      "identicalInferenceInputs": true,
+      "formattedBytes": 166782,
+      "plainBytes": 166772,
+      "repeatedPlainBytes": 157888,
+      "formattedSha256": "259698855ce3635152f3bf28d345ae09e5ecf140db41ae6a5d284e7dcb2a5035",
+      "plainSha256": "dd8da8d61da801fb66b8360804e716cd495fd788ec92ff82e133fcfb8b24915a",
+      "repeatedPlainSha256": "c46981c80dddfffc77028ed196795798b8a392ba4f5401580e40747c042f51b0",
+      "plainRepeatedPcmIdentical": false,
+      "allThreeRecordingsAudible": true
+    }
+  ]
+}

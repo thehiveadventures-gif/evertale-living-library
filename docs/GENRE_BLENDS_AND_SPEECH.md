@@ -10,7 +10,7 @@ Additive book.genres stores the ordered blend; legacy book.genre remains the fir
 
 ## Asterisks in narration
 
-SpeechText.clean runs before both bundled Lilt/Bruno and optional Android synthesis. It removes ordinary emphasis wrappers, decorative star-only breaks, escaped asterisks and common Unicode asterisk forms. It preserves story words, punctuation and canonical source text. Numeric multiplication such as2*3 becomes2 times3 rather than silently joining digits. The shared author guide also requests plain narration-ready prose without decorative Markdown.
+SpeechText.clean runs before both bundled Lilt/Bruno and optional Android synthesis. It removes ordinary emphasis wrappers, decorative star-only breaks, escaped asterisks and common Unicode asterisk forms. It preserves story words, punctuation and canonical source text. Numeric multiplication such as 2*3 becomes 2 times 3 rather than silently joining digits. The shared author guide also requests plain narration-ready prose without decorative Markdown.
 
 New scene recordings save speechTextVersion1. When an unfinished draft is prepared again, older starred recordings are regenerated through the cleaned speech input; completed unaffected recordings and scene art are reused. Published recordings are immutable: they already contain spoken words and cannot be changed by filtering text during playback. **Refresh narration** appears on finished starred books with older recordings and creates a same-voice narration edition through the existing offline pipeline. The original book remains intact. Change narration can also create a separate edition with another voice.
 
@@ -18,4 +18,4 @@ A formatting-only scene has no spoken content and fails clearly rather than prod
 
 ## Verification
 
-Exact results are recorded in RELEASE_STATUS.md and evidence/0.4.3 after native verification. Host checks cover actual production prompt construction and cleanup semantics. UI checks cover the complete three-genre desk/primary-shelf/edit/reopen flow at320/390/768 and same-voice refresh without changing the source. Native checks exercise genre persistence/backup/exchange, queued-context protection, actual formatted-versus-plain speech and old-draft repair. Synthetic fixtures are labeled and do not claim fresh online generation or physical-device testing.
+Exact results are recorded in RELEASE_STATUS.md and evidence/0.4.3 after native verification. Host checks cover actual production prompt construction and cleanup semantics. UI checks cover the complete three-genre desk/primary-shelf/edit/reopen flow at 320/390/768 and same-voice refresh without changing the source. Native checks exercise genre persistence/backup/exchange, queued-context protection, actual formatted-versus-plain speech and old-draft repair. Synthetic fixtures are labeled and do not claim fresh online generation or physical-device testing.
