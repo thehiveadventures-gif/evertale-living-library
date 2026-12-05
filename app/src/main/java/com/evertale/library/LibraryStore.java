@@ -68,16 +68,24 @@ public final class LibraryStore {
     return createBook(genre,instruction,style,Narrators.defaultVoice(context));
   }
   public String createBook(String genre,String instruction,String style,String narrator) throws Exception {
+    return createBook(new JSONArray().put(genre),instruction,style,narrator);
+  }
+  public String createBook(JSONArray genres,String instruction,String style,String narrator) throws Exception {
+    final JSONArray chosen=Genres.normalize(genres);final String genre=chosen.getString(0);
     if(instruction.trim().isEmpty())throw new IOException("Give the author an idea, summary or direction to begin with");
     if(instruction.length()>16000)throw new IOException("Your story idea exceeds 16,000 characters. Your pasted text is kept at the desk");
     Narrators.speaker(narrator);
     final String key=id();edit(d->{
       JSONObject b=new JSONObject().put("id",key).put("title","An unwritten world").put("genre",genre).put("instruction",instruction).put("synopsis",instruction).put("cover","").put("bible",emptyBible()).put("chapters",new JSONArray()).put("createdAt",System.currentTimeMillis());
       b.put("writingStyle",WritingStyles.find(style));
-      b.put("narrator",narrator);
+      b.put("narrator",narrator).put("genres",chosen);
       b.getJSONObject("bible").put("voice",WritingStyles.find(style).getJSONObject("craft").getString("Narrative voice"));
       d.getJSONArray("books").put(b); JSONArray g=d.getJSONArray("genres");boolean exists=false;for(int i=0;i<g.length();i++)exists|=g.getString(i).equals(genre);if(!exists)g.put(genre);
     });return key;
+  }
+  public void setGenres(String b,JSONArray genres)throws Exception{
+    final JSONArray chosen=Genres.normalize(genres);
+    edit(d->{JSONObject book=book(d,b);if(book.optJSONObject("authorTask")!=null)throw new IOException("Resume the queued chapter before changing its genre blend");book.put("genres",chosen).put("genre",chosen.getString(0));JSONArray shelves=d.getJSONArray("genres");boolean found=false;for(int i=0;i<shelves.length();i++)found|=shelves.getString(i).equals(chosen.getString(0));if(!found)shelves.put(chosen.getString(0));});
   }
   public static JSONObject emptyBible() throws Exception {
     return new JSONObject().put("characters",new JSONArray()).put("relationships",new JSONArray()).put("locations",new JSONArray()).put("worldRules",new JSONArray()).put("objects",new JSONArray()).put("events",new JSONArray()).put("timeline",new JSONArray()).put("threads",new JSONArray()).put("voice","Lyrical, intimate third person; nuanced dialogue; hope earned through choices").put("artStyle","Detailed painterly deluxe book illustration; indigo, teal and warm amber; natural faces; no text").put("summaries",new JSONArray());
@@ -92,6 +100,7 @@ public final class LibraryStore {
       JSONObject c=copy(draft);c.put("id",key[0]).put("status","draft").put("phase","Awaiting illustrations").put("createdAt",System.currentTimeMillis()).put("voice",bk.optString("narrator",Narrators.defaultVoice(context))).put("bibleBefore",copy(bk.getJSONObject("bible")));
       if(bk.optJSONObject("revisionRequest")!=null){c.put("revisionOf",copy(bk.getJSONObject("revisionRequest")));bk.remove("revisionRequest");}
       c.put("writingStyle",draft.optJSONObject("writingStyle")==null?WritingStyles.selected(bk):copy(draft.getJSONObject("writingStyle")));
+      JSONArray blend=draft.optJSONArray("genres")==null?Genres.selected(bk):Genres.normalize(draft.getJSONArray("genres"));c.put("genres",blend).put("genre",blend.getString(0));
       if(bk.optJSONObject("collaboration")!=null){JSONObject contributor=StoryExchange.identity(context);if(contributor.optString("name").isEmpty())throw new IOException("Choose your storyteller name before adding a shared chapter");c.put("contributor",contributor);StoryExchange.addContributor(bk.getJSONObject("collaboration"),contributor);}
       JSONArray scenes=c.getJSONArray("scenes");for(int i=0;i<scenes.length();i++){JSONObject s=scenes.getJSONObject(i);s.put("id",id()).put("image","").put("audio","").put("durationMs",0);}
       bk.getJSONArray("chapters").put(c);

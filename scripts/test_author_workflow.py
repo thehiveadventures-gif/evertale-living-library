@@ -16,7 +16,7 @@ subprocess.run(['java','-jar',str(TOOLS/'ecj.jar'),'-8','-encoding','UTF-8','-pr
 out=ROOT/'tests/output';out.mkdir(exist_ok=True)
 command=['java','-cp',os.pathsep.join([str(classes),classpath,str(platform)]),'com.evertale.library.AuthorWorkflowHostChecks',str(ROOT/'app/src/main/assets/writing-styles.json'),str(out/'author-host-checks.json'),str(out/('author-live-request.json' if args.live_request else 'author-fixture-request.json'))]
 if args.live_request:
-    request=urllib.request.Request('https://oai.aihorde.net/v1/models',headers={'apikey':'0000000000','Authorization':'Bearer 0000000000','Client-Agent':'EverTale:0.4.2:https://github.com/thehiveadventures-gif/evertale-living-library','User-Agent':'EverTale/0.4.2'})
+    request=urllib.request.Request('https://oai.aihorde.net/v1/models',headers={'apikey':'0000000000','Authorization':'Bearer 0000000000','Client-Agent':'EverTale:0.4.3:https://github.com/thehiveadventures-gif/evertale-living-library','User-Agent':'EverTale/0.4.3'})
     with urllib.request.urlopen(request,timeout=30) as response:cards=json.load(response)
     target=out/'live-model-cards.json';target.write_text(json.dumps(cards));command.append(str(target))
 subprocess.run(command,check=True)

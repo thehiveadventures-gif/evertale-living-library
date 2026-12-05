@@ -40,6 +40,7 @@ public final class LiltNarrator implements AutoCloseable {
     for(String n:names)copyAssets(path+"/"+n,new File(destination,n));
   }
   public File synthesize(String text,String voice) throws Exception {
+    text=SpeechText.clean(text);if(text.isEmpty())throw new IOException("This scene has no spoken words to narrate");
     if(!Narrators.bundled(voice))return androidVoice(text,voice);
     initialize();File out=File.createTempFile("narration-",".wav",context.getCacheDir());
     try(RandomAccessFile wav=new RandomAccessFile(out,"rw")){
@@ -56,6 +57,7 @@ public final class LiltNarrator implements AutoCloseable {
     }catch(Exception e){out.delete();throw e;}
   }
   public static List<String> segments(String text){
+    text=SpeechText.clean(text);
     List<String> parts=new ArrayList<>();StringBuilder current=new StringBuilder();
     for(String sentence:text.trim().split("(?<=[.!?])\\s+|\\n+")){
       for(int at=0;at<sentence.length();){int end=Math.min(at+280,sentence.length());if(end<sentence.length()){int space=sentence.lastIndexOf(' ',end);if(space>at+80)end=space;if(Character.isHighSurrogate(sentence.charAt(end-1)))end--;}

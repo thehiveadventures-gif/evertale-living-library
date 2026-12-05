@@ -49,7 +49,7 @@ public final class ProductionService extends Service {
         if(!validNarration(store,scene,voice)){
           progress.update((voice.equals(Narrators.MALE)?"Bruno":"Lilt")+" is narrating scene "+(i+1)+" of "+scenes.length());store.editChapter(b,c,v->v.put("phase","Narrating scene "+(index+1)));
           if(narrator==null)narrator=new LiltNarrator(context);
-          File generated=narrator.synthesize(scene.getString("text"),voice);String path;try{path=store.asset(Files.readAllBytes(generated.toPath()),"wav");}finally{generated.delete();}long duration=store.duration(path);store.editChapter(b,c,v->v.getJSONArray("scenes").getJSONObject(index).put("audio",path).put("durationMs",duration).put("narrator",voice));
+          File generated=narrator.synthesize(scene.getString("text"),voice);String path;try{path=store.asset(Files.readAllBytes(generated.toPath()),"wav");}finally{generated.delete();}long duration=store.duration(path);store.editChapter(b,c,v->v.getJSONArray("scenes").getJSONObject(index).put("audio",path).put("durationMs",duration).put("narrator",voice).put("speechTextVersion",SpeechText.VERSION));
         }
       }
     }finally{if(narrator!=null)narrator.close();}
@@ -74,7 +74,7 @@ public final class ProductionService extends Service {
     if(missing.length()>0){final String message="Your saved narration is ready to listen to. Illustrations are pending for scenes "+missing+". See each scene for details.";store.editChapter(b,c,v->v.put("phase","Ready to listen · illustrations pending").put("error",message));progress.update("Ready to listen · illustrations pending");return;}
     progress.update("Verifying every offline asset");store.publish(b,c);store.edit(d->LibraryStore.book(d,b).remove("error"));progress.update("Your illustrated chapter is ready offline");
   }
-  private static boolean validNarration(LibraryStore store,JSONObject scene,String voice){try{return voice.equals(scene.optString("narrator","lilt"))&&validAsset(store,scene.optString("audio"))&&Math.abs(store.duration(scene.getString("audio"))-scene.optLong("durationMs"))<=100;}catch(Exception e){return false;}}
+  private static boolean validNarration(LibraryStore store,JSONObject scene,String voice){try{return (!SpeechText.hasFormatting(scene.optString("text"))||scene.optInt("speechTextVersion")>=SpeechText.VERSION)&&voice.equals(scene.optString("narrator","lilt"))&&validAsset(store,scene.optString("audio"))&&Math.abs(store.duration(scene.getString("audio"))-scene.optLong("durationMs"))<=100;}catch(Exception e){return false;}}
   private static boolean validAsset(LibraryStore store,String path){try{if(path.isEmpty()||!store.file(path).isFile())return false;store.verifyHash(path);return true;}catch(Exception e){return false;}}
   private static String readable(Throwable e){if(e instanceof java.lang.reflect.InvocationTargetException&&e.getCause()!=null)e=e.getCause();String message=e.getMessage();return message==null?"Preparation stopped ("+e.getClass().getSimpleName()+"). Your completed scenes are saved; retry to continue.":message;}
   public void onDestroy(){worker.shutdown();super.onDestroy();}

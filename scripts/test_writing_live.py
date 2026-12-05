@@ -17,7 +17,7 @@ def save(path,value):
     temporary=path.with_suffix('.tmp');temporary.write_text(json.dumps(value,indent=2,ensure_ascii=False));temporary.replace(path)
 def api(url,body=None):
     data=None if body is None else json.dumps(body).encode()
-    req=urllib.request.Request(url,data=data,headers={'Content-Type':'application/json','Accept':'application/json','apikey':'0000000000','User-Agent':'EverTale/0.4.2','Client-Agent':'EverTale:0.4.2:https://github.com/thehiveadventures-gif/evertale-living-library'})
+    req=urllib.request.Request(url,data=data,headers={'Content-Type':'application/json','Accept':'application/json','apikey':'0000000000','User-Agent':'EverTale/0.4.3','Client-Agent':'EverTale:0.4.3:https://github.com/thehiveadventures-gif/evertale-living-library'})
     with urllib.request.urlopen(req,timeout=40) as response:return json.load(response)
 cards=out/'model-cards.json'
 if not cards.exists():save(cards,api('https://oai.aihorde.net/v1/models'))

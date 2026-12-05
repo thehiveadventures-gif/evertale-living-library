@@ -31,6 +31,7 @@ public final class EverTaleTests extends Instrumentation {
     StoryExchangeChecks.run(ctx,(name,body)->check(name,()->body.run()));
     CommunityChecks.run(ctx,(name,body)->check(name,()->body.run()));
     AuthoringChecks.run(ctx,(name,body)->check(name,()->body.run()));
+    GenreSpeechChecks.run(ctx,(name,body)->check(name,()->body.run()));
     WritingContractChecks.run(ctx,(name,body)->check(name,()->body.run()));
     AudioReadyChecks.run(this,(MainActivity)activity,(name,body)->check(name,()->body.run()));
     final String[] created={""},draft={""};

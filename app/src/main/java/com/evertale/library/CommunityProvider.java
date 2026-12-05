@@ -10,7 +10,7 @@ import org.json.*;
 /** Documented, anonymous AI Horde APIs. No account, paid key, proxy or scraped endpoint. */
 public final class CommunityProvider {
   static final int AUTHOR_OUTPUT_TOKENS=3000;
-  static final String AGENT="EverTale:0.4.2:https://github.com/thehiveadventures-gif/evertale-living-library";
+  static final String AGENT="EverTale:0.4.3:https://github.com/thehiveadventures-gif/evertale-living-library";
   interface Transport {JSONObject call(String method,String path,JSONObject body)throws Exception;}
   interface Sleeper {void waitFor(long milliseconds)throws Exception;}
   private final LibraryStore store;private final ProductionService.Progress progress;private final Transport transport;private final Sleeper sleeper;
@@ -22,7 +22,7 @@ public final class CommunityProvider {
   static JSONObject http(String method,String path,JSONObject body)throws Exception {
     boolean models=path.equals("chat-models");if(!models&&!path.matches("(status/models\\?type=image|generate/(chat/async|chat/status/[a-f0-9-]{36}|async|check/[a-f0-9-]{36}|status/[a-f0-9-]{36}))"))throw new IOException("Invalid community service request");
     URL url=new URL(models?"https://oai.aihorde.net/v1/models":"https://aihorde.net/api/v2/"+path);HttpURLConnection connection=(HttpURLConnection)url.openConnection();
-    try{connection.setInstanceFollowRedirects(false);connection.setConnectTimeout(15000);connection.setReadTimeout(45000);connection.setRequestMethod(method);connection.setRequestProperty("User-Agent","EverTale/0.4.2");connection.setRequestProperty("Client-Agent",AGENT);connection.setRequestProperty("apikey","0000000000");connection.setRequestProperty("Accept","application/json");
+    try{connection.setInstanceFollowRedirects(false);connection.setConnectTimeout(15000);connection.setReadTimeout(45000);connection.setRequestMethod(method);connection.setRequestProperty("User-Agent","EverTale/0.4.3");connection.setRequestProperty("Client-Agent",AGENT);connection.setRequestProperty("apikey","0000000000");connection.setRequestProperty("Accept","application/json");
       if(body!=null){connection.setDoOutput(true);connection.setRequestProperty("Content-Type","application/json");byte[] bytes=body.toString().getBytes(StandardCharsets.UTF_8);connection.setFixedLengthStreamingMode(bytes.length);try(OutputStream out=connection.getOutputStream()){out.write(bytes);}}
       int status=connection.getResponseCode();if(status!=200&&status!=202){String code="";try(InputStream in=connection.getErrorStream()){if(in!=null)code=new JSONObject(LibraryStore.read(in,16000)).optString("rc");}catch(Exception ignored){}throw new ServiceError(status,code);}
       try(InputStream in=connection.getInputStream()){String value=LibraryStore.read(in,32*1024*1024);return models||!path.startsWith("status/")?new JSONObject(value):new JSONObject().put("models",new JSONArray(value));}
@@ -63,7 +63,7 @@ public final class CommunityProvider {
     }
     String text=result.optString("text");if(result.optJSONObject("message")!=null)text=result.getJSONObject("message").optString("content",text);JSONObject draft;
     try{draft=decodeDraft(text);LibraryStore.validateDraft(draft);AuthorWorkflow.accept(book,draft,work.optInt("workflowVersion")>=1,work.optInt("workflowVersion"));}catch(Exception e){store.edit(d->{JSONObject pending=LibraryStore.book(d,b).optJSONObject("authorTask");if(pending!=null)pending.put("invalidResult",true);});throw new IOException("The author returned an unfinished chapter. Its text is saved. Tap Retry writing to request a new attempt, or keep the saved text from Other writing options.");}
-    draft.put("bibleAfter",Providers.mergeBible(book.getJSONObject("bible"),draft.getJSONObject("bibleAfter"))).put("writingStyle",work.getJSONObject("profile")).put("generationKey",work.getString("operation")).put("authorProvider","AI Horde · "+result.optString("model","community author")).put("direction",work.optString("direction"));return draft;
+    draft.put("genres",Genres.selected(book));draft.put("bibleAfter",Providers.mergeBible(book.getJSONObject("bible"),draft.getJSONObject("bibleAfter"))).put("writingStyle",work.getJSONObject("profile")).put("generationKey",work.getString("operation")).put("authorProvider","AI Horde · "+result.optString("model","community author")).put("direction",work.optString("direction"));return draft;
   }
   static JSONObject decodeDraft(String text)throws Exception {text=text.replaceAll("(?s)<think>.*?</think>","").trim();int from=text.indexOf('{'),through=text.lastIndexOf('}');if(from<0||through<from)throw new IOException("Missing chapter JSON");return (JSONObject)cleanGenerated(new JSONObject(text.substring(from,through+1)));}
   private static Object cleanGenerated(Object value)throws Exception {

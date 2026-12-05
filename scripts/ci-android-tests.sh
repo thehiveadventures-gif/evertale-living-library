@@ -3,7 +3,7 @@ set -euo pipefail
 mkdir -p tests/output
 # Always retain diagnostics, including when an instrumentation process stalls.
 trap 'adb logcat -d -v threadtime > tests/output/native-logcat.txt 2>/dev/null || true; adb exec-out run-as com.evertale.library cat files/verification/verification.json > tests/output/verification.json 2>/dev/null || true' EXIT
-adb install -r build/previous-release/dist/EverTale-0.4.1.apk
+adb install -r build/previous-release/dist/EverTale-0.4.2.apk
 adb shell am start -W -n com.evertale.library/.MainActivity
 # The previous release commits this flag only after its welcome library is fully seeded.
 # A fixed sleep can stop it halfway through first-run publication and invalidate the fixture.
@@ -33,7 +33,7 @@ PYUPGRADE
 adb push tests/output/upgrade-seeded.json /data/local/tmp/evertale-upgrade.json
 adb shell chmod 644 /data/local/tmp/evertale-upgrade.json
 adb shell run-as com.evertale.library cp /data/local/tmp/evertale-upgrade.json files/library/library.json
-adb install -r dist/EverTale-0.4.2.apk
+adb install -r dist/EverTale-0.4.3.apk
 adb shell am start -W -n com.evertale.library/.MainActivity
 sleep 4
 adb shell am force-stop com.evertale.library
@@ -49,8 +49,8 @@ if before!=after:
   if isinstance(a,list):return ([path+': length '+str(len(a))+' -> '+str(len(b))] if len(a)!=len(b) else [x for i,(v,w) in enumerate(zip(a,b)) for x in differences(v,w,path+'['+str(i)+']')])
   return [] if a==b else [path+': '+repr(a)[:180]+' -> '+repr(b)[:180]]
  print('UPGRADE DIFFERENCES:',json.dumps(differences(before,after),indent=2))
-assert before==after,'Installing 0.4.2 over 0.4.1 altered the existing library'
-Path('tests/output/upgrade-verification.json').write_text(json.dumps({'passed':True,'from':'0.4.1','to':'0.4.2','books':len(after['books']),'positionMs':after['position']['ms'],'bookmarks':len(after['bookmarks']),'signing':'Same ephemeral CI identity; owner certificate checked separately'},indent=2))
+assert before==after,'Installing 0.4.3 over 0.4.2 altered the existing library'
+Path('tests/output/upgrade-verification.json').write_text(json.dumps({'passed':True,'from':'0.4.2','to':'0.4.3','books':len(after['books']),'positionMs':after['position']['ms'],'bookmarks':len(after['bookmarks']),'signing':'Same ephemeral CI identity; owner certificate checked separately'},indent=2))
 print('UPGRADE VERIFICATION PASSED; books, chapters, media references, bookmarks and reading position preserved')
 PYUPGRADE
 adb install -r dist/EverTale-Tests.apk
